@@ -232,6 +232,9 @@ h3{font-size:15px;margin:16px 0 8px;color:var(--dim)}
 .res-grid .cc.glowS{animation:pop .35s both,shine .7s .35s infinite alternate;--gl:#f472b6}
 .res-grid .cc.glowSS{animation:pop .35s both,shine .5s .35s infinite alternate;--gl:#fde047}
 @keyframes shine{to{box-shadow:0 0 14px 4px var(--gl);border-color:var(--gl)}}
+.bk{width:100%;height:84px;font:12px/1.3 monospace;padding:8px;border-radius:6px;border:2px solid #000;background:#0b0f20;color:var(--ink);resize:none;word-break:break-all}
+#bkin{font-size:16px}
+.filebtn{flex:1;display:grid;place-items:center;background:var(--panel);border-radius:6px;min-height:40px;cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.35)}
 #modal .box{width:100%;max-height:100%;overflow-y:auto;background:var(--frame);border:3px solid #000;border-radius:14px;padding:16px;box-shadow:0 0 0 3px var(--line)}
 #toast{position:absolute;left:50%;top:70px;translate:-50%;z-index:20;background:#000d;padding:8px 14px;border-radius:20px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
 #toast.on{opacity:1}
@@ -415,8 +418,8 @@ const tierOpen=(li,t)=>leagueOpen(li)&&(S.unlockAll||t===0||[...Array(TIER[t-1][
 
 // ---------- 상태 ----------
 const KEY='idle-collect-v2';
-const COUPONS={ABCDE:10}; // 쿠폰 코드 → 지급 뽑기권 (계정당 1회, 리세마라 시 다시 사용 가능)
-const fresh=()=>({gold:0,tickets:20,owned:{},deck:[],stage:1,lastTick:Date.now(),clr:[[],[],[],[],[]],unlockAll:false,started:false,log:[],code:'',savedAt:0,pS:0,pSS:0,form:{},coupons:[],snd:{bgm:true,sfx:true}});
+const COUPONS={ABCDE:10,THANKYOU:50}; // 쿠폰 코드 → 지급 뽑기권 (계정당 1회, 리세마라 시 다시 사용 가능)
+const fresh=()=>({gold:0,tickets:20,owned:{},deck:[],stage:1,lastTick:Date.now(),clr:[[],[],[],[],[]],unlockAll:false,started:false,log:[],code:'',savedAt:0,pS:0,pSS:0,form:{},coupons:[],snd:{bgm:true,sfx:true},lastBackup:0});
 const CODECH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const newCode=()=>[...Array(6)].map(()=>CODECH[Math.floor(Math.random()*CODECH.length)]).join('');
 // 저장 데이터는 다른 기기에서 올 수 있으므로 형식을 다시 검증
@@ -435,6 +438,7 @@ function clean(o){
  f.savedAt=n(o.savedAt);
  f.autoB=!!o.autoB;
  f.snd={bgm:o.snd?.bgm!==false,sfx:o.snd?.sfx!==false};
+ f.lastBackup=n(o.lastBackup);
  f.coupons=(Array.isArray(o.coupons)?o.coupons:[]).filter(c=>typeof c==='string'&&COUPONS[c]);
  f.pS=Math.min(69,Math.max(0,Math.floor(n(o.pS))));f.pSS=Math.min(149,Math.max(0,Math.floor(n(o.pSS))));
  for(const [id,v] of Object.entries(o.form||{}))if(C_[id]&&Number.isInteger(v)&&v>=0&&v<10)f.form[id]=v;
@@ -446,7 +450,7 @@ if(!S.code)S.code=newCode();
 const localSave=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const save=()=>{S.savedAt=Date.now();localSave();push()};
 let DB=null,pushT=null,pushing=false,dirty=false,synced=false;
-const WARN='진행 상황은 이 기기의 이 브라우저에만 저장돼요. 브라우저의 방문 기록·사이트 데이터(쿠키 등)를 지우거나 앱을 지우면 진행이 모두 사라지고 되돌릴 수 없어요. 시크릿(비공개) 창, 다른 브라우저, 다른 기기에서는 진행이 이어지지 않아요.';
+const WARN='진행 상황은 이 기기의 이 브라우저에만 저장돼요. 브라우저의 방문 기록·사이트 데이터(쿠키 등)를 지우거나 앱을 지우면 진행이 사라져요. 설정 › 백업 · 복구에서 백업 코드를 만들어 카톡 나에게 보내기나 메모장에 저장해 두면, 지워져도 되살릴 수 있어요.';
 // 클라우드 쓰기가 실제로 성공한 경우에만 접속 코드를 보여줌 (그 외에는 '기기 저장')
 function setSync(on){synced=on;const d=$('#sync');if(d)d.className=on?'on':'';const l=$('#codelbl');if(l)l.innerHTML=on?`코드 <b>${S.code}</b>`:'기기 저장'}
 function push(){if(!DB||!S.started)return;clearTimeout(pushT);pushT=setTimeout(doPush,2500)}
@@ -710,6 +714,32 @@ function sfx(k){
  })[k]?.();
 }
 
+// ---------- 백업 · 복구 (서버 없이 진행 상황을 글자 한 줄로 내보내고 되살림) ----------
+const toB64=t=>{const u=new TextEncoder().encode(t);let b='';for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(b)};
+const fromB64=b=>new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0)));
+function makeBackup(){const b=toB64(JSON.stringify(S));return 'DOT1.'+b+'.'+hash(b).toString(36)}
+function readBackup(txt){
+ const t=(txt||'').replace(/\s+/g,''),m=/^DOT1\.([A-Za-z0-9+/=]+)\.([a-z0-9]+)$/.exec(t);
+ if(!m||hash(m[1]).toString(36)!==m[2])return null;
+ try{return clean(JSON.parse(fromB64(m[1])))}catch(e){return null}
+}
+const canFile=!window.claude; // claude.ai 안에서는 파일 저장이 막혀 있어 웹앱에서만 표시
+let pendingRestore=null;
+function backupModal(){
+ const code=makeBackup();
+ modal(`<h2>백업 · 복구</h2>
+ <p class="muted" style="margin-top:-4px">백업 코드는 지금 진행 상황 전체(캐릭터·금화·뽑기권·보스 기록)를 담은 글자 한 줄이에요. 카톡 '나에게 보내기'나 메모장에 붙여두세요.</p>
+ <textarea id="bkout" class="bk" readonly>${code}</textarea>
+ <div class="row" style="margin-top:8px"><button class="gold-btn" data-act="bkcopy">백업 코드 복사</button>${canFile?'<button data-act="bkfile">파일로 저장</button>':''}</div>
+ <h3>복구하기</h3>
+ <textarea id="bkin" class="bk" placeholder="저장해 둔 백업 코드를 붙여넣으세요" autocomplete="off" spellcheck="false"></textarea>
+ <div class="row" style="margin-top:8px"><button class="hot-btn" data-act="bkrestore">복구하기</button>${canFile?'<label class="filebtn">파일 불러오기<input id="bkload" type="file" accept=".txt,text/plain" hidden></label>':''}</div>
+ <p class="muted">복구하면 지금 이 기기의 진행 상황이 백업 시점으로 바뀌어요. 같은 백업 코드로 다른 기기에서도 이어서 할 수 있어요.</p>
+ <button style="width:100%" data-act="close">닫기</button>`);
+ $('#bkload')?.addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;f.text().then(t=>{$('#bkin').value=t;ACT.bkrestore()})});
+}
+function markBackup(){S.lastBackup=Date.now();save()}
+
 // ---------- 설정 ----------
 function vSet(){
  return `<h2>설정</h2>
@@ -717,6 +747,7 @@ function vSet(){
   <button data-act="reroll"><b>리세마라</b><span class="muted">모든 진행을 지우고 처음부터 다시 시작</span></button>
   <button data-act="coupon"><b>쿠폰</b><span class="muted">쿠폰 코드를 입력하고 보상 받기</span></button>
   <div class="row"><button data-act="snd" data-v="bgm">배경음 ${S.snd.bgm?'켜짐':'꺼짐'}</button><button data-act="snd" data-v="sfx">효과음 ${S.snd.sfx?'켜짐':'꺼짐'}</button></div>
+  <button data-act="backup"><b>백업 · 복구</b><span class="muted">인터넷 기록을 지워도 진행을 되살릴 수 있게 저장 · 마지막 백업: ${S.lastBackup?new Date(S.lastBackup).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'없음'}</span></button>
   <button data-act="help"><b>도움말</b><span class="muted">상성 · 합성/강화/각성 · 뽑기 · 게임 규칙</span></button>
  </div>
  ${synced?`<p class="muted">접속 코드 ${S.code} · 위쪽 코드 버튼으로 다른 기기에서 이어할 수 있어요.</p>`:`<div class="warn"><b>저장 안내</b><p style="margin:6px 0 0;color:#ffd5dc;font-size:13px">${WARN}</p></div>`}`;
@@ -757,6 +788,7 @@ const HELP=[
   <p><b>자동전투</b> 공격할 수 있으면 아무 적이나 공격하고, 없으면 가까운 적에게 다가가요. 상성을 따지지 않고 적은 똑똑하게 움직이니, 스펙이 충분히 높을 때 쓰세요.</p>
   <p><b>보상</b> 스테이지 첫 클리어마다 뽑기권 5장이에요.</p>`],
  ['저장 · 접속 코드 · 기타',`<p><b>저장</b> 진행 상황은 이 기기의 이 브라우저에 자동 저장돼요. 브라우저의 방문 기록·사이트 데이터를 지우거나 앱을 지우면 진행이 모두 사라지고 되돌릴 수 없어요. 시크릿 창이나 다른 브라우저·기기에서는 이어지지 않아요.</p><p>클라우드 저장을 쓸 수 있는 계정이면 위쪽에 6자리 접속 코드가 표시되고, 그 코드로 다른 기기에서 이어서 할 수 있어요. 그 외에는 위쪽에 '기기 저장'으로 표시돼요.</p>
+  <p><b>백업 · 복구</b> 설정 › 백업 · 복구에서 백업 코드를 복사해 카톡이나 메모장에 저장해 두세요. 인터넷 기록을 지웠거나 폰을 바꿨을 때 그 코드를 붙여넣으면 백업 시점으로 되살아나요.</p>
   <p><b>리세마라</b>를 하면 캐릭터·금화·진행도가 모두 지워지고 뽑기권 20장으로 다시 시작해요. 쿠폰도 다시 쓸 수 있어요.</p>`]
 ];
 // ---------- 전투 ----------
@@ -950,6 +982,13 @@ const ACT={
  coupon:()=>modal(`<h2>쿠폰</h2><p class="muted" style="margin-top:-4px">쿠폰 코드를 입력하세요.</p><input id="cpin" maxlength="20" placeholder="쿠폰 코드" autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="row" style="margin-top:10px"><button class="hot-btn" data-act="usecoupon">사용하기</button><button data-act="close">닫기</button></div>`),
  usecoupon:()=>{const v=($('#cpin')?.value||'').trim().toUpperCase();if(!v)return toast('쿠폰 코드를 입력해주세요');if(!COUPONS[v])return toast('없는 쿠폰 코드예요');if(S.coupons.includes(v))return toast('이미 사용한 쿠폰이에요');S.coupons.push(v);S.tickets+=COUPONS[v];save();closeModal();render();toast(`쿠폰 사용! 뽑기권 ${COUPONS[v]}장을 받았어요`)},
  snd:v=>{S.snd[v]=!S.snd[v];save();applyVol();render()},
+ backup:()=>backupModal(),
+ bkcopy:()=>{const ta=$('#bkout'),v=ta.value;const ok=()=>{markBackup();toast('백업 코드를 복사했어요. 카톡이나 메모장에 붙여넣어 두세요')};
+  if(navigator.clipboard?.writeText)navigator.clipboard.writeText(v).then(ok,()=>{ta.select();toast('복사가 막혀 있어요. 길게 눌러 전체 선택 후 복사해 주세요')});else{ta.select();try{document.execCommand('copy');ok()}catch(e){toast('길게 눌러 전체 선택 후 복사해 주세요')}}},
+ bkfile:()=>{try{const a=document.createElement('a'),d=new Date();a.href=URL.createObjectURL(new Blob([$('#bkout').value],{type:'text/plain'}));a.download=`도트수집_백업_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.txt`;document.body.appendChild(a);a.click();a.remove();markBackup();toast('백업 파일을 저장했어요 (다운로드 폴더)')}catch(e){toast('파일 저장이 막혀 있어요. 코드 복사를 써주세요')}},
+ bkrestore:()=>{const r=readBackup($('#bkin')?.value);if(!r)return toast('올바른 백업 코드가 아니에요. 전체를 빠짐없이 붙여넣어 주세요');if(!r.started)return toast('비어 있는 백업이에요');pendingRestore=r;
+  modal(`<h2>이 백업으로 복구할까요?</h2><div class="card" style="font-size:13px">금화 ${fmt(r.gold)} · 뽑기권 ${r.tickets} · 캐릭터 ${Object.keys(r.owned).length}종 · 보스 클리어 ${r.clr.reduce((a,c)=>a+c.length,0)}개${r.savedAt?`<br><span class="muted">백업 시점: ${new Date(r.savedAt).toLocaleString('ko-KR')}</span>`:''}</div><p class="muted">지금 이 기기의 진행 상황은 이 백업으로 바뀌어요.</p><div class="row"><button class="hot-btn" data-act="bkdo">복구</button><button data-act="backup">취소</button></div>`)},
+ bkdo:()=>{if(!pendingRestore)return;const code=S.code;S=pendingRestore;pendingRestore=null;S.code=code;S.started=true;S.lastTick=Math.min(S.lastTick,Date.now());save();closeModal();tab='farm';render();offline();renderTop();toast('복구했어요!')},
  help:()=>modal(`<h2>도움말</h2>${HELP.map(([t,b],i)=>`<details class="hlp" ${i?'':'open'}><summary>${t}</summary><div>${b}</div></details>`).join('')}<button style="width:100%;margin-top:10px" data-act="close">닫기</button>`),
  deployed:()=>{if(!B||B.phase!=='deploy')return;B.units.filter(u=>u.side==='p').forEach(u=>S.form[u.c.id]=u.x);save();B.phase='battle';B.sel=null;B.view=null;B.log='전투 시작! 내 차례: 캐릭터를 골라 이동하거나 공격하세요.';drawB();if(B.auto)setTimeout(autoTurn,400)},
  undo:()=>{if(!B.moved)return;B.sel.x=B.origin.x;B.sel.y=B.origin.y;B.moved=false;B.pend=null;B.log='이동을 취소했어요';drawB()},
@@ -980,8 +1019,9 @@ function codeCloud(){return `<h2>접속 코드</h2><p class="muted" style="margi
 function codeLocal(){return `<h2>저장 안내</h2><div class="warn"><b>이 기기에만 저장돼요</b><p style="margin:6px 0 0;color:#ffd5dc;font-size:13px">${WARN}</p></div>
   ${DB?`<h3>접속 코드가 있다면</h3><p class="muted" style="margin-top:-4px">게임 관리자가 클라우드 저장용 코드를 받은 경우에만 쓸 수 있어요.</p>${loadBox()}`:''}
   <button style="width:100%;margin-top:10px" data-act="close">확인</button>`}
-function intro(){modal(`<h2>환영합니다!</h2><p>자동사냥으로 금화를 모으고, 캐릭터를 뽑고 합성하고 강화해서 보스를 물리치세요.</p><div class="card"><b style="color:var(--hot)">시작 선물: 뽑기권 20장</b><p class="muted" style="margin:4px 0 0">뽑은 캐릭터 5명으로 덱을 채우면 자동사냥이 시작돼요.</p></div><p class="muted" style="font-size:12px">${WARN}</p><button class="hot-btn" style="width:100%" data-act="start">새로 시작하기</button><button style="width:100%;margin-top:8px" data-act="code">접속 코드로 이어하기</button>`)}
+function intro(){modal(`<h2>환영합니다!</h2><p>자동사냥으로 금화를 모으고, 캐릭터를 뽑고 합성하고 강화해서 보스를 물리치세요.</p><div class="card"><b style="color:var(--hot)">시작 선물: 뽑기권 20장</b><p class="muted" style="margin:4px 0 0">뽑은 캐릭터 5명으로 덱을 채우면 자동사냥이 시작돼요.</p></div><p class="muted" style="font-size:12px">${WARN}</p><button class="hot-btn" style="width:100%" data-act="start">새로 시작하기</button><button style="width:100%;margin-top:8px" data-act="code">접속 코드로 이어하기</button><button style="width:100%;margin-top:8px" data-act="backup">백업 코드로 복구하기</button>`)}
 window.claude?.hot?.snapshot?.(()=>S);
+try{navigator.storage?.persist?.()}catch(e){}
 render();
 if(!S.started)intro();else{if(fillDeck())save();offline()}
 renderTop();
