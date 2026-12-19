@@ -71,7 +71,7 @@ h3{font-size:15px;margin:16px 0 8px;color:var(--dim)}
   <button data-act="tab" data-v="chars">캐릭터</button>
   <button data-act="tab" data-v="synth">합성</button>
   <button data-act="tab" data-v="gacha">뽑기</button>
-  <button data-act="tab" data-v="boss">보스전</button>
+  <button data-act="tab" data-v="fight">전투</button>
   <button data-act="tab" data-v="set">설정</button>
  </nav>
 
@@ -155,7 +155,7 @@ h3{font-size:15px;margin:16px 0 8px;color:var(--dim)}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:10px}
 .tabs button{padding:8px 2px;font-size:13px}
 .tabs button.on{background:var(--gold);color:#000}
-.lg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.lg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
 .lg button.on{outline:2px solid var(--gold)}
 .lg button{padding:8px 2px;font-size:12px}
 .lg small{display:block;font-size:11px;color:var(--dim)}
@@ -182,6 +182,8 @@ h3{font-size:15px;margin:16px 0 8px;color:var(--dim)}
 .cells{position:absolute;inset:0;display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(20,1fr)}
 .cell{border-radius:0;padding:0;min-height:0;box-shadow:none;background:#2e5a35;border:0;outline:1px solid #234a2a}
 .cell.alt{background:#33633b}
+#battle.f-rev .cell{background:#3a3354;outline-color:#2a2440}#battle.f-rev .cell.alt{background:#443c63}
+#battle.f-hell .cell{background:#4a2b26;outline-color:#33201c}#battle.f-hell .cell.alt{background:#57332c}
 .cell.dp{background:#c9a227!important;box-shadow:inset 0 0 0 1px #000}
 .cell.mv{background:#3a76d8!important}
 .cell.rg{box-shadow:inset 0 0 0 100px #ff4d6a33}
@@ -235,6 +237,33 @@ h3{font-size:15px;margin:16px 0 8px;color:var(--dim)}
 .bk{width:100%;height:84px;font:12px/1.3 monospace;padding:8px;border-radius:6px;border:2px solid #000;background:#0b0f20;color:var(--ink);resize:none;word-break:break-all}
 #bkin{font-size:16px}
 .filebtn{flex:1;display:grid;place-items:center;background:var(--panel);border-radius:6px;min-height:40px;cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.35)}
+.back{min-height:32px;padding:4px 12px;font-size:13px;margin-bottom:6px;background:transparent;box-shadow:none;color:var(--dim)}
+.hub{display:grid;gap:10px}
+.hubb{display:grid;gap:4px;text-align:left;padding:16px;border:2px solid #000;border-left:6px solid var(--line)}
+.hubb b{font-size:18px}.gymb{border-left-color:#f1c27d}.towb{border-left-color:#a78bfa}.bossb{border-left-color:var(--hot)}
+.gym{position:relative;border:2px solid #000;border-radius:10px;overflow:hidden;margin-bottom:12px}
+.gym canvas{display:block;width:100%;image-rendering:pixelated}
+.gymchar{position:absolute;left:28%;bottom:10%;width:13%;aspect-ratio:1;transition:transform .2s}
+.gymbub{position:absolute;left:24%;bottom:38%;background:#fff;color:#000;font-size:12px;padding:2px 6px;border-radius:8px;white-space:nowrap}
+.gymbub.idle{background:#000a;color:#fff}
+.lg.tw{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fl-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;padding:6px;border-radius:10px;border:2px solid #000}
+.fl-grid.f-rev{background:#2a2440}.fl-grid.f-hell{background:#33201c}
+.fl{min-height:30px;padding:0;font-size:11px;border-radius:4px}
+.fl.clr{background:#1e4a37}.fl.next{outline:2px solid var(--gold);animation:glow 1s steps(2) infinite}
+.farmhead{justify-content:space-between;flex-wrap:nowrap}.farmhead h2{margin:4px 0 10px}
+.dreamb{background:linear-gradient(90deg,#f472b6,#a78bfa,#60a5fa);color:#fff;font-weight:700;font-size:13px;min-height:36px;padding:6px 12px;text-shadow:1px 1px 0 #0006;white-space:nowrap}
+.betrow{margin-top:6px;flex-wrap:nowrap}.betrow input{flex:1;font:inherit;font-size:18px;padding:8px 10px;border-radius:6px;border:2px solid #000;background:#0b0f20;color:var(--gold);min-height:44px}.betrow button{flex:none;min-height:44px}.gtxt{color:var(--gold)}
+.dgames{display:grid;gap:8px}.dg{display:grid;gap:4px;text-align:left;padding:14px;border:2px solid #000}.dg b{font-size:17px}
+.dplay .row button{flex:1}.pot{text-align:center;margin-bottom:6px}.pot b{color:var(--gold)}
+.bigdie{font-size:56px;text-align:center;font-weight:700;color:var(--gold);text-shadow:3px 3px 0 #000;margin:4px 0}
+.dmsg{text-align:center;font-weight:700;margin:6px 0 10px}.dmsg.w{color:var(--ok)}.dmsg.l{color:var(--hot)}
+.rps{display:flex;justify-content:space-around;align-items:center;margin:8px 0;text-align:center}.rps div{display:grid}.rps b{font-size:28px;color:var(--gold)}
+#ladcv{display:block;width:100%;max-width:320px;margin:0 auto;border-radius:8px;image-rendering:auto}
+.ladtop{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:320px;margin:6px auto}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0}.reel{display:grid;gap:6px}
+.reel i{aspect-ratio:1;background-color:#fff;border:3px solid #000;border-radius:8px;background-size:70%}
+.paytab{margin-top:10px}.sico{display:inline-block;width:18px;height:18px;vertical-align:middle}
 #modal .box{width:100%;max-height:100%;overflow-y:auto;background:var(--frame);border:3px solid #000;border-radius:14px;padding:16px;box-shadow:0 0 0 3px var(--line)}
 #toast{position:absolute;left:50%;top:70px;translate:-50%;z-index:20;background:#000d;padding:8px 14px;border-radius:20px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
 #toast.on{opacity:1}
@@ -251,8 +280,8 @@ const fmt=n=>Math.floor(n).toLocaleString('ko-KR');
 const ELS=['water','fire','grass','light','dark'];
 const EL={water:{n:'물',c:'#3b82f6',d:'#1e3a8a',t:'해류'},fire:{n:'불',c:'#ef4444',d:'#7f1d1d',t:'화염'},grass:{n:'풀',c:'#22c55e',d:'#14532d',t:'수풀'},light:{n:'빛',c:'#facc15',d:'#854d0e',t:'성광'},dark:{n:'어둠',c:'#a855f7',d:'#3b0764',t:'심연'}};
 const GR=['C','B','A','S','SS'];
-const GM={C:1,B:1.3,A:1.69,S:2.197,SS:2.8561}; // 한 등급 위 = 1.3배
-const GCOL={C:'#b6bcd0',B:'#4ade80',A:'#60a5fa',S:'#f472b6',SS:'#fbbf24'};
+const GM={C:1,B:1.3,A:1.69,S:2.197,SS:2.8561,SSS:3.71293}; // 한 등급 위 = 1.3배
+const GCOL={C:'#b6bcd0',B:'#4ade80',A:'#60a5fa',S:'#f472b6',SS:'#fbbf24',SSS:'#ff5d73'};
 const PROB=[['SS',0.5],['S',1.25],['A',7],['B',21.25],['C',70]];
 const NAMES={
  C:[['갓파','water'],['우렁각시','water'],['도깨비불','fire'],['샐러맨더','fire'],['드라이어드','grass'],['맨드레이크','grass'],['픽시','light'],['윌오위스프','light'],['고블린','dark'],['임프','dark']],
@@ -273,13 +302,18 @@ GR.forEach((g,gi)=>NAMES[g].forEach(([n,el],i)=>{
  const c={id:g+'-'+i,n,el,g,m0,r0,mob:m0*2,rng:r0*2,hp:Math.round(100*GM[g]*MOBHP[m0]),atk:Math.round(25*GM[g]*RATK[r0]),sp:g==='S'?(i%2?'V':'H'):g==='SS'?'X':null};
  CH.push(c);C_[c.id]=c;
 }));
+// SSS: SS 10종과 기동성·사거리·특수공격·속성이 같고 체력·공격력만 1.3배 (챌린저 리그의 적, 뽑기에는 없음)
+const SSSN={'청룡':'응룡','티아마트':'아프수','주작':'봉황','수르트':'프로메테우스','현무':'황룡','가이아':'실바누스','백호':'헬리오스','제우스':'우라노스','펜리르':'요르문간드','니드호그':'닉스'};
+const CH3=CH.filter(c=>c.g==='SS').map((c,i)=>({...c,id:'SSS-'+i,n:SSSN[c.n],g:'SSS',hp:Math.round(c.hp*1.3),atk:Math.round(c.atk*1.3),base:c.id}));
+CH3.forEach(c=>C_[c.id]=c);
 const SPNAME={H:'세로 관통 (지정 칸부터 공격 방향으로 3칸)',V:'가로 관통 (지정 칸 중심 가로 3칸)',X:'십자 폭발 (지정 칸 + 상하좌우 1칸)'};
-const BASE=[10,20,40];
+const BASE=[20,40,60,80,100]; // 스테이지별 미접속 분당 금화 (접속 중 3배)
+const ONLINE=3;
 const UPC={C:50,B:120,A:300,S:800,SS:2000};
 const LVM=[1,3,8],RATE=[0.9,0.7,0.5];
 const SYN=[{f:'C',t:'B',need:2,cost:100},{f:'B',t:'A',need:2,cost:400},{f:'A',t:'S',need:5,cost:2000},{f:'S',t:'SS',need:5,cost:8000}];
 const TICKET=500;
-const LEAGUES=[{n:'브론즈',g:'C',c:'#cd7f32'},{n:'실버',g:'B',c:'#c0c8d8'},{n:'골드',g:'A',c:'#ffcc33'},{n:'플래티넘',g:'S',c:'#5eead4'},{n:'다이아',g:'SS',c:'#93c5fd'}];
+const LEAGUES=[{n:'브론즈',g:'C',c:'#cd7f32'},{n:'실버',g:'B',c:'#c0c8d8'},{n:'골드',g:'A',c:'#ffcc33'},{n:'플래티넘',g:'S',c:'#5eead4'},{n:'다이아',g:'SS',c:'#93c5fd'},{n:'챌린저',g:'SSS',c:'#ff5d73'}];
 
 // ---------- 난수 ----------
 function rng(seed){let s=(seed>>>0)||1;return()=>{s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296}}
@@ -305,7 +339,7 @@ function sprite(key,base,g){
  x2.fillStyle='#fff';x2.fillRect(4,ey,2,1);x2.fillRect(8,ey,2,1);
  x2.fillStyle='#000';x2.fillRect(5,ey,1,1);x2.fillRect(8,ey,1,1);
  if(g==='S'){x2.fillStyle='#f9a8d4';[[5,top-1],[8,top-1],[4,top-2],[9,top-2]].forEach(([a,b])=>x2.fillRect(a,b,1,1))}
- if(g==='SS'){x2.fillStyle='#fde047';x2.fillRect(4,top-1,6,1);[[4,top-2],[6,top-2],[7,top-2],[9,top-2],[6,top-3]].forEach(([a,b])=>x2.fillRect(a,b,1,1));x2.fillStyle='#fff';x2.fillRect(7,top-3,1,1)}
+ if(g==='SS'||g==='SSS'){x2.fillStyle=g==='SSS'?'#ff5d73':'#fde047';x2.fillRect(4,top-1,6,1);[[4,top-2],[6,top-2],[7,top-2],[9,top-2],[6,top-3]].forEach(([a,b])=>x2.fillRect(a,b,1,1));x2.fillStyle='#fff';x2.fillRect(7,top-3,1,1)}
  return SPR[key]=cv.toDataURL();
 }
 const spr=c=>sprite(c.id,EL[c.el].c,c.g);
@@ -382,7 +416,7 @@ function pickEl(pool,el,k,th,r,noise){
 }
 const COLS=[1,3,4,6,8];
 const STAGES=LEAGUES.map((L,li)=>{
- const pool=CH.filter(c=>c.g===L.g),seen=new Set(),out=[];
+ const pool=CH.concat(CH3).filter(c=>c.g===L.g),seen=new Set(),out=[];
  const mains2=['fire','water','grass','light','dark','light','dark','fire','water','grass'];
  for(let i=0;i<30;i++){
   let team,dom,th,key;
@@ -419,7 +453,7 @@ const tierOpen=(li,t)=>leagueOpen(li)&&(S.unlockAll||t===0||[...Array(TIER[t-1][
 // ---------- 상태 ----------
 const KEY='idle-collect-v2';
 const COUPONS={ABCDE:10,THANKYOU:50}; // 쿠폰 코드 → 지급 뽑기권 (계정당 1회, 리세마라 시 다시 사용 가능)
-const fresh=()=>({gold:0,tickets:20,owned:{},deck:[],stage:1,lastTick:Date.now(),clr:[[],[],[],[],[]],unlockAll:false,started:false,log:[],code:'',savedAt:0,pS:0,pSS:0,form:{},coupons:[],snd:{bgm:true,sfx:true},lastBackup:0});
+const fresh=()=>({gold:0,tickets:20,owned:{},deck:[],stage:1,lastTick:Date.now(),clr:[[],[],[],[],[],[]],unlockAll:false,started:false,log:[],code:'',savedAt:0,pS:0,pSS:0,form:{},coupons:[],snd:{bgm:true,sfx:true},lastBackup:0,gym:null,tw:[0,0],bet:100});
 const CODECH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const newCode=()=>[...Array(6)].map(()=>CODECH[Math.floor(Math.random()*CODECH.length)]).join('');
 // 저장 데이터는 다른 기기에서 올 수 있으므로 형식을 다시 검증
@@ -427,11 +461,11 @@ function clean(o){
  const f=fresh(),n=v=>Number.isFinite(+v)?+v:0,lv=v=>Math.min(3,Math.max(0,Math.floor(n(v))));
  if(!o||typeof o!=='object')return f;
  f.gold=Math.max(0,n(o.gold));f.tickets=Math.max(0,Math.floor(n(o.tickets)));
- for(const [id,v] of Object.entries(o.owned||{}))if(C_[id]&&v&&n(v.n)>=1)f.owned[id]={n:Math.floor(n(v.n)),hp:lv(v.hp),atk:lv(v.atk),ahp:Math.min(2,lv(v.ahp)),aatk:Math.min(2,lv(v.aatk))};
+ for(const [id,v] of Object.entries(o.owned||{}))if(C_[id]&&v&&n(v.n)>=1)f.owned[id]={n:Math.floor(n(v.n)),hp:lv(v.hp),atk:lv(v.atk),ahp:Math.min(2,lv(v.ahp)),aatk:Math.min(2,lv(v.aatk)),tr:Math.min(50,Math.max(0,Math.floor(n(v.tr))))};
  f.deck=(Array.isArray(o.deck)?o.deck:[]).filter((id,i,a)=>f.owned[id]&&a.indexOf(id)===i).slice(0,5);
- f.stage=[1,2,3].includes(o.stage)?o.stage:1;
+ f.stage=[1,2,3,4,5].includes(o.stage)?o.stage:1;
  f.lastTick=n(o.lastTick)||Date.now();
- if(Array.isArray(o.clr)&&o.clr.length===5)f.clr=o.clr.map(a=>Array.isArray(a)?[...new Set(a.filter(i=>Number.isInteger(i)&&i>=0&&i<30))]:[]);
+ if(Array.isArray(o.clr))f.clr=f.clr.map((_,i)=>Array.isArray(o.clr[i])?[...new Set(o.clr[i].filter(k=>Number.isInteger(k)&&k>=0&&k<30))]:[]);
  f.started=!!o.started;
  f.log=(Array.isArray(o.log)?o.log:[]).slice(0,8).map(h=>({g:n(h.g),j:!!h.j,t:n(h.t)}));
  f.code=typeof o.code==='string'&&/^[A-Z0-9]{6}$/.test(o.code)?o.code:'';
@@ -439,6 +473,9 @@ function clean(o){
  f.autoB=!!o.autoB;
  f.snd={bgm:o.snd?.bgm!==false,sfx:o.snd?.sfx!==false};
  f.lastBackup=n(o.lastBackup);
+ f.gym=o.gym&&f.owned[o.gym.id]&&n(o.gym.t)>0?{id:o.gym.id,t:Math.min(n(o.gym.t),Date.now())}:null;
+ f.tw=[0,1].map(i=>Math.min(100,Math.max(0,Math.floor(n(o.tw?.[i])))));
+ f.bet=Math.max(100,Math.floor(n(o.bet)/100)*100||100);
  f.coupons=(Array.isArray(o.coupons)?o.coupons:[]).filter(c=>typeof c==='string'&&COUPONS[c]);
  f.pS=Math.min(69,Math.max(0,Math.floor(n(o.pS))));f.pSS=Math.min(149,Math.max(0,Math.floor(n(o.pSS))));
  for(const [id,v] of Object.entries(o.form||{}))if(C_[id]&&Number.isInteger(v)&&v>=0&&v<10)f.form[id]=v;
@@ -483,10 +520,10 @@ function closeModal(){$('#modal').hidden=true}
 // ---------- 파밍 ----------
 const minGrade=()=>S.deck.length<5?-1:Math.min(...S.deck.map(id=>GR.indexOf(C_[id].g)));
 const stageOk=s=>minGrade()>=s-1;
-function activeStage(){if(stageOk(S.stage))return S.stage;for(let s=3;s>=1;s--)if(stageOk(s))return s;return 0}
+function activeStage(){if(stageOk(S.stage))return S.stage;for(let s=5;s>=1;s--)if(stageOk(s))return s;return 0}
 function harvest(online){
  const st=activeStage();if(!st)return null;
- let g=BASE[st-1]*(online?5:1);const j=Math.random()<0.1;if(j)g*=5;
+ let g=BASE[st-1]*(online?ONLINE:1);const j=Math.random()<0.1;if(j)g*=5;
  S.gold+=g;return{g,j,st};
 }
 function offline(){
@@ -508,6 +545,7 @@ setInterval(()=>{
   if(h){sfx(h.j?'jackpot':'coin');S.log.unshift({g:h.g,j:h.j,t:Date.now()});S.log=S.log.slice(0,8);fxGold(h);renderTop();if(tab==='farm')renderFarmLog()}
   save();
  }
+ if(tab==='fight'&&S.gym){const t=$('#gymt'),gg=$('#gymg');if(t){const el=now-S.gym.t,h=Math.floor(el/3600000);t.textContent=dur(el);gg.textContent='+'+(Math.max(0,Math.min(h,50-S.owned[S.gym.id].tr))*0.2).toFixed(1)+'%'}}
  if(tab==='farm'){const b=$('#fbar'),t=$('#fnext');if(b){const p=Math.min(1,(now-S.lastTick)/iv);b.style.width=p*100+'%';t.textContent=activeStage()?`다음 수확까지 ${Math.ceil((iv-(now-S.lastTick))/1000)}초`:'덱 5명을 편성하면 자동사냥이 시작돼요'}}
 },200);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){save();doPush()}else{offline();renderTop();syncIn()}});
@@ -520,19 +558,21 @@ function renderTop(){$('#gold').textContent=fmt(S.gold);$('#tk').textContent=S.t
 function render(){
  renderTop();
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===tab));
- $('#view').innerHTML=({farm:vFarm,chars:vChars,synth:vSynth,gacha:vGacha,boss:vBoss,set:vSet})[tab]();
+ $('#view').innerHTML=({farm:vFarm,chars:vChars,synth:vSynth,gacha:vGacha,fight:vFight,set:vSet})[tab]();
+ afterRender();
  if(tab==='farm')renderFarmLog();
 }
 function vFarm(){
+ if(farmSub==='dream')return vDream();
  const st=activeStage(),deck=S.deck.map(id=>C_[id]);
- const cond=['덱 5명 모두 C급 이상','덱 5명 모두 B급 이상','덱 5명 모두 A급 이상'];
- return `<h2>자동사냥</h2>
+ const cond=['덱 5명 모두 C급 이상','덱 5명 모두 B급 이상','덱 5명 모두 A급 이상','덱 5명 모두 S급 이상','덱 5명 모두 SS급 이상'];
+ return `<div class="row farmhead"><h2>자동사냥</h2><button class="dreamb" data-act="dream">꿈과 희망의 세계</button></div>
  ${st?'':`<div class="warn"><b>금화가 들어오지 않고 있어요</b><p class="muted" style="margin:4px 0 8px;color:#ffd5dc">덱이 ${S.deck.length}/5명이에요. 5명을 채워야 자동사냥이 돌아가요.</p>${Object.keys(S.owned).length>S.deck.length?'<button class="hot-btn" data-act="filldeck" style="width:100%">빈자리 자동으로 채우기</button>':'<button class="hot-btn" data-act="tab" data-v="gacha" style="width:100%">캐릭터 뽑으러 가기</button>'}</div>`}
- <div class="scene"><div class="sky"></div><div class="party">${deck.map(c=>sp(c)).join('')}</div>${st?`<i class="px mob" style="background-image:url(${sprite('mob'+st,['#8b6b4a','#6b7280','#7c3a2d'][st-1],'C')})"></i>`:''}</div>
+ <div class="scene"><div class="sky"></div><div class="party">${deck.map(c=>sp(c)).join('')}</div>${st?`<i class="px mob" style="background-image:url(${sprite('mob'+st,['#8b6b4a','#6b7280','#7c3a2d','#3f6b8a','#7a2d6b'][st-1],'C')})"></i>`:''}</div>
  <div class="bar"><i id="fbar"></i></div><div class="muted" id="fnext"></div>
  <div class="card" style="margin-top:12px"><div class="row" style="justify-content:space-between"><b>${st?`스테이지 ${st} 사냥 중`:'사냥 중지'}</b><span class="muted">1분마다 수확</span></div>
- <p class="muted" style="margin:6px 0 0">${st?`접속 중 ${fmt(BASE[st-1]*5)}G/분 · 미접속 ${fmt(BASE[st-1])}G/분 · 수확마다 10% 확률로 5배`:'덱을 5명으로 채워야 첫 스테이지에 입장할 수 있어요.'}</p></div>
- <h3>파밍 스테이지</h3><div class="stages">${[1,2,3].map(s=>`<button class="stage ${st===s?'on':''}" data-act="stage" data-v="${s}" ${stageOk(s)?'':'disabled'}><b>${s}</b><span>${cond[s-1]}<br><span class="muted">기본 ${BASE[s-1]}G/분 (x${2**(s-1)})</span></span><span>${stageOk(s)?(st===s?'사냥 중':'입장'):'입장 불가'}</span></button>`).join('')}</div>
+ <p class="muted" style="margin:6px 0 0">${st?`접속 중 ${fmt(BASE[st-1]*ONLINE)}G/분 · 미접속 ${fmt(BASE[st-1])}G/분 · 수확마다 10% 확률로 5배`:'덱을 5명으로 채워야 첫 스테이지에 입장할 수 있어요.'}</p></div>
+ <h3>파밍 스테이지</h3><div class="stages">${[1,2,3,4,5].map(s=>`<button class="stage ${st===s?'on':''}" data-act="stage" data-v="${s}" ${stageOk(s)?'':'disabled'}><b>${s}</b><span>${cond[s-1]}<br><span class="muted">미접속 ${BASE[s-1]}G/분 · 접속 중 ${BASE[s-1]*ONLINE}G/분</span></span><span>${stageOk(s)?(st===s?'사냥 중':'입장'):'입장 불가'}</span></button>`).join('')}</div>
  <h3>최근 수확</h3><ul class="log" id="flog"></ul>`;
 }
 function renderFarmLog(){const l=$('#flog');if(l)l.innerHTML=S.log.length?S.log.map(h=>`<li class="${h.j?'j':''}"><span>${new Date(h.t).toLocaleTimeString('ko-KR')}</span><span>${h.j?'대박 x5 ':''}+${fmt(h.g)}G</span></li>`).join(''):'<li class="muted">아직 수확 기록이 없어요</li>'}
@@ -553,7 +593,9 @@ function card(c,extra=''){
  return `<button class="cc ${extra}" data-act="detail" data-v="${c.id}">${gb(c.g)}<span class="n">x${o.n}</span>${sp(c)}<span class="nm">${ed(c.el)} ${c.n}</span>${S.deck.includes(c.id)?'<span class="dk">덱</span>':''}</button>`;
 }
 // 강화(골드, 최대 3회) + 각성(중복 카드, 최대 2회) = 1회당 기본치 +5%, 합연산 → 최대 +25%
-const bonus=(id,k)=>{const o=S.owned[id];return o?(o[k]+(k==='hp'?o.ahp:o.aatk))*0.05:0};
+// 골드 강화(각 3회)·각성(각 2회) 1회당 +5%, 체단실 훈련 1시간당 +0.2%(최대 50시간=+10%), 모두 합연산
+const trB=id=>Math.min(50,S.owned[id]?.tr||0)*0.002;
+const bonus=(id,k)=>{const o=S.owned[id];return o?(o[k]+(k==='hp'?o.ahp:o.aatk))*0.05+trB(id):0};
 const curHp=c=>Math.round(c.hp*(1+bonus(c.id,'hp')));
 const curAtk=c=>Math.round(c.atk*(1+bonus(c.id,'atk')));
 function detail(id){
@@ -563,7 +605,7 @@ function detail(id){
  const awk=(k,label)=>{const ak=k==='hp'?'ahp':'aatk',lv=o[ak],done=lv>=2;
   return `<div class="upg"><span>${label} <span class="lv aw">${[0,1].map(i=>`<b class="${i<lv?'on':''}"></b>`).join('')}</span><br><span class="muted">${done?'최대 각성':`같은 캐릭터 여분 1장 소모 · 100% · 기본치 +5%`}</span></span><button class="hot-btn" data-act="awaken" data-v="${id}|${ak}" ${done||o.n<2?'disabled':''}>각성</button></div>`};
  modal(`<div class="hero"><i class="pt" style="background-image:url(${portrait(c)})"></i><div><div>${gb(c.g)} ${ed(c.el)} ${EL[c.el].n} 속성 <i class="px mini" style="background-image:url(${spr(c)})"></i></div><h2 style="margin:4px 0">${c.n}</h2><span class="muted">보유 ${o.n}장 · 합성 가능 여분 ${o.n-1}장</span></div></div>
- <dl class="stat"><dt>체력</dt><dd>${fmt(curHp(c))} <span class="muted">(기본 ${c.hp} · +${Math.round(bonus(id,'hp')*100)}%)</span></dd><dt>공격력</dt><dd>${fmt(curAtk(c))} <span class="muted">(기본 ${c.atk} · +${Math.round(bonus(id,'atk')*100)}%)</span></dd><dt>기동성</dt><dd>${c.mob}칸</dd><dt>사거리</dt><dd>${c.rng}칸 · ${RNAME[c.r0]}</dd><dt>특수</dt><dd>${c.sp?SPNAME[c.sp]:'단일 공격'}</dd><dt>상성</dt><dd class="muted">${matchup(c.el)}</dd></dl>
+ <dl class="stat"><dt>체력</dt><dd>${fmt(curHp(c))} <span class="muted">(기본 ${c.hp} · +${Math.round(bonus(id,'hp')*100)}%)</span></dd><dt>공격력</dt><dd>${fmt(curAtk(c))} <span class="muted">(기본 ${c.atk} · +${Math.round(bonus(id,'atk')*100)}%)</span></dd><dt>훈련</dt><dd>${o.tr||0}/50시간 <span class="muted">(+${((o.tr||0)*0.2).toFixed(1)}%)</span>${S.gym?.id===id?' · <b style="color:var(--hot)">체단실 훈련 중</b>':''}</dd><dt>기동성</dt><dd>${c.mob}칸</dd><dt>사거리</dt><dd>${c.rng}칸 · ${RNAME[c.r0]}</dd><dt>특수</dt><dd>${c.sp?SPNAME[c.sp]:'단일 공격'}</dd><dt>상성</dt><dd class="muted">${matchup(c.el)}</dd></dl>
  <h3 style="margin-bottom:0">골드 강화 <span class="muted">(각 3회)</span></h3>${up('hp','체력 강화')}${up('atk','공격력 강화')}
  <h3 style="margin-bottom:0">각성 <span class="muted">(각 2회 · 여분 ${o.n-1}장)</span></h3>${awk('hp','체력 각성')}${awk('atk','공격력 각성')}
  <div class="row" style="margin-top:12px"><button class="${inDeck?'':'hot-btn'}" data-act="deck" data-v="${id}">${inDeck?'덱에서 빼기':'덱에 넣기'}</button><button data-act="close">닫기</button></div>`);
@@ -591,7 +633,7 @@ function fillDeck(){
  const add=Object.keys(S.owned).filter(id=>!S.deck.includes(id)).map(id=>C_[id]).sort((a,b)=>GR.indexOf(b.g)-GR.indexOf(a.g)||curHp(b)*curAtk(b)-curHp(a)*curAtk(a)).slice(0,5-S.deck.length);
  add.forEach(c=>S.deck.push(c.id));return add.length;
 }
-function addCard(id){const o=S.owned[id]||(S.owned[id]={n:0,hp:0,atk:0,ahp:0,aatk:0});o.n++;return o.n===1}
+function addCard(id){const o=S.owned[id]||(S.owned[id]={n:0,hp:0,atk:0,ahp:0,aatk:0,tr:0});o.n++;return o.n===1}
 const PITY_S=70,PITY_SS=150;
 // 한 장씩 독립 확률. S 천장: S·SS 없이 70번째면 S 확정(S·SS가 나오면 초기화)
 // SS 천장: SS 없이 150번째면 SS 확정(SS가 나오면 초기화)
@@ -778,19 +820,252 @@ const HELP=[
   <p><b>10회 뽑기 보장</b> 10장 중 A급 이상이 하나도 없으면, 가장 높은 등급 카드(B급, 없으면 C급) 1장이 A급으로 바뀌어요.</p>
   <p><b>천장</b> S·SS 없이 70번째 뽑기는 S급 확정, SS 없이 150번째 뽑기는 SS급 확정이에요. S 카운트는 S나 SS를 뽑으면, SS 카운트는 SS를 뽑으면 처음부터 다시 세요. 남은 횟수는 뽑기 화면에 나와요.</p>
   <p>뽑기권은 시작할 때 20장, 보스 첫 클리어마다 5장을 받고, 상점에서 500G에 살 수 있어요.</p>`],
- ['자동사냥 (파밍)',`<p>1분마다 금화가 들어오고, 매번 10% 확률로 5배가 들어와요. 게임을 켜 두면 5배 빠르게, 꺼 두면 기본 속도로 쌓이고 다시 들어오면 한 번에 받아요.</p>
-  <table class="mt"><tr><th>스테이지</th><th>입장 조건</th><th>기본 수익</th></tr>
-  <tr><td>1</td><td>덱 5명 모두 C급 이상</td><td>10G/분</td></tr><tr><td>2</td><td>덱 5명 모두 B급 이상</td><td>20G/분</td></tr><tr><td>3</td><td>덱 5명 모두 A급 이상</td><td>40G/분</td></tr></table>
+ ['자동사냥 (파밍)',`<p>1분마다 금화가 들어오고, 매번 10% 확률로 5배가 들어와요. 게임을 켜 두면 3배 빠르게, 꺼 두면 기본 속도로 쌓이고 다시 들어오면 한 번에 받아요.</p>
+  <table class="mt"><tr><th>스테이지</th><th>입장 조건</th><th>미접속 수익</th></tr>
+  ${[1,2,3,4,5].map(i=>`<tr><td>${i}</td><td>덱 5명 모두 ${['C','B','A','S','SS'][i-1]}급 이상</td><td>${BASE[i-1]}G/분</td></tr>`).join('')}</table>
   <p>덱이 5명보다 적으면 사냥이 멈춰요.</p>`],
- ['보스전',`<p><b>리그</b> 브론즈(적 C급) · 실버(B급) · 골드(A급) · 플래티넘(S급) · 다이아(SS급), 리그마다 30스테이지예요. 1~15는 자유롭게 고르고, 모두 깨면 16~25, 그다음 26~30이 열려요. 30스테이지를 다 깨면 다음 리그가 열려요.</p>
+ ['보스전',`<p><b>리그</b> 브론즈(적 C급) · 실버(B급) · 골드(A급) · 플래티넘(S급) · 다이아(SS급) · 챌린저(SSS급), 리그마다 30스테이지예요. SSS급은 챌린저 리그에만 나오는 적으로, SS급과 같은 능력에 체력·공격력만 1.3배예요. 1~15는 자유롭게 고르고, 모두 깨면 16~25, 그다음 26~30이 열려요. 30스테이지를 다 깨면 다음 리그가 열려요.</p>
   <p><b>적 구성</b> 1~5 불 주력, 6~10 물 주력, 11~15 풀 주력, 16~25 같은 속성 최대 2명, 26~30 다섯 속성 1명씩이에요. 스테이지마다 돌격·저격·철벽·기동·혼성 유형이 달라요.</p>
   <p><b>진행</b> 세로 10×20 전장에서 적은 위, 나는 아래에서 시작해요. 시작 전에 아군을 맨 아랫줄 아무 칸에나 배치할 수 있어요. 한 턴에 각 진영이 캐릭터 1명만 움직이고, 이동한 뒤 공격할 수 있지만 공격하면 그 턴은 끝나요. 50턴 안에 적을 모두 쓰러뜨려야 해요.</p>
   <p><b>자동전투</b> 공격할 수 있으면 아무 적이나 공격하고, 없으면 가까운 적에게 다가가요. 상성을 따지지 않고 적은 똑똑하게 움직이니, 스펙이 충분히 높을 때 쓰세요.</p>
-  <p><b>보상</b> 스테이지 첫 클리어마다 뽑기권 5장이에요.</p>`],
+  <p><b>보상</b> 스테이지 첫 클리어마다 뽑기권 5장, 챌린저 리그는 뽑기권 10장 + 5,000G예요.</p>`],
+ ['전투 탭 · 체단실 · 시련의 탑',`<p><b>체단실</b> 캐릭터 한 명을 훈련 보내면, 훈련을 끝낼 때 보낸 시간 1시간마다 체력·공격력이 각각 0.2%씩 올라요(분 단위는 버림). 최대 10%(누적 50시간)까지 쌓이고, 골드 강화·각성과 따로 더해져서 모두 합치면 최대 +35%예요. 훈련 중인 캐릭터는 보스전·시련의 탑에 나갈 수 없어요.</p>
+  <p><b>시련의 탑</b> 보스전 다이아 1~15를 모두 깨면 열려요. 탑마다 100층이고 아래층부터 차례대로 올라가며, 층마다 첫 클리어 보상은 3,000G예요. 적 이름 옆 (+n)은 체력·공격력 강화 단계로, +1이 5%예요.</p>
+  <p><b>역전의 탑</b> 아군과 적 모두 등급 강함이 뒤집혀요. SS ×1 · S ×1.69 · A ×2.86 · B ×4.83 · C ×8.16 보정을 받아 C급이 SS급의 2.86배가 돼요. 적은 모두 C급이고 10층마다 +5%씩 강해져요(1~10층 +0%, 91~100층 +45%).</p>
+  <p><b>헬창의 탑</b> 골드 강화·각성은 무시되고 체단실 훈련 효과만 4배로 적용돼요(50시간 훈련 = +40%). 적은 모두 SS급이고 1~10층 +5%부터 10층마다 +5%씩 강해져요(91~100층 +50%).</p>`],
+ ['꿈과 희망의 세계',`<p>자동사냥 화면의 버튼으로 들어가는 미니게임이에요. 100G 단위로 베팅하고, 네 게임 모두 <b>기대값 100%</b>로 설계돼서 오래 하면 평균적으로 금화가 늘지도 줄지도 않아요. 운에 따라 크게 출렁일 뿐이에요.</p>
+  <table class="mt"><tr><th>게임</th><th>규칙</th></tr>
+  <tr><td>홀짝</td><td>1~100 중 나온 숫자의 홀짝을 맞히면 2배.</td></tr>
+  <tr><td>사다리</td><td>4줄 중 당첨(판돈 2배) 1 · ×2 한 번 더(판돈 2배로 다시) 1 · 꽝 2.</td></tr>
+  <tr><td>가위바위보</td><td>이기면 1.8배, 지면 0. 첫 무승부는 판돈 2배로 한 판 더(이기면 3.6배), 두 번째 무승부는 패배.</td></tr>
+  <tr><td>슬롯머신</td><td>3칸 모두 같은 그림이면 당첨: 체리 ×8 · 종 ×12 · 별 ×18 · 세븐 ×26. 멈추는 타이밍과 상관없이 결과는 무작위예요.</td></tr></table>
+  <p>게임 중에 화면을 떠나면, 진행 중이던 판돈은 그대로 돌려받아요.</p>`],
  ['저장 · 접속 코드 · 기타',`<p><b>저장</b> 진행 상황은 이 기기의 이 브라우저에 자동 저장돼요. 브라우저의 방문 기록·사이트 데이터를 지우거나 앱을 지우면 진행이 모두 사라지고 되돌릴 수 없어요. 시크릿 창이나 다른 브라우저·기기에서는 이어지지 않아요.</p><p>클라우드 저장을 쓸 수 있는 계정이면 위쪽에 6자리 접속 코드가 표시되고, 그 코드로 다른 기기에서 이어서 할 수 있어요. 그 외에는 위쪽에 '기기 저장'으로 표시돼요.</p>
   <p><b>백업 · 복구</b> 설정 › 백업 · 복구에서 백업 코드를 복사해 카톡이나 메모장에 저장해 두세요. 인터넷 기록을 지웠거나 폰을 바꿨을 때 그 코드를 붙여넣으면 백업 시점으로 되살아나요.</p>
   <p><b>리세마라</b>를 하면 캐릭터·금화·진행도가 모두 지워지고 뽑기권 20장으로 다시 시작해요. 쿠폰도 다시 쓸 수 있어요.</p>`]
 ];
+// ---------- 꿈과 희망의 세계 (미니게임) ----------
+// 공정 설계: 모든 게임의 기대값 = 베팅액의 100% (장기적으로 금화가 늘지도 줄지도 않음, 운에 따라 출렁임만 있음)
+//  홀짝: 1/2 확률 ×2 → 1/2 × 2 = 1
+//  가위바위보: 승 ×1.8 · 패 0 · 첫 무승부는 판돈 ×2로 한 판 더(승 ×3.6), 두 번째 무승부는 패배 → 1/3×1.8 + 1/9×3.6 = 1
+//  사다리: 4줄 중 당첨(판돈×2) 1 · '×2 한 번 더'(판돈 2배로 다시) 1 · 꽝 2 → 기대값 = 판돈 × (2/4)/(1-2/4) = 1
+//  슬롯: 그림 4종 × 3칸(각 1/4), 같은 그림 3개만 당첨, 배당 합계 64 → 기대값 64/64 = 1
+let farmSub='main',G=null,slotTimer=null,ladAnim=null;
+const SLOT=[{k:'cherry',n:'체리',x:8},{k:'bell',n:'종',x:12},{k:'star',n:'별',x:18},{k:'seven',n:'세븐',x:26}];
+const RPSW=1.8;
+const SLOTPIX={
+ cherry:['....gg....','...g..g...','..g....g..','.g.....g..','rrr...rrr.','rRrr.rRrr.','rrrr.rrrr.','rrrr.rrrr.','.rr...rr..'],
+ lemon:['..........','...yyyy...','..yYyyyy..','.yYyyyyyy.','.yyyyyyyy.','.yyyyyyyy.','..yyyyyy..','...yyyy...'],
+ bell:['....oo....','...oooo...','..oOoooo..','..oOoooo..','..oooooo..','.oooooooo.','oooooooooo','....kk....'],
+ star:['....yy....','....yy....','yyyyyyyyyy','.yyyyyyyy.','..yyyyyy..','..yyyyyy..','.yyy..yyy.','.yy....yy.'],
+ seven:['rrrrrrrr..','rrrrrrrr..','......rr..','.....rr...','....rr....','...rr.....','...rr.....','...rr.....']};
+const SPC={g:'#3fa34d',r:'#e0303e',R:'#ffb3b3',y:'#ffd23f',Y:'#fff3b0',o:'#f0a020',O:'#ffe08a',k:'#7a4a10'};
+const SIMG={};
+function slotImg(k){if(SIMG[k])return SIMG[k];const m=SLOTPIX[k],cv=document.createElement('canvas');cv.width=cv.height=10;const x=cv.getContext('2d');m.forEach((row,y)=>[...row].forEach((ch,i)=>{if(SPC[ch]){x.fillStyle=SPC[ch];x.fillRect(i,y+(10-m.length>>1),1,1)}}));return SIMG[k]=cv.toDataURL()}
+const betMax=()=>Math.floor(S.gold/100)*100;
+function clampBet(){S.bet=Math.max(100,Math.min(S.bet||100,Math.max(100,betMax())))}
+function readBet(){const e=$('#betin');if(e){const v=Math.floor((+e.value||0)/100)*100;S.bet=v;clampBet();e.value=S.bet}}
+function takeBet(){readBet();clampBet();if(S.gold<S.bet){toast('금화가 부족해요');return false}S.gold-=S.bet;save();renderTop();return true}
+function win(x,msg){S.gold+=x;save();renderTop();G.msg=msg;G.last={x,net:x-G.cost};sfx(x>=G.cost*8?'fanfare':'win')}
+function lose(msg){G.msg=msg;G.last={x:0,net:-G.cost};sfx('lose')}
+// 화면을 떠날 때 진행 중인 판돈은 공정한 값(=현재 판돈)으로 정산
+function collectPending(){
+ if(!G)return;clearInterval(slotTimer);cancelAnimationFrame(ladAnim);
+ // 가위바위보 재대결 대기 중이면 남은 한 판을 무작위로 자동 진행(판돈을 그냥 돌려주면 비기고 나가는 꼼수가 생김), 사다리 '한 번 더'는 판돈 그대로가 공정한 값
+ if(G.k==='rps'&&G.st==='again'){const w=Math.random()<1/3,p=w?Math.round(G.pot*RPSW):0;S.gold+=p;save();toast(w?`남은 가위바위보를 자동 진행: 승리 +${fmt(p)}G`:'남은 가위바위보를 자동 진행: 패배')}
+ else if(G.k==='lad'&&G.st==='again'&&G.pot>0){S.gold+=G.pot;save();toast(`진행 중이던 판돈 ${fmt(G.pot)}G를 정산했어요`)}
+ if(G.st==='spin'){const r=G.res.map(v=>v<0?Math.floor(Math.random()*SLOT.length):v);if(r[0]===r[1]&&r[1]===r[2]){S.gold+=S.bet*SLOT[r[0]].x;save()}}
+ G=null;
+}
+function vDream(){
+ clampBet();
+ const head=`<button class="back" data-act="dreamexit">‹ 자동사냥</button><h2>꿈과 희망의 세계</h2>`;
+ const lockB=G&&G.st!=='idle';
+ const bet=`<div class="card betbox"><label class="muted" for="betin">베팅 금액 (100G 단위)</label>
+  <div class="row betrow"><input id="betin" type="number" inputmode="numeric" min="100" step="100" value="${S.bet}" ${lockB?'disabled':''}><span class="gtxt">G</span><button data-act="bet" data-v="max" ${lockB?'disabled':''}>최대</button></div>
+  <p class="muted" style="margin:6px 0 0">보유 ${fmt(S.gold)}G · 100G 단위로 내림 · 모든 게임은 기대값 100%로 공정하게 설계됐어요</p></div>`;
+ if(!G)return head+bet+`<div class="dgames">
+  <button class="dg" data-act="dgame" data-v="oe"><b>홀짝</b><span class="muted">홀인지 짝인지 맞히면 2배</span></button>
+  <button class="dg" data-act="dgame" data-v="lad"><b>사다리</b><span class="muted">4줄 중 당첨 1(2배) · ×2 한 번 더 1 · 꽝 2</span></button>
+  <button class="dg" data-act="dgame" data-v="rps"><b>가위바위보</b><span class="muted">이기면 1.8배 · 첫 무승부는 판돈 2배로 한 판 더 · 또 비기면 패배</span></button>
+  <button class="dg" data-act="dgame" data-v="slot"><b>슬롯머신</b><span class="muted">3칸이 모두 같은 그림이면 당첨 · 그림마다 배당이 달라요</span></button></div>`;
+ return head+bet+`<div class="card dplay">${gameHTML()}</div>`;
+}
+const potLine=()=>G.pot>0&&G.st!=='idle'?`<div class="pot">현재 판돈 <b>${fmt(G.pot)}G</b></div>`:'';
+const msgLine=()=>G.msg?`<div class="dmsg ${G.last?.net>0?'w':G.last?.net<0?'l':''}">${G.msg}</div>`:'';
+const quit=`<button data-act="dgquit" style="width:100%;margin-top:8px">다른 게임 고르기</button>`;
+function gameHTML(){
+ const k=G.k;
+ if(k==='oe')return `<h3 style="margin-top:0">홀짝</h3><div class="bigdie">${G.num??'?'}</div>${msgLine()}
+  <p class="muted">1~100 중 나올 숫자가 홀일까 짝일까? 맞히면 2배</p><div class="row"><button class="gold-btn" data-act="oe" data-v="odd">홀</button><button class="gold-btn" data-act="oe" data-v="even">짝</button></div>${quit}`;
+ if(k==='rps'){const H=[['rock','바위'],['scissors','가위'],['paper','보']],pick=G.st==='idle'||G.st==='again';
+  return `<h3 style="margin-top:0">가위바위보</h3>${potLine()}<div class="rps"><div><span class="muted">나</span><b>${G.me?H.find(h=>h[0]===G.me)[1]:'?'}</b></div><span>vs</span><div><span class="muted">상대</span><b>${G.cpu?H.find(h=>h[0]===G.cpu)[1]:'?'}</b></div></div>${msgLine()}
+  ${pick?`<div class="row">${H.map(([v,l])=>`<button class="gold-btn" data-act="rps" data-v="${v}">${l}</button>`).join('')}</div>`:''}
+  ${G.st==='idle'?`<p class="muted">이기면 ${RPSW}배 · 첫 무승부는 판돈 2배로 한 판 더(이기면 ${RPSW*2}배) · 두 번째 무승부는 패배</p>`:''}
+  ${G.st==='idle'?quit:''}`}
+ if(k==='lad'){const pick=G.st==='idle'||G.st==='again';
+  return `<h3 style="margin-top:0">사다리</h3>${potLine()}<div class="ladtop">${[0,1,2,3].map(i=>`<button class="gold-btn" data-act="lad" data-v="${i}" ${pick&&!G.anim?'':'disabled'}>${i+1}</button>`).join('')}</div>
+  <canvas id="ladcv" width="240" height="200"></canvas>${msgLine()}
+  ${pick&&!G.anim?`<p class="muted">${G.st==='again'?`×2 한 번 더! 판돈 ${fmt(G.pot)}G로 새 사다리를 골라요`:`${fmt(S.bet)}G를 걸고 출발할 줄을 고르세요`}</p>`:''}
+  ${G.st==='idle'&&!G.anim?quit:''}`}
+ if(k==='slot'){
+  return `<h3 style="margin-top:0">슬롯머신</h3>${potLine()}<div class="reels">${[0,1,2].map(i=>`<div class="reel"><i class="px" id="reel${i}" style="background-image:url(${slotImg(SLOT[(G.show?.[i]??i)%SLOT.length].k)})"></i><button data-act="slotstop" data-v="${i}" ${G.st==='spin'&&G.res[i]<0?'':'disabled'}>멈춤</button></div>`).join('')}</div>${msgLine()}
+  ${G.st==='idle'?`<button class="hot-btn" style="width:100%" data-act="slotgo">${fmt(S.bet)}G 걸고 돌리기</button>`:''}
+  <table class="mt paytab"><tr><th>3개 일치</th><th>배당</th></tr>${SLOT.map(s=>`<tr><td><i class="px sico" style="background-image:url(${slotImg(s.k)})"></i> ${s.n}</td><td>×${s.x}</td></tr>`).join('')}</table>
+  ${G.st==='idle'?quit:''}`}
+ return '';
+}
+function dreamAfter(){const e=$('#betin');if(e)e.addEventListener('change',()=>{readBet();save()});if(G?.k==='lad')drawLadder(G.anim?0:1)}
+// 사다리
+function newLadder(){const rungs=[];for(let r=0;r<9;r++)for(let j=0;j<3;j++)if(Math.random()<0.45&&!rungs.some(q=>q.r===r&&Math.abs(q.j-j)===1))rungs.push({r,j});
+ return{rungs,out:shuffle(['win','again','lose','lose'])}}
+function ladPath(L,c){const pts=[[c,-0.5]];for(let r=0;r<9;r++){pts.push([c,r]);if(L.rungs.some(q=>q.r===r&&q.j===c)){c++;pts.push([c,r])}else if(L.rungs.some(q=>q.r===r&&q.j===c-1)){c--;pts.push([c,r])}}pts.push([c,9.5]);return{pts,end:c}}
+function drawLadder(p){
+ const cv=$('#ladcv');if(!cv)return;const x=cv.getContext('2d'),L=G.lad,X=c=>30+c*60,Y=r=>18+(r+0.5)*16;
+ x.clearRect(0,0,240,200);x.fillStyle='#0b0f20';x.fillRect(0,0,240,200);
+ x.strokeStyle='#9aa3c7';x.lineWidth=3;for(let c=0;c<4;c++){x.beginPath();x.moveTo(X(c),10);x.lineTo(X(c),172);x.stroke()}
+ if(L){L.rungs.forEach(q=>{x.beginPath();x.moveTo(X(q.j),Y(q.r));x.lineTo(X(q.j+1),Y(q.r));x.stroke()});
+  const lab={win:['당첨 ×2','#ffcc33'],again:['×2 한 번 더','#4ade80'],lose:['꽝','#ff5d73']};
+  x.font='12px Galmuri11, sans-serif';x.textAlign='center';
+  L.out.forEach((o,c)=>{const show=G.path&&p>=1;x.fillStyle=show?lab[o][1]:'#9aa3c7';x.fillText(show?lab[o][0]:'?',X(c),190)});
+  if(G.path){const P=G.path.pts,n=(P.length-1)*p;x.strokeStyle='#ffcc33';x.lineWidth=4;x.beginPath();x.moveTo(X(P[0][0]),Y(P[0][1]));
+   for(let i=1;i<=Math.min(P.length-1,Math.floor(n));i++)x.lineTo(X(P[i][0]),Y(P[i][1]));const i=Math.max(0,Math.floor(n)),f=n-i;if(i<P.length-1)x.lineTo(X(P[i][0])+(X(P[i+1][0])-X(P[i][0]))*f,Y(P[i][1])+(Y(P[i+1][1])-Y(P[i][1]))*f);x.stroke()}}
+ else{x.fillStyle='#9aa3c7';x.font='12px Galmuri11, sans-serif';x.textAlign='center';[0,1,2,3].forEach(c=>x.fillText('?',X(c),190))}
+}
+const DACT={
+ dream:()=>{farmSub='dream';render()},
+ dreamexit:()=>{collectPending();farmSub='main';render()},
+ dgame:v=>{G={k:v,st:'idle',pot:0};render()},
+ dgquit:()=>{collectPending();render()},
+ bet:v=>{S.bet=Math.max(100,betMax());clampBet();save();const e=$('#betin');if(e)e.value=S.bet},
+ oe:v=>{if(!takeBet())return;G.cost=S.bet;
+  G.num=1+Math.floor(Math.random()*100);const ok=(G.num%2===1)===(v==='odd');G.pot=0;G.st='idle';
+  if(ok)win(S.bet*2,`${G.num}! ${v==='odd'?'홀':'짝'} 맞았어요 +${fmt(S.bet*2)}G (순이익 ${fmt(S.bet)}G)`);
+  else lose(`${G.num}… 틀렸어요. -${fmt(G.cost)}G`);render()},
+ rps:v=>{if(G.st==='idle'){if(!takeBet())return;G.pot=S.bet;G.cost=S.bet}
+  const H=['rock','scissors','paper'],cpu=H[Math.floor(Math.random()*3)];G.me=v;G.cpu=cpu;
+  const r=v===cpu?0:((v==='rock'&&cpu==='scissors')||(v==='scissors'&&cpu==='paper')||(v==='paper'&&cpu==='rock'))?1:-1;
+  if(r>0){const p=Math.round(G.pot*RPSW);G.pot=0;G.st='idle';win(p,`이겼어요! +${fmt(p)}G (순이익 ${fmt(p-G.cost)}G)`)}
+  else if(r<0){G.pot=0;G.st='idle';lose(`졌어요… -${fmt(G.cost)}G`)}
+  else if(G.st==='again'){G.pot=0;G.st='idle';lose(`또 비겼어요… 두 번째 무승부는 패배예요. -${fmt(G.cost)}G`)}
+  else{G.pot*=2;G.st='again';G.msg=`비겼어요! 판돈 ×2 (${fmt(G.pot)}G)로 한 판 더. 또 비기면 패배예요`;G.last=null;sfx('coin')}render()},
+ lad:v=>{if(G.anim)return;if(G.st==='idle'){if(!takeBet())return;G.pot=S.bet;G.cost=S.bet}
+  G.lad=newLadder();G.path=ladPath(G.lad,+v);G.anim=true;G.msg='';G.last=null;render();
+  // 첫 프레임 시각을 기준으로 진행률 계산(이전에는 rAF 시각이 기준보다 앞서면 음수가 되어 오류로 애니메이션이 멈췄음)
+  let t0=null;const step=t=>{if(t0===null)t0=t;const p=Math.max(0,Math.min(1,(t-t0)/1400));try{drawLadder(p)}catch(e){}if(p<1&&G?.k==='lad'){ladAnim=requestAnimationFrame(step);return}if(!G||G.k!=='lad')return;
+   G.anim=false;const o=G.lad.out[G.path.end];
+   if(o==='win'){const p2=G.pot*2;G.pot=0;G.st='idle';win(p2,`당첨! +${fmt(p2)}G (순이익 ${fmt(p2-G.cost)}G)`)}
+   else if(o==='again'){G.pot*=2;G.st='again';G.msg=`×2 한 번 더! 판돈이 ${fmt(G.pot)}G가 됐어요`;sfx('coin')}
+   else{G.pot=0;G.st='idle';lose(`꽝… -${fmt(G.cost)}G`)}
+   const keep=G.lad,kp=G.path;render();G.lad=keep;G.path=kp;drawLadder(1)};
+  ladAnim=requestAnimationFrame(step)},
+ slotgo:()=>{if(!takeBet())return;G.pot=S.bet;G.cost=S.bet;G.st='spin';G.res=[-1,-1,-1];G.show=[0,1,2];G.msg='';G.last=null;render();
+  clearInterval(slotTimer);slotTimer=setInterval(()=>{for(let i=0;i<3;i++)if(G.res[i]<0){G.show[i]=(G.show[i]+1)%SLOT.length;const e=$('#reel'+i);if(e)e.style.backgroundImage=`url(${slotImg(SLOT[G.show[i]].k)})`}},90)},
+ slotstop:v=>{const i=+v;if(G.st!=='spin'||G.res[i]>=0)return;G.res[i]=Math.floor(Math.random()*SLOT.length);G.show[i]=G.res[i];sfx('move');
+  if(G.res.every(r=>r>=0)){clearInterval(slotTimer);const [a,b,c]=G.res;G.pot=0;G.st='idle';
+   if(a===b&&b===c){const p=S.bet*SLOT[a].x;win(p,`${SLOT[a].n} 3개! ×${SLOT[a].x} +${fmt(p)}G`)}else lose(`아쉬워요… -${fmt(G.cost)}G`)}
+  render()}
+};
+
+// ---------- 전투 탭: 허브 · 체단실 · 시련의 탑 ----------
+let fsub='hub',twSel=0,gymTimer=null;
+const dur=ms=>{const m=Math.floor(ms/60000);return `${Math.floor(m/60)}시간 ${m%60}분`};
+const towerOpen=()=>[...Array(15).keys()].every(i=>S.clr[4].includes(i));
+const back=(to='hub',label='전투')=>`<button class="back" data-act="fsub" data-v="${to}">‹ ${label}</button>`;
+function vFight(){
+ if(fsub==='gym')return vGym();
+ if(fsub==='tower'&&towerOpen())return vTower();
+ if(fsub==='boss')return back()+vBoss();
+ const g=S.gym&&C_[S.gym.id];
+ return `<h2>전투</h2><div class="hub">
+  <button class="hubb gymb" data-act="fsub" data-v="gym"><b>체단실</b><span class="muted">${g?`${g.n} 훈련 중 · ${dur(Date.now()-S.gym.t)}`:'캐릭터 한 명을 훈련시켜 체력·공격력 강화'}</span></button>
+  <button class="hubb towb" data-act="fsub" data-v="tower" ${towerOpen()?'':'disabled'}><b>시련의 탑</b><span class="muted">${towerOpen()?TOWERS.map((t,i)=>`${t.n} ${S.tw[i]}/100`).join(' · '):'잠김 · 보스전 다이아 1~15를 모두 깨면 열려요'}</span></button>
+  <button class="hubb" disabled><b>준비 중</b><span class="muted">새 콘텐츠가 들어올 자리예요</span></button>
+  <button class="hubb bossb" data-act="fsub" data-v="boss"><b>보스전</b><span class="muted">브론즈~챌린저 · 클리어 ${S.clr.reduce((a,c)=>a+c.length,0)}/180</span></button>
+ </div>`;
+}
+// 체단실: 한 번에 한 명. 끝낼 때 훈련 시간(시간 단위, 분 버림)만큼 체력·공격력 각 +0.2%/시간, 누적 최대 50시간
+function vGym(){
+ const g=S.gym,c=g&&C_[g.id],o=c&&S.owned[c.id];
+ let body;
+ if(c){const el=Date.now()-g.t,h=Math.floor(el/3600000),gain=Math.max(0,Math.min(h,50-o.tr));
+  body=`<div class="card"><div class="row">${gb(c.g)} ${ed(c.el)} <b>${c.n}</b> <span class="muted">훈련 중</span></div>
+  <p style="margin:8px 0 4px">훈련 시간 <b id="gymt">${dur(el)}</b></p>
+  <p class="muted" style="margin:0">지금 끝내면 체력·공격력 각 <b id="gymg">+${(gain*0.2).toFixed(1)}%</b> (1시간마다 0.2%, 분 단위는 버림)<br>누적 훈련 ${o.tr}/50시간 (현재 +${(o.tr*0.2).toFixed(1)}%)</p>
+  <button class="hot-btn" style="width:100%;margin-top:10px" data-act="gymend">훈련 끝내기</button></div>`}
+ else{const list=CH.filter(c=>S.owned[c.id]).sort((a,b)=>GR.indexOf(b.g)-GR.indexOf(a.g));
+  body=`<p class="muted">훈련시킬 캐릭터를 고르세요. 1시간마다 체력·공격력이 각각 0.2%씩 오르고, 최대 10%(50시간)까지 쌓여요. 골드 강화·각성과 따로 더해져요. 훈련 중인 캐릭터는 보스전·시련의 탑에 나갈 수 없어요.</p>
+  <div class="grid">${list.map(c=>{const o=S.owned[c.id];return `<button class="cc" data-act="gympick" data-v="${c.id}" ${o.tr>=50?'disabled':''}>${gb(c.g)}<span class="n">${o.tr>=50?'MAX':'+'+(o.tr*0.2).toFixed(1)+'%'}</span>${sp(c)}<span class="nm">${c.n}</span></button>`}).join('')||'<p class="muted">캐릭터가 없어요</p>'}</div>`}
+ return `${back()}<h2>체단실</h2><div class="gym"><canvas id="gymcv" width="160" height="90"></canvas>${c?`<i class="px gymchar" style="background-image:url(${spr(c)})"></i><span class="gymbub">하나 더!</span>`:'<span class="gymbub idle">자리 비었음</span>'}</div>${body}`;
+}
+// 헬스장 도트 그림: 대머리 근육맨 셋이 각자 운동 (벤치프레스 · 덤벨 컬 · 스쿼트)
+function drawGym(fr){
+ const cv=$('#gymcv');if(!cv)return false;const x=cv.getContext('2d'),R=(a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(a,b,w,h)};
+ R(0,0,160,62,'#2b2f45');for(let i=0;i<160;i+=16)for(let j=0;j<62;j+=8)R(i+((j/8)%2?8:0),j,15,7,'#323754');
+ R(0,58,160,4,'#1b1e2e');R(0,62,160,28,'#7a5230');for(let i=0;i<160;i+=20)R(i,62,1,28,'#68452a');
+ R(56,8,48,14,'#11131f');[[60,'#ff5d73'],[76,'#ffcc33'],[92,'#4ade80']].forEach(([a,c],k)=>{x.fillStyle=c;const L=['G','Y','M'][k];
+  const F={G:['111','100','101','101','111'],Y:['101','101','010','010','010'],M:['101','111','111','101','101']}[L];F.forEach((row,ry)=>[...row].forEach((v,rx)=>v==='1'&&x.fillRect(a+rx*2+2,10+ry*2,2,2)))});
+ R(122,14,30,40,'#5a6b8c');R(124,16,26,36,'#8fb3d9');R(126,18,4,30,'#b9d4ee');
+ R(6,40,30,3,'#555');[[8,'#222'],[16,'#444'],[24,'#333']].forEach(([a,c])=>{R(a,34,6,5,c);R(a+1,36,4,1,'#888')});
+ const skin='#f1c27d',sh='#d9a066',iron='#9aa3b5',plate='#2a2a2a';
+ const head=(a,b)=>{R(a,b,7,7,skin);R(a+1,b,5,1,'#fff6');R(a+2,b+1,2,1,'#fffc');R(a+1,b+3,1,1,'#000');R(a+5,b+3,1,1,'#000');R(a+2,b+5,3,1,'#5a3a1a')};
+ const up=fr%2;
+ // 1) 벤치프레스
+ R(10,74,30,3,'#444');R(12,77,2,8,'#333');R(36,77,2,8,'#333');
+ head(4,67);R(11,69,16,6,'#e04848');R(27,70,10,4,skin);R(35,74,4,9,skin);R(31,74,3,9,skin);
+ const by=up?52:58;R(4,by,36,2,iron);R(2,by-4,3,10,plate);R(39,by-4,3,10,plate);R(14,by+2,2,69-by,sh);R(22,by+2,2,69-by,sh);
+ // 2) 덤벨 컬
+ const bx=68,bb=86;head(bx+4,bb-31);R(bx+5,bb-24,5,1,skin);R(bx+1,bb-23,13,9,'#3b82f6');R(bx+3,bb-21,9,1,'#5fa0ff');
+ R(bx-2,bb-23,3,9,skin);R(bx-3,bb-15,5,3,iron);R(bx-4,bb-16,1,5,plate);R(bx+2,bb-16,1,5,plate);
+ if(up){R(bx+14,bb-23,3,4,skin);R(bx+14,bb-27,3,4,sh);R(bx+13,bb-30,5,3,iron);R(bx+12,bb-31,1,5,plate);R(bx+18,bb-31,1,5,plate)}
+ else{R(bx+14,bb-23,3,9,skin);R(bx+13,bb-15,5,3,iron);R(bx+12,bb-16,1,5,plate);R(bx+18,bb-16,1,5,plate)}
+ R(bx+2,bb-14,11,4,'#222');R(bx+2,bb-10,4,9,skin);R(bx+9,bb-10,4,9,skin);R(bx+1,bb-1,6,1,'#111');R(bx+8,bb-1,6,1,'#111');
+ // 3) 스쿼트
+ const sx=124,dy=up?0:4;head(sx+4,55+dy);R(sx+1,62+dy,13,8,'#22a35a');R(sx-2,62+dy,3,6,skin);R(sx+14,62+dy,3,6,skin);
+ R(sx-8,61+dy,31,2,iron);R(sx-11,57+dy,3,10,plate);R(sx+22,57+dy,3,10,plate);
+ R(sx+2,70+dy,11,4,'#222');R(sx+1,74+dy,4,11-dy,skin);R(sx+10,74+dy,4,11-dy,skin);R(sx,85,6,1,'#111');R(sx+9,85,6,1,'#111');
+ x.fillStyle='#ffffff';if(up){x.fillRect(46,50,1,2);x.fillRect(92,52,1,2);x.fillRect(150,52,1,2)}
+ return true;
+}
+function gymAnim(){clearInterval(gymTimer);let f=0;if(!drawGym(0))return;const bub=['하나 더!','헛둘!','으랏차!','근손실 안 돼!','한 개만 더!'];
+ gymTimer=setInterval(()=>{f++;if(!drawGym(f)){clearInterval(gymTimer);return}const ch=$('.gymchar'),b=$('.gymbub:not(.idle)');if(ch)ch.style.transform=`translateY(${f%2?-3:0}px)`;if(b&&f%6===0)b.textContent=bub[(f/6)%bub.length]},450)}
+// 시련의 탑
+const INV=g=>1.69**(4-GR.indexOf(g)); // 역전 보정: SS 1 · S 1.69 · A 2.86 · B 4.83 · C 8.16 (원래 등급 배율과 곱하면 C가 SS의 2.86배)
+const TOWERS=[
+ {k:'rev',n:'역전의 탑',g:'C',floor:'f-rev',d:'등급의 강함이 뒤집히는 탑이에요. 아군과 적 모두 보정을 받아 낮은 등급일수록 강해져요(C급이 SS급보다 2.86배). 적은 모두 C급이고, 10층마다 체력·공격력이 5%씩 강해져요(1~10층 +0%, 91~100층 +45%).',
+  lv:f=>Math.floor((f-1)/10),p:c=>({hp:Math.round(curHp(c)*INV(c.g)),atk:Math.round(curAtk(c)*INV(c.g))}),e:(c,lv)=>({hp:Math.round(c.hp*INV(c.g)*(1+lv*0.05)),atk:Math.round(c.atk*INV(c.g)*(1+lv*0.05))}),
+  note:'아군 보정: C ×8.16 · B ×4.83 · A ×2.86 · S ×1.69 · SS ×1 (강화·각성·훈련은 그대로 적용)'},
+ {k:'hell',n:'헬창의 탑',g:'SS',floor:'f-hell',d:'오직 근육만 믿는 탑이에요. 골드 강화와 각성은 무시되고, 체단실 훈련 효과만 4배로 적용돼요(50시간 훈련 = +40%). 적은 모두 SS급이고, 1~10층 +5%부터 10층마다 5%씩 강해져요(91~100층 +50%).',
+  lv:f=>Math.floor((f-1)/10)+1,p:c=>{const m=1+trB(c.id)*4;return{hp:Math.round(c.hp*m),atk:Math.round(c.atk*m)}},e:(c,lv)=>({hp:Math.round(c.hp*(1+lv*0.05)),atk:Math.round(c.atk*(1+lv*0.05))}),
+  note:'아군 보정: 골드 강화·각성 무시, 체단실 훈련 효과 ×4'}
+];
+const TFLOORS=TOWERS.map((T,ti)=>{const pool=CH.filter(c=>c.g===T.g),seen=new Set();
+ return [...Array(100)].map((_,k)=>{let team,key,th;
+  for(let at=0;at<40;at++){const r=rng(5003*(ti+1)+k*977+at*7919);th=THEMES[(k+at)%5];
+   team=pool.map(c=>({c,v:(th.s?th.s(c):0)+r()*(th.s?3+at:10)})).sort((a,b)=>b.v-a.v).slice(0,5).map(x=>x.c);
+   key=team.map(c=>c.id).sort().join();if(!seen.has(key))break}
+  seen.add(key);const r=rng(17*(ti+1)+k*31),cols=shuffle(COLS,r);
+  return{th,team:team.map((c,j)=>{let y=c.r0>=3?0:c.r0===2?1:2;if(th.front&&c.r0===1)y=3;return{id:c.id,x:cols[j],y}})}})});
+function vTower(){
+ const T=TOWERS[twSel],done=S.tw[twSel];
+ return `${back()}<h2>시련의 탑</h2>
+ <div class="lg tw">${TOWERS.map((t,i)=>`<button class="${i===twSel?'on':''}" data-act="twsel" data-v="${i}">${t.n}<small>${S.tw[i]}/100층</small></button>`).join('')}</div>
+ <div class="card"><b>${T.n}</b><p class="muted" style="margin:6px 0 0">${T.d}</p><p class="muted" style="margin:6px 0 0">층마다 첫 클리어 보상 3,000G · 아래층부터 차례대로 올라가요</p></div>
+ <div class="fl-grid ${T.floor}">${[...Array(100)].map((_,k)=>{const f=100-k,cl=f<=done,nx=f===done+1,lock=f>done+1;
+  return `<button class="fl ${cl?'clr':nx?'next':''}" data-act="twprev" data-v="${f}" ${lock?'disabled':''}>${f}</button>`}).join('')}</div>`;
+}
+function twPreview(f){
+ const T=TOWERS[twSel],F=TFLOORS[twSel][f-1],lv=T.lv(f);
+ modal(`<h2>${T.n} ${f}층</h2><p class="muted" style="margin:-4px 0 10px">${F.th.n} · 적 강화 +${lv*5}% ${lv?`(+${lv})`:''}</p>
+ <div class="res-grid">${F.team.map(t=>{const c=C_[t.id];return `<div class="cc" style="background:${EL[c.el].d}">${gb(c.g)}${sp(c)}<span class="nm">${c.n}${lv?`(+${lv})`:''}</span></div>`}).join('')}</div>
+ <div class="card" style="margin-top:10px;font-size:13px">${F.team.map(t=>{const c=C_[t.id],v=T.e(c,lv);return `<div>${ed(c.el)} ${c.n}${lv?`(+${lv})`:''} · 체력 ${fmt(v.hp)} · 공격 ${fmt(v.atk)} · 이동 ${c.mob} · 사거리 ${c.rng}</div>`}).join('')}
+ <p class="muted" style="margin:8px 0 0">${T.note}</p>
+ ${S.deck.length===5?`<p class="muted" style="margin:6px 0 0">내 덱: ${S.deck.map(id=>{const c=C_[id],v=T.p(c);return `${c.n} ${fmt(v.hp)}/${fmt(v.atk)}`}).join(' · ')}</p>`:''}</div>
+ <p class="muted">${f<=S.tw[twSel]?'이미 클리어한 층이에요 (추가 보상 없음)':'첫 클리어 보상: 3,000G'}</p>
+ <div class="row"><button class="hot-btn" data-act="twfight" data-v="${f}" ${S.deck.length<5?'disabled':''}>${S.deck.length<5?'덱 5명 필요':'도전'}</button><button data-act="close">닫기</button></div>`);
+}
+function afterRender(){if(tab==='fight'&&fsub==='gym')gymAnim();else clearInterval(gymTimer);if(tab==='farm'&&farmSub==='dream')dreamAfter()}
+
 // ---------- 전투 ----------
 let B=null;
 const DIRS=[[1,0],[-1,0],[0,1],[0,-1]];
@@ -818,21 +1093,26 @@ function hits(u,fx,fy,tx,ty){return area(u,fx,fy,tx,ty).map(([x,y])=>at(x,y)).fi
 function targets(u){const out=[];for(let y=0;y<BH;y++)for(let x=0;x<BW;x++){const d=dist(u.x,u.y,x,y);if(d<1||d>u.c.rng)continue;const h=hits(u,u.x,u.y,x,y);out.push({x,y,ok:h.length>0})}return out}
 const dmg=(a,t)=>Math.round(a.atk*mult(a.c.el,t.c.el));
 
-function startBattle(i){
+function startBattle(i){const st=STAGES[bossLeague][i];startFight({mode:'boss',li:bossLeague,i,title:`${LEAGUES[bossLeague].n} ${i+1}`,team:st.team})}
+// sp: {mode, title, team:[{id,x,y}], pStat(c)→{hp,atk}, eStat(c)→{hp,atk}, eLv(+n 표시), floor(바닥 테마)}
+function startFight(sp){
+ if(S.deck.length<5)return toast('덱 5명이 필요해요');
+ if(S.gym&&S.deck.includes(S.gym.id))return toast(`${C_[S.gym.id].n}은(는) 체단실에서 훈련 중이라 전투에 나갈 수 없어요`);
  closeModal();
- const st=STAGES[bossLeague][i];
  const mk=(c,side,x,y,hp,atk,k)=>({id:side+k+c.id,c,side,x,y,hp,max:hp,atk});
- const units=S.deck.map((id,k)=>{const c=C_[id];return mk(c,'p',COLS[k],BH-1,curHp(c),curAtk(c),k)})
-  .concat(st.team.map((t,k)=>{const c=C_[t.id];return mk(c,'e',t.x,t.y,c.hp,c.atk,k)}));
+ const ps=sp.pStat||(c=>({hp:curHp(c),atk:curAtk(c)})),es=sp.eStat||(c=>({hp:c.hp,atk:c.atk}));
+ const units=S.deck.map((id,k)=>{const c=C_[id],v=ps(c);return mk(c,'p',COLS[k],BH-1,v.hp,v.atk,k)})
+  .concat(sp.team.map((t,k)=>{const b=C_[t.id],c=sp.eLv?{...b,n:`${b.n}(+${sp.eLv})`}:b,v=es(b);return mk(c,'e',t.x,t.y,v.hp,v.atk,k)}));
  // 지난번 배치(캐릭터별 열)가 덱과 맞으면 그대로 복원
  const pu=units.filter(u=>u.side==='p'),xs=pu.map(u=>S.form[u.c.id]);
  if(xs.every(v=>Number.isInteger(v))&&new Set(xs).size===xs.length)pu.forEach((u,k)=>u.x=xs[k]);
- B={i,li:bossLeague,units,phase:'deploy',turn:'p',sel:null,moved:false,origin:null,pend:null,no:1,busy:false,log:'배치 단계: 아군을 탭한 뒤 맨 아랫줄의 칸을 탭해 자리를 옮기세요.'};
- const el=$('#battle');el.hidden=false;
- el.innerHTML=`<div class="bt-top"><b>${LEAGUES[bossLeague].n} ${i+1}</b><span id="bturn" class="turn"></span><span class="row" style="gap:6px"><button id="autob" data-act="auto" style="min-height:32px;padding:4px 10px;font-size:12px">자동 OFF</button><button data-act="surrender" style="min-height:32px;padding:4px 10px;font-size:12px">항복</button></span></div>
+ B={sp,units,phase:'deploy',turn:'p',sel:null,moved:false,origin:null,pend:null,no:1,busy:false,log:'배치 단계: 아군을 탭한 뒤 맨 아랫줄의 칸을 탭해 자리를 옮기세요.'};
+ const el=$('#battle');el.hidden=false;el.className=sp.floor||'';
+ el.innerHTML=`<div class="bt-top"><b></b><span id="bturn" class="turn"></span><span class="row" style="gap:6px"><button id="autob" data-act="auto" style="min-height:32px;padding:4px 10px;font-size:12px">자동 OFF</button><button data-act="surrender" style="min-height:32px;padding:4px 10px;font-size:12px">항복</button></span></div>
  <div class="bwrap"><div class="board"><div class="cells">${[...Array(BW*BH)].map((_,k)=>`<button class="cell${(k%BW+Math.floor(k/BW))%2?' alt':''}" data-act="cell" data-v="${k%BW},${Math.floor(k/BW)}" aria-label="칸 ${k%BW+1},${Math.floor(k/BW)+1}"></button>`).join('')}</div>
  <div class="units">${units.map(u=>`<div class="u ${u.side}" id="u-${u.id}"><i class="px" style="background-image:url(${spr(u.c)})"></i><span class="pe" style="background:${EL[u.c.el].c}"></span><span class="hp"><em></em></span></div>`).join('')}</div></div></div>
  <div class="bt-log" id="blog"></div><div class="info" id="binfo"></div>`;
+ el.querySelector('.bt-top b').textContent=sp.title;
  if(window.ResizeObserver){B.ro=new ResizeObserver(fitBoard);B.ro.observe($('.bwrap'))}fitBoard();drawB();playTrack('battle');
  if(S.autoB){B.auto=true;const a=$('#autob');a.textContent='자동 ON';a.classList.add('gold-btn')}
 }
@@ -945,7 +1225,9 @@ function finishEnemy(){setTimeout(()=>{if(check())return;B.turn='p';B.busy=false
 function check(){const p=B.units.some(u=>u.side==='p'&&u.hp>0),e=B.units.some(u=>u.side==='e'&&u.hp>0);if(!e){end(true);return true}if(!p){end(false);return true}return false}
 function end(win){
  B.busy=true;let msg;
- if(win){const first=!S.clr[B.li].includes(B.i);if(first){S.clr[B.li].push(B.i);S.tickets+=5}msg=first?'첫 클리어 보상: 뽑기권 5장':'이미 클리어한 스테이지예요 (추가 보상 없음)'}
+ const sp=B.sp;
+ if(win&&sp.mode==='boss'){const first=!S.clr[sp.li].includes(sp.i),ch=sp.li===5;if(first){S.clr[sp.li].push(sp.i);S.tickets+=ch?10:5;if(ch)S.gold+=5000}msg=first?(ch?'첫 클리어 보상: 뽑기권 10장 + 5,000G':'첫 클리어 보상: 뽑기권 5장'):'이미 클리어한 스테이지예요 (추가 보상 없음)'}
+ if(win&&sp.mode==='tower'){const first=sp.f===S.tw[sp.ti]+1;if(first){S.tw[sp.ti]=sp.f;S.gold+=3000}msg=first?'첫 클리어 보상: 3,000G':'이미 클리어한 층이에요 (추가 보상 없음)'}
  save();sfx(win?'win':'lose');
  setTimeout(()=>modal(`<h2 style="color:${win?'var(--gold)':'var(--hot)'}">${win?'승리!':'패배'}</h2><p>${win?msg:'덱 구성이나 상성을 바꿔 다시 도전해보세요.'}</p><button class="gold-btn" style="width:100%" data-act="leave">확인</button>`),500);
 }
@@ -953,7 +1235,7 @@ function end(win){
 // ---------- 동작 ----------
 const ACT={
  close:closeModal,
- tab:v=>{tab=v;render()},
+ tab:v=>{if(v!==tab){if(v==='fight')fsub='hub';if(tab==='farm')collectPending();farmSub='main'}tab=v;render()},
  stage:v=>{S.stage=+v;save();render()},
  filter:v=>{charFilter=v;render()},
  detail:v=>detail(v),
@@ -973,6 +1255,14 @@ const ACT={
  synth:()=>{const R=SYN[synTab],have=Object.values(mats).reduce((a,b)=>a+b,0);if(have!==R.need||S.gold<R.cost)return;S.gold-=R.cost;for(const [id,k] of Object.entries(mats))S.owned[id].n-=k;mats={};const c=randChar(R.t),isNew=addCard(c.id);fillDeck();save();render();
   modal(`<h2>합성 성공</h2><div class="hero"><i class="pt" style="background-image:url(${portrait(c)})"></i><div>${gb(c.g)} ${ed(c.el)}<h2 style="margin:4px 0">${c.n}</h2>${isNew?'<span class="badge" style="background:var(--ok)">NEW</span>':''}</div></div><button class="gold-btn" style="width:100%" data-act="close">확인</button>`)},
  league:v=>{bossLeague=+v;render()},
+ fsub:v=>{fsub=v;render()},
+ twsel:v=>{twSel=+v;render()},
+ twprev:v=>twPreview(+v),
+ twfight:v=>{const f=+v,T=TOWERS[twSel],F=TFLOORS[twSel][f-1],lv=T.lv(f);startFight({mode:'tower',ti:twSel,f,title:`${T.n} ${f}층`,team:F.team,eLv:lv,floor:T.floor,pStat:T.p,eStat:c=>T.e(c,lv)})},
+ gympick:v=>{const c=C_[v];modal(`<h2>훈련 시작</h2><div class="hero"><i class="pt" style="background-image:url(${portrait(c)})"></i><div>${gb(c.g)} ${ed(c.el)}<h2 style="margin:4px 0">${c.n}</h2><span class="muted">누적 ${S.owned[v].tr}/50시간</span></div></div><p class="muted">훈련하는 동안 보스전·시련의 탑에 나갈 수 없어요. 덱에 있다면 전투 전에 빼거나 훈련을 끝내야 해요.</p><div class="row"><button class="hot-btn" data-act="gymgo" data-v="${v}">훈련 보내기</button><button data-act="close">취소</button></div>`)},
+ gymgo:v=>{if(S.gym||!S.owned[v])return;S.gym={id:v,t:Date.now()};save();closeModal();render();toast(`${C_[v].n} 훈련 시작!`)},
+ gymend:()=>{const g=S.gym;if(!g)return;const h=Math.floor((Date.now()-g.t)/3600000);modal(`<h2>훈련을 끝낼까요?</h2><p>${C_[g.id].n} · 훈련 ${dur(Date.now()-g.t)}</p><p class="muted">${h?`체력·공격력 각 +${(Math.min(h,50-S.owned[g.id].tr)*0.2).toFixed(1)}%가 오르고 훈련이 끝나요.`:'1시간이 안 돼서 오르는 능력치가 없어요. 분 단위는 버려져요.'}</p><div class="row"><button class="hot-btn" data-act="gymdo">끝내기</button><button data-act="close">계속 훈련</button></div>`)},
+ gymdo:()=>{const g=S.gym;if(!g)return;const o=S.owned[g.id],h=Math.floor((Date.now()-g.t)/3600000),add=Math.max(0,Math.min(h,50-o.tr));o.tr+=add;S.gym=null;save();closeModal();render();toast(add?`훈련 완료! 체력·공격력 +${(add*0.2).toFixed(1)}% (누적 ${o.tr}/50시간)`:'훈련을 끝냈어요 (1시간 미만이라 변화 없음)')},
  preview:v=>preview(+v),
  fight:v=>startBattle(+v),
  cell:v=>{const [x,y]=v.split(',').map(Number);tapCell(x,y)},
@@ -994,7 +1284,7 @@ const ACT={
  undo:()=>{if(!B.moved)return;B.sel.x=B.origin.x;B.sel.y=B.origin.y;B.moved=false;B.pend=null;B.log='이동을 취소했어요';drawB()},
  wait:()=>{if(B.turn!=='p'||B.busy)return;B.log='대기';endPlayer()},
  surrender:()=>modal(`<h2>항복할까요?</h2><p class="muted">이번 도전은 패배로 끝나요.</p><div class="row"><button class="hot-btn" data-act="leave">항복</button><button data-act="close">계속 싸우기</button></div>`),
- leave:()=>{closeModal();B?.ro?.disconnect();B=null;playTrack('main');$('#battle').hidden=true;$('#battle').innerHTML='';tab='boss';render()},
+ leave:()=>{closeModal();B?.ro?.disconnect();B=null;playTrack('main');$('#battle').hidden=true;$('#battle').innerHTML='';tab='fight';render()},
  start:()=>{S.started=true;S.lastTick=Date.now();save();closeModal();tab='gacha';render()},
  code:()=>modal(synced?codeCloud():codeLocal()),
  copycode:()=>{navigator.clipboard?.writeText(S.code).then(()=>toast('코드를 복사했어요'),()=>toast('복사가 막혀 있어요. 코드를 직접 적어주세요'))||toast('코드를 직접 적어주세요')},
@@ -1006,6 +1296,7 @@ const ACT={
   try{if(S.started){clearTimeout(pushT);await doPush()}const r=await pull(v);if(!r)return toast('코드를 찾을 수 없어요');r.s.started=true;adopt(r,v);toast('불러왔어요')}catch(e){toast('불러오지 못했어요. 잠시 후 다시 시도해주세요')}
  },
 };
+Object.assign(ACT,DACT);
 document.addEventListener('click',e=>{audio();const t=e.target.closest('[data-act]');if(!t||t.disabled)return;if(!t.classList.contains('cell'))sfx('pop');else if(B&&at(...t.dataset.v.split(',').map(Number)))sfx('pop');ACT[t.dataset.act]?.(t.dataset.v,t)});
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal'&&S.started&&!B?.busy&&$('#battle').hidden)closeModal()});
 
