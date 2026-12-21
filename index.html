@@ -612,6 +612,7 @@ function modal(html){$('#modal .box').innerHTML=html;$('#modal').hidden=false}
 // ---------- 패치노트 (최신이 위) ----------
 // 패치할 때마다 맨 위에 한 항목을 추가하면, 다음 접속 때 패치노트 창이 자동으로 떠요
 const PATCHES=[
+ {v:'1.16',t:'2026-12-21 18:50',items:['편의성 개선: 방패병의 수비, 서포터의 치료·버프는 해당 버튼을 누른 뒤 아군을 골라야 발동돼요. 버튼 없이 아군을 누르면 그 아군이 선택돼요(이동만 했다면 이동 취소). 사거리 안의 적은 누르면 바로 공격해요']},
  {v:'1.15',t:'2026-12-21 18:05',items:['편의성 개선: 완성된 덱에서 캐릭터를 바꾸기가 쉬워졌어요','편의성 개선: 전투 화면에서 캐릭터의 기동력과 사정거리를 한눈에 알아보기 쉬워졌어요','편의성 개선: 방패병·서포터는 수비·치료·버프 범위를 초록 테두리로 먼저 보여줘요. 공격하려면 [공격]을 누르세요','덱 화면에 보유 / 미보유 분류를 추가했어요','편의성 개선: 강화 메뉴(합성 · 골드 강화 · 체단실 · 각성 · 초월)에 분류 기능 추가','합성 자동 채우기: 지금 분류(병종 · 속성)에 맞는 여분을 전부 한 번에 넣고, 넣은 만큼 한꺼번에 합성해요. 예) C→B에서 빛 속성만 골라 두면 빛 속성 C급 여분 20장이 모두 들어가고, 합성 한 번에 B급 10개가 나와요(골드는 합성 개수만큼 들고, 짝이 안 맞는 재료는 남아요)']},
  {v:'1.14',t:'2026-12-21 17:10',items:['보병 지휘 → 보급강화로 이름 변경. 효과는 같고, 덱 전투력에는 넣지 않고 전투가 시작된 직후에 적용돼요(전투 안의 능력치는 이전과 똑같아요)','보스전 1~35스테이지 난이도 재설계: 권장 전투력 브론즈 1 = 5,500 → 챌린저 35 = 19,446. 5스테이지마다 약 3.1%씩 올라가고, 리그를 넘어서도 이어져요(브론즈 35 < 실버 1). 36~40스테이지는 그대로','수동 전투: 차례 종료 버튼을 없애고, 캐릭터마다 [턴 종료] 버튼 추가. 남은 턴을 모두 쓰면 자동으로 적 차례로 넘어가요','수동 전투: 이동만 한 상태에서 다른 아군을 고르면 이동이 자동으로 취소돼요(이동만 하고 끝내려면 [턴 종료])','보스전 각 리그 36~40스테이지 첫 클리어 보상을 뽑기권 10장으로 변경','시련의 탑 › 역전의 탑: 10층마다 적 체력·공격력 +10%(91~100층 +90%)']},
  {v:'1.13',t:'2026-12-21 16:05',items:['패치노트 추가: 설정 › 패치노트에서 언제든 볼 수 있고, 업데이트 후 처음 접속하면 자동으로 떠요(닫기 · 다시 보지 않기)','덱 화면의 주력덱 안내 문구 수정: 주력덱은 보스전과 시련의 탑에 나가요(자동사냥은 별개)']},
@@ -1422,15 +1423,17 @@ function drawB(){
    // 이동 가능 칸 = 파란 면, 공격 사거리 = 빨간 테두리(지금 자리에서 닿는 칸 + 이동한 뒤 닿을 수 있는 이동 범위 바깥 칸)
    const mvs=B.moved?[]:reach(u),inMv=new Set(mvs.map(p=>p.x+','+p.y));mvs.forEach(p=>mark(p.x,p.y,'mv'));
    // 방패병·서포터는 기본이 지원 모드(초록 테두리), [공격]을 고를 때만 빨간 테두리
-   const sup=(u.c.cls==='shd'&&B.mode==='def')||(u.c.cls==='hea'&&(B.mode==='heal'||B.mode==='buff'));
+   // 방패병·서포터: [공격]이 아니면 지원 범위(초록)를 보여주고, 버튼(수비·치료·버프)을 누른 상태일 때만 대상 아군을 강조
+   const sup=(u.c.cls==='shd'&&B.mode!=='atk')||(u.c.cls==='hea'&&B.mode!=='atk'),armed=['def','heal','buff'].includes(B.mode);
    const R=sup&&u.c.cls==='shd'?2:u.c.rng,minD=sup?0:1,ring=sup?'gr':'ar';
-   const okT=t=>t&&t.side==='p'&&(u.c.cls==='shd'||B.mode==='buff'||(t!==u&&t.hp<t.max));
+   const okT=t=>armed&&t&&t.side==='p'&&(u.c.cls==='shd'||B.mode==='buff'||(t!==u&&t.hp<t.max));
    if(mvs.length){const far=new Set();for(const p of mvs)for(let y=B.top;y<=B.bot;y++)for(let x=0;x<BW;x++){const dd=dist(p.x,p.y,x,y);if(dd>=minD&&dd<=R)far.add(x+','+y)}
     far.forEach(k=>{const [x,y]=k.split(',').map(Number);if(inMv.has(k)||(x===u.x&&y===u.y))return;const t=at(x,y);mark(x,y,sup&&okT(t)&&dist(u.x,u.y,x,y)<=R?'ht':!sup&&t&&t.side==='e'&&dist(u.x,u.y,x,y)<=R?'tg':ring)})}
    for(let y=B.top;y<=B.bot;y++)for(let x=0;x<BW;x++){const d=dist(u.x,u.y,x,y),t=at(x,y);if(d<minD||d>R)continue;
     // 이동 전에는 지금 바로 행동할 수 있는 대상만 강조(테두리는 위의 최대 사거리로), 이동 후에는 그 자리의 사거리 = 최대 사거리
-    if(mvs.length){if(sup&&okT(t))mark(x,y,'ht');else if(!sup&&t&&t.side==='e')mark(x,y,'tg');continue}
+    if(mvs.length){if(sup&&okT(t))mark(x,y,'ht');else if(t&&t.side==='e'&&d>=1&&d<=u.c.rng)mark(x,y,'tg');continue}
     if(sup)mark(x,y,okT(t)?'ht':'gr');else mark(x,y,t&&t.side==='e'?'tg':'ar')}
+   if(sup)for(const e of B.units)if(e.side==='e'&&e.hp>0){const d=dist(u.x,u.y,e.x,e.y);if(d>=1&&d<=u.c.rng)mark(e.x,e.y,'tg')} // 지원 모드에서도 바로 칠 수 있는 적은 표시
   }
  }
  info(B.view||u);
@@ -1447,8 +1450,8 @@ function info(u){
  const mine=u&&u.side==='p'&&B.sel===u;
  let extra='',mb='';
  if(mine&&B.post){extra=`파란 칸을 탭해 최대 ${POSTMV[u.c.cls]}칸 추가 이동할 자리를 고르세요(다시 탭해 바꿀 수 있어요). 추가 이동을 하든 안 하든 [턴 종료]를 눌러야 턴이 끝나요.`}
- else if(mine&&u.c.cls==='shd'){extra=B.mode==='def'?'초록 테두리 안(2칸)의 아군이나 자신을 탭하면 수비해요. 다음 적 차례 동안 자신과 그 아군이 근접 공격을 받으면 반격해요.':'빨간 칸의 적을 탭하면 공격력 60%로 선제공격해요.';mb=`<button class="${B.mode==='def'?'gold-btn':''}" data-act="mode" data-v="def">수비</button><button class="${B.mode==='atk'?'gold-btn':''}" data-act="mode" data-v="atk">공격</button>`}
- else if(mine&&u.c.cls==='hea'){extra=B.mode==='heal'?`초록으로 강조된 다친 아군을 탭하면 ${healAmt(u)}만큼 치료해요(자신은 불가).`:B.mode==='buff'?`초록으로 강조된 아군(자신 포함)을 탭하면 공격력 +${buffAmt(u)} 버프를 걸어요. 다음 공격까지 유지돼요.`:'빨간 칸의 적을 탭하면 공격력 50%로 공격해요.';mb=`<button class="${B.mode==='heal'?'gold-btn':''}" data-act="mode" data-v="heal">치료</button><button class="${B.mode==='buff'?'gold-btn':''}" data-act="mode" data-v="buff">버프</button><button class="${B.mode==='atk'?'gold-btn':''}" data-act="mode" data-v="atk">공격</button>`}
+ else if(mine&&u.c.cls==='shd'){extra=B.mode==='def'?'초록으로 강조된 2칸 안의 아군이나 자신을 탭하면 수비해요. 다음 적 차례 동안 자신과 그 아군이 근접 공격을 받으면 반격해요.':B.mode==='atk'?'빨간 칸의 적을 탭하면 공격력 60%로 선제공격해요.':'수비하려면 [수비]를 누른 뒤 아군을 탭하세요. 사거리 안의 적은 탭하면 바로 공격(60%)해요.';mb=`<button class="${B.mode==='def'?'gold-btn':''}" data-act="mode" data-v="def">수비</button><button class="${B.mode==='atk'?'gold-btn':''}" data-act="mode" data-v="atk">공격</button>`}
+ else if(mine&&u.c.cls==='hea'){extra=B.mode==='heal'?`초록으로 강조된 다친 아군을 탭하면 ${healAmt(u)}만큼 치료해요(자신은 불가).`:B.mode==='buff'?`초록으로 강조된 아군(자신 포함)을 탭하면 공격력 +${buffAmt(u)} 버프를 걸어요. 다음 공격까지 유지돼요.`:B.mode==='atk'?'빨간 칸의 적을 탭하면 공격력 50%로 공격해요.':'치료나 버프는 버튼을 누른 뒤 아군을 탭하세요. 사거리 안의 적은 탭하면 바로 공격(50%)해요.';mb=`<button class="${B.mode==='heal'?'gold-btn':''}" data-act="mode" data-v="heal">치료</button><button class="${B.mode==='buff'?'gold-btn':''}" data-act="mode" data-v="buff">버프</button><button class="${B.mode==='atk'?'gold-btn':''}" data-act="mode" data-v="atk">공격</button>`}
  else if(mine&&u.c.cls==='cav')extra=`지금 공격하면 돌격 ${B.moved?B.mvd:0}칸 · 공격력 ${Math.round(CAV_M(B.moved?B.mvd:0)*100)}%. 공격 후 3칸 추가 이동할 수 있어요.`;
  else if(mine&&u.c.cls==='arc')extra='공격하면 자동으로 뒤로 2칸 후퇴해요.';
  const left=Math.min(ACTS,B.units.filter(x=>x.side==='p'&&x.hp>0&&!B.acted.has(x.id)).length+B.acted.size);
@@ -1456,7 +1459,7 @@ function info(u){
  if(!u){box.innerHTML=`<span class="muted">아군을 탭하면 이동 칸(파랑)과 공격 범위가 보여요. 한 차례에 3명이 한 턴씩 써요(캐릭터마다 이동 후 행동). 이동만 하고 끝내려면 [턴 종료]를 누르세요. 이동만 한 상태에서 다른 아군을 고르면 이동이 취소돼요.</span>${btns}`;return}
  box.innerHTML=unitLine(u)+(extra?`<div class="muted">${extra}</div>`:'')+btns;
 }
-const defMode=u=>u.c.cls==='shd'?'def':u.c.cls==='hea'?'heal':'';
+const defMode=u=>'';
 function tapCell(x,y){
  if(!B||B.busy)return;
  if(B.phase==='deploy'){
@@ -1481,7 +1484,7 @@ function tapCell(x,y){
   if(s.c.cls==='shd'&&B.mode==='def'&&u&&u.side==='p'&&d<=2)return act(()=>doDefend(s,u));
   if(s.c.cls==='hea'&&B.mode==='heal'&&u&&u.side==='p'&&u!==s&&u.hp<u.max&&d<=s.c.rng)return act(()=>doHeal(s,u));
   if(s.c.cls==='hea'&&B.mode==='buff'&&u&&u.side==='p'&&d<=s.c.rng)return act(()=>doBuff(s,u));
-  if(u&&u.side==='e'&&d>=1&&d<=s.c.rng&&(!['shd','hea'].includes(s.c.cls)||B.mode==='atk'))return act(()=>{let l=doAttack(s,u,B.moved?B.mvd:0);if(s.hp>0&&s.c.cls==='arc'){const n=retreat(s);if(n)l+=` · ${n}칸 후퇴`}return l},s.c.cls==='cav'||s.c.cls==='asn');
+  if(u&&u.side==='e'&&d>=1&&d<=s.c.rng)return act(()=>{let l=doAttack(s,u,B.moved?B.mvd:0);if(s.hp>0&&s.c.cls==='arc'){const n=retreat(s);if(n)l+=` · ${n}칸 후퇴`}return l},s.c.cls==='cav'||s.c.cls==='asn');
  }
  if(u&&u.side==='p'&&u!==s&&!B.acted.has(u.id)){if(B.moved&&s){s.x=B.origin.x;s.y=B.origin.y;B.moved=false;B.mvd=0}B.sel=u;B.mode=defMode(u);B.log=`${u.c.n} 선택 · 행동 ${B.acted.size}/${ACTS}`;return drawB()}
  if(u&&u.side==='p'&&B.acted.has(u.id)){B.view=u;return drawB()}
@@ -1718,7 +1721,7 @@ const ACT={
  help:()=>modal(`<h2>도움말</h2>${HELP.map(([t,b],i)=>`<details class="hlp" ${i?'':'open'}><summary>${t}</summary><div>${b}</div></details>`).join('')}<button style="width:100%;margin-top:10px" data-act="close">닫기</button>`),
  deployed:()=>{if(!B||B.phase!=='deploy')return;B.units.filter(u=>u.side==='p').forEach(u=>S.form[u.c.id]=u.x+10*(BH-1-u.y));save();B.phase='battle';B.sel=null;B.view=null;B.log='전투 시작! 내 차례: 캐릭터를 골라 이동하고 행동하세요.';drawB();if(B.auto)setTimeout(autoTurn,400)},
  undo:()=>{if(!B.moved||B.post)return;const s=B.sel,o=B.origin;s.x=o.x;s.y=o.y;B.moved=false;B.mvd=0;B.log='이동을 취소했어요';drawB()},
- mode:v=>{if(!B)return;B.mode=v;drawB()},
+ mode:v=>{if(!B)return;B.mode=B.mode===v?'':v;drawB()},
  postskip:()=>{if(!B||!B.post)return;finishAct()},
  endturn:()=>{if(!B||B.turn!=='p'||B.busy||B.auto||!B.sel)return;B.log=`${B.sel.c.n} 턴 종료`;finishAct()},
 
