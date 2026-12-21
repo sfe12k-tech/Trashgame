@@ -179,7 +179,7 @@ h3{font-size:15px;margin:16px 0 8px;color:var(--dim)}
 .turn.e{background:#c7334c}
 .bwrap{flex:1;min-height:0;display:grid;place-items:center}
 .board{position:relative;width:300px;height:600px;outline:3px solid #000;border-radius:4px;overflow:hidden;background:linear-gradient(#3a1c2c 0,transparent 20%,transparent 80%,#1c2c4a 100%)}
-.cells{position:absolute;inset:0;display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(20,1fr)}
+.cells{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(12,1fr)}
 .cell{border-radius:0;padding:0;min-height:0;box-shadow:none;background:#2e5a35;border:0;outline:1px solid #234a2a}
 .cell.alt{background:#33633b}
 .cell.void{background:#05070f!important;outline-color:#05070f!important;box-shadow:none!important}
@@ -188,16 +188,16 @@ h3{font-size:15px;margin:16px 0 8px;color:var(--dim)}
 #battle.f-hell .cell{background:#4a2b26;outline-color:#33201c}#battle.f-hell .cell.alt{background:#57332c}
 .cell.dp{background:#c9a227!important;box-shadow:inset 0 0 0 1px #000}
 .cell.mv{background:#3a76d8!important}
+.u .ust{position:absolute;right:-2px;top:-4px;font-size:11px;letter-spacing:-2px;line-height:1;color:#ffd166;text-shadow:1px 1px 0 #000;pointer-events:none}
 .cell.rg{box-shadow:inset 0 0 0 100px #ff4d6a33}
 .cell.tg{box-shadow:inset 0 0 0 3px #ff4d6a,inset 0 0 0 100px #ff4d6a55}
 .cell.ao{background:#ff9d2e!important}
 .units{position:absolute;inset:0;pointer-events:none}
-.u{position:absolute;width:10%;height:5%;transition:left .25s,top .25s}
-.u i{position:absolute;inset:6% 6% 22%}
+.u{position:absolute;width:20%;height:calc(100% / 12);transition:left .25s,top .25s}
+.u i{position:absolute;inset:0 0 17%}
 .u .hp{position:absolute;left:8%;right:8%;bottom:6%;height:10%;min-height:3px;overflow:hidden;background:#000;border-radius:2px}
 .u .hp em{display:block;height:100%;background:var(--ok);border-radius:2px}
 .u.e .hp em{background:var(--hot)}
-.u .pe{position:absolute;right:3%;top:3%;width:22%;height:16%;border:1px solid #000;border-radius:2px}
 .u.sel{box-shadow:inset 0 0 0 3px var(--gold);border-radius:4px}
 .u.dead{opacity:0;transition:opacity .4s}
 .u.hit i{animation:hit .3s steps(2) 2}
@@ -254,6 +254,9 @@ h3{font-size:15px;margin:16px 0 8px;color:var(--dim)}
 .fl{min-height:30px;padding:0;font-size:11px;border-radius:4px}
 .fl.clr{background:#1e4a37}.fl.next{outline:2px solid var(--gold);animation:glow 1s steps(2) infinite}
 .farmhead{justify-content:space-between;flex-wrap:nowrap}.farmhead h2{margin:4px 0 10px}
+.fnav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:2px 0 10px}.fnav button{min-height:38px;font-size:13px;padding:6px 4px;font-weight:700}.fnav button.on{outline:2px solid #fff;outline-offset:-2px}
+.sellb{background:linear-gradient(90deg,#fbbf24,#f59e0b);color:#1b1b1b;font-weight:700}
+.sell-list{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}.sell-row{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px}.sell-row>span{flex:1;font-size:13px}.sell-row button{min-height:34px;padding:4px 10px;font-size:12px}.sell-row .px{width:32px;height:32px}
 .dreamb{background:linear-gradient(90deg,#f472b6,#a78bfa,#60a5fa);color:#fff;font-weight:700;font-size:13px;min-height:36px;padding:6px 12px;text-shadow:1px 1px 0 #0006;white-space:nowrap}
 .betrow{margin-top:6px;flex-wrap:nowrap}.betrow input{flex:1;font:inherit;font-size:18px;padding:8px 10px;border-radius:6px;border:2px solid #000;background:#0b0f20;color:var(--gold);min-height:44px}.betrow button{flex:none;min-height:44px}.gtxt{color:var(--gold)}
 .dgames{display:grid;gap:8px}.dg{display:grid;gap:4px;text-align:left;padding:14px;border:2px solid #000}.dg b{font-size:17px}
@@ -274,6 +277,7 @@ h3{font-size:15px;margin:16px 0 8px;color:var(--dim)}
 .u .ucl{position:absolute;left:3%;top:3%;font-size:9px;line-height:1;background:#000c;color:#fff;padding:1px 2px;border-radius:2px}
 .u.e .ucl{background:#7a1022}
 .u.stl i{opacity:.45}
+.u.done{filter:grayscale(.8) brightness(.7)}
 .cell.ht{box-shadow:inset 0 0 0 3px #4ade80,inset 0 0 0 100px #4ade8055}
 .cell.rg2{box-shadow:inset 0 0 0 100px #4ade8022}
 .pop.heal{color:#4ade80}.pop.cnt{color:#ff9d2e}.pop.sup{color:#ffe14d;font-size:15px}
@@ -304,16 +308,15 @@ const PROB=[['SS',0.5],['S',1.25],['A',7],['B',21.25],['C',70]];
 // 병종별 C급 기준 능력치(등급 배율을 곱함). 1:1 결투 시뮬레이션으로 상성을 검증한 값
 //  기병>보병(적당한 격차) · 보병>방패병(근소) · 방패병≫기병(큰 격차) · 궁병은 최대 사거리 선공 시 보병을 이기고, 한 턴 늦으면 짐
 const CLS={
- inf:{n:'보병',s:'보',hp:100,atk:25,mob:3,rng:1,d:'가장 무난한 근접 딜러예요. 방패병에게 강하고 기병에게 약해요.'},
- cav:{n:'기병',s:'기',hp:70,atk:35,mob:5,rng:1,d:'빠르고 강하지만 몸이 약한 근접 딜러예요. 보병·궁병에게 강하고 방패병에게 크게 약해요.'},
- shd:{n:'방패병',s:'방',hp:150,atk:18,mob:3,rng:1,d:'먼저 공격하지 못해요. 바로 옆(상하좌우) 아군이 받는 피해를 대신 맞고, 보병·기병의 근접 공격에는 반격해요(기병에게는 1.5배). 대신 맞아줄 때도 근접 공격이면 2칸까지 반격해요.'},
- arc:{n:'궁병',s:'궁',hp:70,atk:36,mob:2,rng:5,d:'최대 사거리(5칸)에서 100%, 가까울수록 약해져요(4칸 85% · 3칸 70% · 2칸 55% · 1칸 40%). 원거리라 방패병의 반격을 받지 않아요.'},
- mag:{n:'마법사',s:'마',hp:50,atk:38,mob:1,rng:5,d:'거리와 상관없이 같은 피해를 주는, 원거리 중 가장 강한 딜러예요. 방패병에게 1.5배. 느리고 몸이 약해 방패병의 보호가 필요해요.'},
- asn:{n:'암살자',s:'암',hp:65,atk:30,mob:5,rng:3,d:'은신 상태로 시작해요. 은신 중 공격은 2배 피해이고 방패병을 무시해요. 공격하면 은신이 풀려 피해가 절반이 되고, 그 뒤 10칸 이상 이동하면 다음 턴에 다시 은신해요.'},
- hea:{n:'힐러',s:'힐',hp:100,atk:20,mob:3,rng:3,d:'공격하지 못해요. 사거리 안 아군 한 명을 공격력 100%만큼, 또는 고른 칸 기준 십자(5칸) 안 아군을 70%만큼 치료해요.'}};
+ inf:{n:'보병',s:'보',hp:110,atk:30,mob:4,rng:1,d:'상성이 거의 없는 근접 딜러예요. 능력치가 우수해요. 보병 지휘: 보병 1명당 자신을 뺀 아군의 체력·공격력이 5%씩 올라요(합연산, 다른 보병도 받음).'},
+ cav:{n:'기병',s:'기',hp:90,atk:40,mob:5,rng:1,d:'전장을 휘젓는 근접 딜러예요. 공격 전에 이동한 거리만큼 강해져요(0칸 50% · 1칸 60% · 2칸 70% · 3칸 80% · 4칸 90% · 5칸 100%). 공격 후 3칸 더 이동할 수 있어요. 수비 중인 방패병의 반격을 1.5배로 받아요.'},
+ shd:{n:'방패병',s:'방',hp:130,atk:30,mob:3,rng:1,d:'이동 후 공격(공격력 60% 선제공격) 또는 수비를 골라요. 수비는 자신과 2칸 안의 아군 한 명을 상대의 다음 차례 동안 지켜, 근접 공격(보병·기병·방패병·은신 풀린 암살자)을 받으면 거리와 상관없이 공격력 100%로 반격해요(기병에게 150%). 지켜 준 아군이 2칸 밖으로 움직이면 수비가 풀리니 차례의 마지막에 쓰는 게 좋아요.'},
+ arc:{n:'궁병',s:'궁',hp:90,atk:25,mob:2,rng:4,d:'사거리 4칸의 원거리 딜러예요. 4칸 100% · 3칸 90% · 2칸 80% · 1칸 70%. 체력이 50% 이상인 적에게는 피해 1.2배. 공격하면 자동으로 뒤로 2칸 후퇴해요(뒤가 막히면 그 앞까지).'},
+ mag:{n:'마법사',s:'마',hp:70,atk:45,mob:3,rng:3,d:'원거리 딜러 중 공격력이 가장 강해요. 거리와 상관없이 같은 피해, 방패병에게 150%. 대신 체력이 많이 약해요.'},
+ asn:{n:'암살자',s:'암',hp:90,atk:30,mob:5,rng:1,d:'은신한 채 시작해요. 은신 중 공격은 150%, 마법사에게는 200%예요. 방패병이 수비하는 대상도 수비를 무시하고 쳐서 200%(마법사는 250%)가 들어가요(반격 없음). 공격하면 은신이 풀려 50%가 되고, 세 차례를 보낸 뒤 다시 은신해요. 공격 후 2칸 더 이동할 수 있어요.'},
+ hea:{n:'서포터',s:'서',hp:90,atk:30,mob:3,rng:3,d:'이동 후 세 가지 중 하나: 치료(사거리 안 아군을 공격력 80%만큼, 자신 제외) · 버프(사거리 안 아군이나 자신의 공격력을 서포터 공격력의 70%만큼 올림, 다음 공격까지 유지, 중첩 안 됨) · 공격(공격력 50%).'}};
 const CLSK=['inf','cav','shd','arc','mag','asn','hea'];
 const DEAL=['inf','cav','arc','mag','asn'];
-const ARC_FALL=d=>0.4+0.15*(Math.max(1,Math.min(5,d))-1);
 // 등급 × 속성 × 병종(보병·기병·방패병·궁병·마법사·암살자·힐러 순) = 등급당 35명
 const ROSTER={
  C:{water:['갓파','히포캄포스','자라장군','나이아스','운디네','물귀신','우렁각시'],
@@ -355,7 +358,7 @@ const OLDN={C:['갓파','우렁각시','도깨비불','샐러맨더','드라이�
 const OLDMAP={};Object.entries(OLDN).forEach(([g,ns])=>ns.forEach((n,i)=>{const c=CH.find(x=>x.g===g&&x.n===n);if(c)OLDMAP[`${g}-${i}`]=c.id}));
 const mapId=id=>typeof id!=='string'?null:C_[id]&&!id.startsWith('SSS')?id:OLDMAP[id]||null;
 const BASE=[20,40,60,80,100]; // 스테이지별 미접속 분당 금화 (접속 중 3배)
-const ONLINE=3;
+const ONLINE=5;
 const UPC={C:50,B:120,A:300,S:800,SS:2000};
 const SYN=[{f:'C',t:'B',need:2,cost:100},{f:'B',t:'A',need:2,cost:400},{f:'A',t:'S',need:5,cost:2000},{f:'S',t:'SS',need:5,cost:8000}];
 const TICKET=500;
@@ -369,6 +372,7 @@ function shuffle(a,r=Math.random){a=a.slice();for(let i=a.length-1;i>0;i--){cons
 // ---------- 도트 스프라이트 생성 ----------
 const SPR={};
 function shade(hex,f){const n=parseInt(hex.slice(1),16);const c=[n>>16,(n>>8)&255,n&255].map(v=>Math.max(0,Math.min(255,Math.round(f>1?v+(255-v)*(f-1):v*f))));return'rgb('+c.join(',')+')'}
+const SPRC={};
 function sprite(key,base,g){
  if(SPR[key])return SPR[key];
  const r=rng(hash(key)),W=14,m=[...Array(W)].map(()=>Array(W).fill(0));
@@ -386,9 +390,36 @@ function sprite(key,base,g){
  x2.fillStyle='#000';x2.fillRect(5,ey,1,1);x2.fillRect(8,ey,1,1);
  if(g==='S'){x2.fillStyle='#f9a8d4';[[5,top-1],[8,top-1],[4,top-2],[9,top-2]].forEach(([a,b])=>x2.fillRect(a,b,1,1))}
  if(g==='SS'||g==='SSS'){x2.fillStyle=g==='SSS'?'#ff5d73':'#fde047';x2.fillRect(4,top-1,6,1);[[4,top-2],[6,top-2],[7,top-2],[9,top-2],[6,top-3]].forEach(([a,b])=>x2.fillRect(a,b,1,1));x2.fillStyle='#fff';x2.fillRect(7,top-3,1,1)}
- return SPR[key]=cv.toDataURL();
+ SPRC[key]=cv;return SPR[key]=cv.toDataURL();
 }
 const spr=c=>sprite(c.id,EL[c.el].c,c.g);
+// ---------- 전투용 스프라이트: 캐릭터가 병종 무기를 든 모습 ----------
+// 20×16 캔버스: 몸(14×14)은 x 3, y 2에 두고, 무기는 픽셀 지도로 덧그림(글자 = 색, '.' = 빈칸, 바깥 1픽셀은 검은 테두리 자동)
+const WCOL={S:'#e8eef7',s:'#9aa7bd',G:'#ffd34d',g:'#c99a1e',B:'#8a5a33',b:'#5e3b1f',R:'#e8394d',r:'#9e1b2b',P:'#b06cff',p:'#6a2fb8',W:'#ffffff',K:'#2b2f3a',L:'#5cc8ff',l:'#2a7fc9'};
+const WEAP={
+ // 기병: 긴 창(창날 + 붉은 술)
+ cav:{x:15,y:0,m:['..S..','.SSS.','.SsS.','..s..','.RBR.','..R..','..B..','..B..','..B..','..B..','..B..','..B..','..B..','..b..','..b..','..b..']},
+ // 보병: 곧은 칼
+ inf:{x:15,y:1,m:['..W..','..S..','..S..','..S..','..S..','..S..','..s..','..S..','..S..','GgGgG','..b..','..B..','..G..']},
+ // 방패병: 왼손에 큰 방패(붉은 십자)
+ shd:{x:0,y:5,m:['sSSSSSs','SSSRSSS','SSSRSSS','SRRRRRS','SSSRSSS','SSSRSSS','.SSRSS.','.sSSSs.','..sSs..','...s...']},
+ // 궁병: 휜 활과 시위
+ arc:{x:15,y:1,m:['B....','.B...','.BW..','..BW.','..BW.','..BWb','..BWb','..BW.','..BW.','.BW..','.B...','B....']},
+ // 마법사: 끝이 굽은 지팡이와 보석
+ mag:{x:14,y:0,m:['.bBB..','bB..B.','b.PP.B','..Pp..','..BB..','...B..','...B..','...B..','...B..','...B..','...B..','...b..','...b..','...b..','...b..','...b..']},
+ // 서포터: 십자가 지팡이
+ hea:{x:15,y:0,m:['..G..','.GGG.','GGLGG','.GGG.','..G..','..G..','..g..','..G..','..G..','..g..','..G..','..G..','..g..','..G..','..g..','.....']},
+ // 암살자: 역수로 쥔 단검(날이 아래로)
+ asn:{x:15,y:5,m:['.b.','.B.','.B.','GgG','.S.','.SW','.SS','.S.','.s.','..s']}};
+const BSPR={};
+function bsprite(c){const key=c.id+'|w';if(BSPR[key])return BSPR[key];
+ const cv=document.createElement('canvas');cv.width=20;cv.height=16;const x=cv.getContext('2d');
+ spr(c);const src=SPRC[c.id];if(src)x.drawImage(src,3,2); // 몸: 기존 스프라이트 캔버스를 그대로 옮김
+ const w=WEAP[c.cls];
+ if(w){const H=w.m.length,Wd=w.m[0].length,on=(i,j)=>i>=0&&j>=0&&i<H&&j<Wd&&w.m[i][j]!=='.';
+  x.fillStyle='#111';for(let i=-1;i<=H;i++)for(let j=-1;j<=Wd;j++)if(!on(i,j)&&(on(i-1,j)||on(i+1,j)||on(i,j-1)||on(i,j+1))){const px=w.x+j,py=w.y+i;if(px>=0&&py>=0&&px<20&&py<16)x.fillRect(px,py,1,1)}
+  for(let i=0;i<H;i++)for(let j=0;j<Wd;j++){const ch=w.m[i][j];if(ch==='.')continue;x.fillStyle=WCOL[ch];x.fillRect(w.x+j,w.y+i,1,1)}}
+ return BSPR[key]=cv.toDataURL()}
 // ---------- 상세 화면용 고해상도 캐릭터 초상 ----------
 const PORT={};
 function star(x,cx,cy,r){x.beginPath();x.moveTo(cx,cy-r*2);x.quadraticCurveTo(cx,cy,cx+r*2,cy);x.quadraticCurveTo(cx,cy,cx,cy+r*2);x.quadraticCurveTo(cx,cy,cx-r*2,cy);x.quadraticCurveTo(cx,cy,cx,cy-r*2);x.fill()}
@@ -453,39 +484,43 @@ const ed=el=>`<span class="el" style="background:${EL[el].c}"></span>`;
 const NSTAGE=40,MONO=['fire','water','grass','light','dark'];
 const COLS=[1,3,4,6,8];
 const stBonus=i=>i<35?(Math.floor(i/5)+1)*0.1:0.7;
-function roleTeam(pool,r,mono){
+function roleTeam(pool,r,mono,fixKs){
  const pick=(el,k)=>pool.find(c=>c.el===el&&c.cls===k);
- if(mono)return [pick(mono,'shd'),pick(mono,'hea'),...shuffle(DEAL,r).slice(0,3).map(k=>pick(mono,k))];
+ if(mono)return [pick(mono,'shd'),pick(mono,'hea'),...(fixKs||shuffle(DEAL,r).slice(0,3)).map(k=>pick(mono,k))];
  for(let t=0;t<80;t++){
-  const ks=[...Array(3)].map(()=>DEAL[Math.floor(r()*DEAL.length)]),els=[...Array(5)].map(()=>ELS[Math.floor(r()*5)]);
+  const ks=fixKs||[...Array(3)].map(()=>DEAL[Math.floor(r()*DEAL.length)]),els=[...Array(5)].map(()=>ELS[Math.floor(r()*5)]);
   const team=[pick(els[0],'shd'),pick(els[1],'hea'),...ks.map((k,j)=>pick(els[j+2],k))];
   if(new Set(team.map(c=>c.id)).size<5)continue;
   const cnt={};team.forEach(c=>cnt[c.el]=(cnt[c.el]||0)+1);if(Math.max(...Object.values(cnt))>=4)continue;
   return team}
  return [pick('water','shd'),pick('fire','hea'),pick('grass','inf'),pick('light','arc'),pick('dark','mag')];
 }
-// 배치: 힐러는 맨 뒤, 원거리·암살자는 둘째 줄, 근접은 앞줄, 방패병은 가장 지켜야 할 아군 바로 앞
+// 배치(위 두 줄): 서포터·원거리·암살자는 뒷줄, 근접은 앞줄, 방패병은 가장 지켜야 할 아군(마법사>궁병>서포터>암살자) 바로 앞
 function formation(team,r){
  const sh=team.find(c=>c.cls==='shd'),rest=shuffle(team.filter(c=>c!==sh),r);
- const cols=shuffle([1,2,3,4,5,6,7,8],r).slice(0,4);
- const rowOf=c=>c.cls==='hea'?0:['arc','mag','asn'].includes(c.cls)?1:2;
- const pos=rest.map((c,j)=>({id:c.id,x:cols[j],y:rowOf(c)}));
- let tg=null;for(const k of ['mag','arc','hea','asn','inf','cav']){tg=pos.find(p=>C_[p.id].cls===k);if(tg)break}
- pos.push({id:sh.id,x:tg.x,y:tg.y+1});
+ const back=rest.filter(c=>['hea','arc','mag','asn'].includes(c.cls)),front=rest.filter(c=>!back.includes(c));
+ const bc=shuffle([0,1,2,3,4],r),pos=back.map((c,j)=>({id:c.id,x:bc[j],y:0}));
+ let tg=null;for(const k of ['mag','arc','hea','asn']){tg=pos.find(p=>C_[p.id].cls===k);if(tg)break}
+ const sx=tg?tg.x:2,fc=shuffle([0,1,2,3,4].filter(x=>x!==sx),r);
+ pos.push({id:sh.id,x:sx,y:1});front.forEach((c,j)=>pos.push({id:c.id,x:fc[j],y:1}));
  return pos;
 }
-const teamLabel=team=>team.map(t=>CLS[C_[t.id].cls].n).filter((n,i,a)=>!['방패병','힐러'].includes(n)).join('·');
+const teamLabel=team=>team.map(t=>CLS[C_[t.id].cls].n).filter((n,i,a)=>!['방패병','서포터'].includes(n)).join('·');
+// 딜러 3명의 병종 조합(중복 허용)은 정확히 35가지 → 1~35스테이지에 하나씩 겹치지 않게 배정(리그마다 순서는 다르게)
+// 36~40 속성 결전의 딜러 3명(순서대로 36·37·38·39·40)
+const MONO_KS=[['cav','arc','asn'],['inf','arc','asn'],['inf','cav','mag'],['inf','mag','asn'],['inf','arc','mag']];
+const DCOMBO=[];for(let a=0;a<5;a++)for(let b=a;b<5;b++)for(let c=b;c<5;c++)DCOMBO.push([DEAL[a],DEAL[b],DEAL[c]]);
 const STAGES=LEAGUES.map((L,li)=>{
- const pool=CH.concat(CH3).filter(c=>c.g===L.g),seen=new Set(),out=[];
+ const pool=CH.concat(CH3).filter(c=>c.g===L.g),seen=new Set(),out=[],combos=shuffle(DCOMBO,rng(613*(li+1)+17));
  for(let i=0;i<NSTAGE;i++){
   const mono=i>=35?MONO[i-35]:null;let team,key;
-  for(let at=0;at<40;at++){const r=rng(7919*(li+1)+i*131+at*104729+3);team=roleTeam(pool,r,mono);key=team.map(c=>c.id).sort().join();if(!seen.has(key))break}
+  for(let at=0;at<40;at++){const r=rng(7919*(li+1)+i*131+at*104729+3);team=roleTeam(pool,r,mono,mono?MONO_KS[i-35]:combos[i]);key=team.map(c=>c.id).sort().join();if(!seen.has(key))break}
   seen.add(key);
   out.push({li,i,bonus:stBonus(i),mono,team:formation(team,rng(31*(li+1)+i*977))});
  }
  return out;
 });
-const leagueOpen=li=>li===0||S.unlockAll||S.clr[li-1].length>=NSTAGE;
+const leagueOpen=li=>li===0||S.unlockAll||[...Array(35).keys()].every(k=>S.clr[li-1].includes(k));
 const stageOpen=(li,i)=>leagueOpen(li)&&(S.unlockAll||(i<35?(i===0||S.clr[li].includes(i-1)):[...Array(35).keys()].every(k=>S.clr[li].includes(k))));
 
 // ---------- 상태 ----------
@@ -520,7 +555,7 @@ function clean(o){
  f.bet=Math.max(100,Math.floor(n(o.bet)/100)*100||100);
  f.coupons=(Array.isArray(o.coupons)?o.coupons:[]).filter(c=>typeof c==='string'&&COUPONS[c]);
  f.pS=Math.min(69,Math.max(0,Math.floor(n(o.pS))));f.pSS=Math.min(149,Math.max(0,Math.floor(n(o.pSS))));
- for(const [id0,v] of Object.entries(o.form||{})){const id=mapId(id0);if(id&&Number.isInteger(v)&&v>=0&&v<10)f.form[id]=v}
+ for(const [id0,v] of Object.entries(o.form||{})){const id=mapId(id0);if(id&&Number.isInteger(v)&&v>=0&&v<20)f.form[id]=v}
  return f;
 }
 let S=fresh();
@@ -565,7 +600,7 @@ const stageOk=s=>minGrade()>=s-1;
 function activeStage(){if(stageOk(S.stage))return S.stage;for(let s=5;s>=1;s--)if(stageOk(s))return s;return 0}
 function harvest(online){
  const st=activeStage();if(!st)return null;
- let g=BASE[st-1]*(online?ONLINE:1);const j=Math.random()<0.1;if(j)g*=5;
+ let g=BASE[st-1]*(online?ONLINE:1);const j=Math.random()<0.2;if(j)g*=5;
  S.gold+=g;return{g,j,st};
 }
 function offline(){
@@ -604,27 +639,39 @@ function render(){
  afterRender();
  if(tab==='farm')renderFarmLog();
 }
+const farmNav=cur=>`<div class="fnav"><button class="${cur==='main'?'on':''}" data-act="fnav" data-v="main">자동사냥</button><button class="dreamb ${cur==='dream'?'on':''}" data-act="fnav" data-v="dream">도박장</button><button class="sellb ${cur==='sell'?'on':''}" data-act="fnav" data-v="sell">판매</button></div>`;
+// 판매: A·B·C 카드 여분(보유 장수 - 1)만 금화로 바꿀 수 있음 → 강화·각성 상태는 안전
+const SELL={C:100,B:200,A:400};
+function vSell(){
+ const rows=['A','B','C'].map(g=>{const list=CH.filter(c=>c.g===g&&S.owned[c.id]&&S.owned[c.id].n>1);const tot=list.reduce((a,c)=>a+S.owned[c.id].n-1,0);
+  return `<h3>${gb(g)} ${g}급 · 1장 ${fmt(SELL[g])}G <span class="muted">· 여분 ${tot}장</span></h3>
+  ${tot?`<button class="gold-btn" style="width:100%;margin-bottom:8px" data-act="sellall" data-v="${g}">${g}급 여분 모두 판매 (+${fmt(tot*SELL[g])}G)</button>
+  <div class="sell-list">${list.map(c=>{const sp_=S.owned[c.id].n-1;return `<div class="sell-row" style="background:${EL[c.el].d}">${sp(c)}<span><b>${c.n}</b><br><span class="muted">${EL[c.el].n} · ${CLS[c.cls].n} · 여분 ${sp_}장</span></span><button data-act="sell1" data-v="${c.id}">1장</button><button data-act="sellc" data-v="${c.id}">전부</button></div>`}).join('')}</div>`:'<p class="muted" style="margin:0 0 8px">팔 수 있는 여분이 없어요</p>'}`}).join('');
+ return farmNav('sell')+`<div class="card"><b>카드 판매</b><p class="muted" style="margin:4px 0 0">A·B·C급 카드의 <b>여분</b>만 팔 수 있어요. 캐릭터마다 1장은 남겨서 강화·각성 상태가 지켜져요. 여분은 각성·합성·초월 재료로도 쓰이니 필요한 만큼 남겨 두세요.</p><p style="margin:6px 0 0">보유 <b style="color:var(--gold)">${fmt(S.gold)}G</b></p></div>${rows}`;
+}
+function sellCards(id,k){const o=S.owned[id];k=Math.min(k,o.n-1);if(k<=0)return 0;o.n-=k;const g=k*SELL[C_[id].g];S.gold+=g;return g}
 function vFarm(){
  if(farmSub==='dream')return vDream();
+ if(farmSub==='sell')return vSell();
  const st=activeStage(),deck=S.deck.map(id=>C_[id]);
  const cond=['덱 5명 모두 C급 이상','덱 5명 모두 B급 이상','덱 5명 모두 A급 이상','덱 5명 모두 S급 이상','덱 5명 모두 SS급 이상'];
- return `<div class="row farmhead"><h2>자동사냥</h2><button class="dreamb" data-act="dream">꿈과 희망의 세계</button></div>
+ return farmNav('main')+`
  ${st?'':`<div class="warn"><b>금화가 들어오지 않고 있어요</b><p class="muted" style="margin:4px 0 8px;color:#ffd5dc">덱이 ${S.deck.length}/5명이에요. 5명을 채워야 자동사냥이 돌아가요.</p>${Object.keys(S.owned).length>S.deck.length?'<button class="hot-btn" data-act="filldeck" style="width:100%">빈자리 자동으로 채우기</button>':'<button class="hot-btn" data-act="tab" data-v="gacha" style="width:100%">캐릭터 뽑으러 가기</button>'}</div>`}
  <div class="scene"><div class="sky"></div><div class="party">${deck.map(c=>sp(c)).join('')}</div>${st?`<i class="px mob" style="background-image:url(${sprite('mob'+st,['#8b6b4a','#6b7280','#7c3a2d','#3f6b8a','#7a2d6b'][st-1],'C')})"></i>`:''}</div>
  <div class="bar"><i id="fbar"></i></div><div class="muted" id="fnext"></div>
  <div class="card" style="margin-top:12px"><div class="row" style="justify-content:space-between"><b>${st?`스테이지 ${st} 사냥 중`:'사냥 중지'}</b><span class="muted">1분마다 수확</span></div>
- <p class="muted" style="margin:6px 0 0">${st?`접속 중 ${fmt(BASE[st-1]*ONLINE)}G/분 · 미접속 ${fmt(BASE[st-1])}G/분 · 수확마다 10% 확률로 5배`:'덱을 5명으로 채워야 첫 스테이지에 입장할 수 있어요.'}</p></div>
+ <p class="muted" style="margin:6px 0 0">${st?`접속 중 ${fmt(BASE[st-1]*ONLINE)}G/분 · 미접속 ${fmt(BASE[st-1])}G/분 · 수확마다 20% 확률로 5배`:'덱을 5명으로 채워야 첫 스테이지에 입장할 수 있어요.'}</p></div>
  <h3>파밍 스테이지</h3><div class="stages">${[1,2,3,4,5].map(s=>`<button class="stage ${st===s?'on':''}" data-act="stage" data-v="${s}" ${stageOk(s)?'':'disabled'}><b>${s}</b><span>${cond[s-1]}<br><span class="muted">미접속 ${BASE[s-1]}G/분 · 접속 중 ${BASE[s-1]*ONLINE}G/분</span></span><span>${stageOk(s)?(st===s?'사냥 중':'입장'):'입장 불가'}</span></button>`).join('')}</div>
  <h3>최근 수확</h3><ul class="log" id="flog"></ul>`;
 }
 function renderFarmLog(){const l=$('#flog');if(l)l.innerHTML=S.log.length?S.log.map(h=>`<li class="${h.j?'j':''}"><span>${new Date(h.t).toLocaleTimeString('ko-KR')}</span><span>${h.j?'대박 x5 ':''}+${fmt(h.g)}G</span></li>`).join(''):'<li class="muted">아직 수확 기록이 없어요</li>'}
 
-let clsFilter='all';
+let clsFilter='all',elFilter='all';
 const cb=k=>`<span class="cbadge">${CLS[k].s}</span>`;
 const stars=n=>n?`<span class="stars">${'★'.repeat(n)}</span>`:'';
 function vChars(){
  const own=Object.keys(S.owned).length;
- let list=CH.slice().reverse();if(charFilter!=='all')list=list.filter(c=>c.g===charFilter);if(clsFilter!=='all')list=list.filter(c=>c.cls===clsFilter);
+ let list=CH.slice().reverse();if(charFilter!=='all')list=list.filter(c=>c.g===charFilter);if(clsFilter!=='all')list=list.filter(c=>c.cls===clsFilter);if(elFilter!=='all')list=list.filter(c=>c.el===elFilter);
  const syn=deckSynergy(S.deck.map(id=>C_[id]));
  return `<h2>덱 편성</h2>
  <div class="deck">${[0,1,2,3,4].map(i=>{const c=C_[S.deck[i]];return c?`<button class="slot f" style="background:${EL[c.el].d}" data-act="detail" data-v="${c.id}">${gb(c.g)}${cb(c.cls)}${sp(c)}</button>`:`<div class="slot muted">빈칸</div>`}).join('')}</div>
@@ -633,6 +680,7 @@ function vChars(){
  <h3>도감 ${own}/${CH.length}</h3>
  <div class="chips">${['all',...GR.slice().reverse()].map(g=>`<button class="${charFilter===g?'on':''}" data-act="filter" data-v="${g}">${g==='all'?'전체':g}</button>`).join('')}</div>
  <div class="chips">${['all',...CLSK].map(k=>`<button class="${clsFilter===k?'on':''}" data-act="cfilter" data-v="${k}">${k==='all'?'모든 병종':CLS[k].n}</button>`).join('')}</div>
+ <div class="chips">${['all',...ELS].map(k=>`<button class="${elFilter===k?'on':''}" data-act="efilter" data-v="${k}">${k==='all'?'모든 속성':`${ed(k)} ${EL[k].n}`}</button>`).join('')}</div>
  <div class="grid">${list.map(c=>card(c)).join('')}</div>`;
 }
 function card(c,extra='',act='detail',lab=null,dis=false){
@@ -641,8 +689,11 @@ function card(c,extra='',act='detail',lab=null,dis=false){
  return `<button class="cc ${extra}" data-act="${act}" data-v="${c.id}" ${dis?'disabled':''}>${gb(c.g)}<span class="n">${lab??'x'+o.n}</span>${cb(c.cls)}${sp(c)}<span class="nm">${ed(c.el)} ${c.n}</span><span class="pw">${fmt(pw(c))}</span>${stars(o.aw)}${S.deck.includes(c.id)?'<span class="dk">덱</span>':''}</button>`;
 }
 // 덱 속성 강화: 같은 속성 4명이면 그 속성 캐릭터 체력·공격력 +10%, 5명이면 +20%와 상성 강화
-function deckSynergy(cs){const cnt={};cs.forEach(c=>cnt[c.el]=(cnt[c.el]||0)+1);const e=Object.keys(cnt).find(k=>cnt[k]>=4);
- return{el:e||null,n:e?cnt[e]:0,mul:k=>e===k?(cnt[e]>=5?1.2:1.1):1,boost:e&&cnt[e]>=5?e:null,text:e?`${EL[e].n} ${cnt[e]}명: 체력·공격력 +${cnt[e]>=5?20:10}%${cnt[e]>=5?' · 상성 강화':''}`:''}}
+// 보병 지휘: 보병 1명당 그 보병 자신을 뺀 아군의 체력·공격력 +5%(합연산, 다른 보병도 받음)
+const INF_CMD=0.05;
+function deckSynergy(cs){const cnt={};cs.forEach(c=>cnt[c.el]=(cnt[c.el]||0)+1);const e=Object.keys(cnt).find(k=>cnt[k]>=4),ni=cs.filter(c=>c.cls==='inf').length;
+ const et=e?`${EL[e].n} ${cnt[e]}명: 체력·공격력 +${cnt[e]>=5?20:10}%${cnt[e]>=5?' · 상성 강화':''}`:'',it=ni?`보병 지휘 ${ni}명: 다른 아군 +${ni*5}%${ni>1?`(보병은 +${(ni-1)*5}%)`:''}`:'';
+ return{el:e||null,n:e?cnt[e]:0,ni,mul:(k,cls)=>(e===k?(cnt[e]>=5?1.2:1.1):1)*(1+INF_CMD*(ni-(cls==='inf'?1:0))),boost:e&&cnt[e]>=5?e:null,text:[et,it].filter(Boolean).join(' · ')}}
 // 강화 합계(체력·공격력에 똑같이, 모두 합연산): 골드 2%×5 · 각성 10%×5 · 체단실 0.2%/시간(최대 10%) · 초월(C 0.1% · B 0.2% · A 0.4% / 장, 상한 없음)
 const GOLDP=0.02,AWP=0.10,GCOST=[1,2,4,7,12],GRATE=[1,0.85,0.7,0.55,0.4],TCV={C:1,B:2,A:4};
 const trB=id=>Math.min(50,S.owned[id]?.tr||0)*0.002;
@@ -653,8 +704,8 @@ const curAtk=c=>Math.round(c.atk*(1+bonus(c.id)));
 const pct=x=>(Math.round(x*1000)/10)+'%';
 // 전투력: C급 강화 없음 = 1000. 병종은 무시하고 등급 배율 × (1 + 강화 합계) × 속성 강화
 const pw=(c,b=bonus(c.id))=>Math.round(1000*GM[c.g]*(1+b));
-function deckPower(ids,f=c=>pw(c)){const cs=ids.map(id=>C_[id]),syn=deckSynergy(cs);return Math.round(cs.reduce((a,c)=>a+f(c)*syn.mul(c.el),0))}
-function teamPower(team,m){const cs=team.map(t=>C_[t.id]),syn=deckSynergy(cs);return Math.round(cs.reduce((a,c)=>a+1000*GM[c.g]*m(c)*syn.mul(c.el),0))}
+function deckPower(ids,f=c=>pw(c)){const cs=ids.map(id=>C_[id]),syn=deckSynergy(cs);return Math.round(cs.reduce((a,c)=>a+f(c)*syn.mul(c.el,c.cls),0))}
+function teamPower(team,m){const cs=team.map(t=>C_[t.id]),syn=deckSynergy(cs);return Math.round(cs.reduce((a,c)=>a+1000*GM[c.g]*m(c)*syn.mul(c.el,c.cls),0))}
 function powerCmp(rec,mine){const ok=mine>=rec;return `<div class="pwcmp"><div><span class="muted">권장 전투력</span><b>${fmt(rec)}</b></div><div><span class="muted">내 전투력</span><b class="${ok?'ok':'ng'}">${fmt(mine)}</b></div></div>${S.deck.length<5?'<p class="muted" style="margin:4px 0 0">덱 5명을 채워야 도전할 수 있어요</p>':''}`}
 function detail(id){
  const c=C_[id],o=S.owned[id],inDeck=S.deck.includes(id),p=parts(id);
@@ -686,15 +737,11 @@ function vGacha(){
 function rollGrade(){let r=Math.random()*100;for(const [g,p] of PROB){if(r<p)return g;r-=p}return'C'}
 function randChar(g){const p=CH.filter(c=>c.g===g);return p[Math.floor(Math.random()*p.length)]}
 const power=c=>curHp(c)*curAtk(c);
-// 역할을 고려한 자동 편성: 방패병 1 · 힐러 1(있으면) + 나머지는 가장 강한 딜러, 훈련 중인 캐릭터는 제외
+// 자동 편성: 역할과 상관없이 전투력이 가장 높은 순서(훈련 중인 캐릭터는 제외)
 function autoPick(keep){
- const free=Object.keys(S.owned).map(id=>C_[id]).filter(c=>!keep.includes(c.id)&&S.gym?.id!==c.id).sort((a,b)=>power(b)-power(a));
- const out=keep.slice(),has=k=>out.some(id=>C_[id].cls===k),take=f=>{const c=free.find(c=>!out.includes(c.id)&&f(c));if(c&&out.length<5)out.push(c.id)};
- if(!has('shd'))take(c=>c.cls==='shd');if(!has('hea'))take(c=>c.cls==='hea');
- while(out.length<5){const c=free.find(c=>!out.includes(c.id)&&canAtkC(c))||free.find(c=>!out.includes(c.id));if(!c)break;out.push(c.id)}
- return out;
+ const free=Object.keys(S.owned).map(id=>C_[id]).filter(c=>!keep.includes(c.id)&&S.gym?.id!==c.id).sort((a,b)=>pw(b)-pw(a));
+ return keep.concat(free.slice(0,Math.max(0,5-keep.length)).map(c=>c.id));
 }
-const canAtkC=c=>c.cls!=='shd'&&c.cls!=='hea';
 function fillDeck(){if(S.deck.length>=5)return 0;const before=S.deck.length;S.deck=autoPick(S.deck);return S.deck.length-before}
 
 function addCard(id){const o=S.owned[id]||(S.owned[id]={n:0,g:0,aw:0,tr:0,tc:0});o.n++;return o.n===1}
@@ -798,6 +845,7 @@ function tcModal(){
 const UACT={
  upsub:v=>{upSub=v;render()},
  cfilter:v=>{clsFilter=v;render()},
+ efilter:v=>{elFilter=v;render()},
  goldpick:v=>goldModal(v),
  gup:v=>{const c=C_[v],o=S.owned[v],lv=o.g;if(lv>=5)return;const cost=UPC[c.g]*GCOST[lv];if(S.gold<cost)return;S.gold-=cost;const ok=Math.random()<GRATE[lv];if(ok)o.g++;save();render();goldModal(v);sfx(ok?'win':'lose');toast(ok?`강화 성공! ${o.g}단계 (+${o.g*2}%)`:'강화 실패… 골드만 사라졌어요')},
  awkpick:v=>awkModal(v),
@@ -814,18 +862,18 @@ function vBoss(){
   return `<button class="st ${done?'clr':lock?'lock':nx?'next':''}" data-act="preview" data-v="${i}" ${lock?'disabled':''}><b>${i+1}</b><span class="dots">${st.team.map(t=>ed(C_[t.id].el)).join('')}</span><span class="muted">${done?'클리어':lock?'잠김':st.mono?EL[st.mono].n+' 결전':'+'+Math.round(st.bonus*100)+'%'}</span></button>`};
  return `<h2>보스전</h2>
  <div class="lg">${LEAGUES.map((l,i)=>`<button class="${i===li?'on':''}" data-act="league" data-v="${i}" style="border-bottom:4px solid ${l.c}">${l.n}<small>${l.g}급 · ${S.clr[i].length}/${NSTAGE}</small></button>`).join('')}</div>
- ${open?'':`<div class="card muted">${LEAGUES[li-1].n} 리그 ${NSTAGE}스테이지를 모두 깨면 열려요.</div>`}
+ ${open?'':`<div class="card muted">${LEAGUES[li-1].n} 리그 1~35스테이지를 모두 깨면 열려요.</div>`}
  <h3>1~35 스테이지 <span class="muted">· 순서대로 열려요 · 5스테이지마다 적 +10%</span></h3>
  <div class="st-grid">${STAGES[li].slice(0,35).map(tile).join('')}</div>
- <h3>36~40 속성 결전 <span class="muted">· 35를 깨면 한 번에 열려요</span></h3>
+ <h3>36~40 속성 결전 <span class="muted">· 35를 깨면 다음 리그와 함께 한 번에 열려요</span></h3>
  <p class="muted" style="margin:-4px 0 8px">한 속성 5명으로 구성된 적(+70%)이 속성 강화(+20% · 상성 강화)까지 받아요.</p>
  <div class="st-grid">${STAGES[li].slice(35).map(tile).join('')}</div>
- <p class="muted">모든 적 팀은 방패병 1 · 힐러 1 · 딜러 3으로 구성돼요 · 첫 클리어 보상: ${li===5?'뽑기권 10장 + 5,000G':'뽑기권 5장'}</p>`;
+ <p class="muted">적 팀은 방패병 1 · 서포터 1이 고정이고, 1~35스테이지의 딜러 3명 병종 조합은 스테이지마다 모두 달라요 · 첫 클리어 보상: ${li===5?'뽑기권 10장 + 5,000G':'뽑기권 5장'}</p>`;
 }
 const bossEStat=st=>c=>({hp:Math.round(c.hp*(1+st.bonus)),atk:Math.round(c.atk*(1+st.bonus))});
 function teamCard(team,es,lv){const syn=deckSynergy(team.map(t=>C_[t.id]));
  return `<div class="res-grid">${team.map(t=>{const c=C_[t.id];return `<div class="cc" style="background:${EL[c.el].d}">${gb(c.g)}${cb(c.cls)}${sp(c)}<span class="nm">${c.n}${lv?`(+${lv})`:''}</span></div>`}).join('')}</div>
- <div class="card" style="margin-top:10px;font-size:13px">${team.map(t=>{const c=C_[t.id],v=es(c),m=syn.mul(c.el);return `<div>${ed(c.el)} <b>${CLS[c.cls].n}</b> ${c.n}${lv?`(+${lv})`:''} · 체력 ${fmt(v.hp*m)} · 공격 ${fmt(v.atk*m)} · 이동 ${c.mob} · 사거리 ${c.rng}</div>`}).join('')}
+ <div class="card" style="margin-top:10px;font-size:13px">${team.map(t=>{const c=C_[t.id],v=es(c),m=syn.mul(c.el,c.cls);return `<div>${ed(c.el)} <b>${CLS[c.cls].n}</b> ${c.n}${lv?`(+${lv})`:''} · 체력 ${fmt(v.hp*m)} · 공격 ${fmt(v.atk*m)} · 이동 ${c.mob} · 사거리 ${c.rng}</div>`}).join('')}
  ${syn.text?`<p style="margin:8px 0 0;color:var(--hot)">적 속성 강화 · ${syn.text}</p>`:''}`;
 }
 function deckLine(){const s=deckSynergy(S.deck.map(id=>C_[id]));return `<p class="muted" style="margin:6px 0 0">내 덱: ${S.deck.map(id=>CLS[C_[id].cls].n).join(' · ')||'없음'}${s.text?` · ${s.text}`:''}</p>`}
@@ -835,7 +883,7 @@ function preview(i){
  <p class="muted" style="margin:-4px 0 10px">적 체력·공격력 +${Math.round(st.bonus*100)}% · 딜러: ${teamLabel(st.team)}</p>
  ${powerCmp(teamPower(st.team,()=>1+st.bonus),deckPower(S.deck))}
  ${teamCard(st.team,bossEStat(st))}
- <p class="muted" style="margin:8px 0 0">${st.mono?`추천: ${counterTip(st.mono)}`:'방패병 옆의 적은 방패병이 대신 맞아요. 은신 암살자나 마법사로 방패병을 뚫어보세요.'}</p>${deckLine()}</div>
+ <p class="muted" style="margin:8px 0 0">${st.mono?`추천: ${counterTip(st.mono)}`:'방패병이 수비하는 적을 근접 공격하면 반격을 받아요. 원거리 공격이나 은신한 암살자는 반격을 받지 않아요.'}</p>${deckLine()}</div>
  <div class="row"><button class="hot-btn" data-act="fight" data-v="${i}" ${S.deck.length<5?'disabled':''}>${S.deck.length<5?'덱 5명 필요':'도전'}</button><button data-act="close">닫기</button></div>`);
 }
 function counterTip(dom){return({water:'풀 속성 (1.5배), 빛 속성 (1.25배)',fire:'물 속성 (1.5배), 빛 속성 (1.25배)',grass:'불 속성 (1.5배), 빛 속성 (1.25배)',light:'어둠 속성 (1.95배)',dark:'물·불·풀 속성 (1.25배)'})[dom]}
@@ -961,18 +1009,19 @@ const HELP=[
   <p>모든 카드는 한 장씩 따로 확률이 적용되고, 등급이 정해지면 그 등급 35명 중 하나가 무작위로 나와요.</p>
   <p><b>10회 뽑기 보장</b> 10장 중 A급 이상이 하나도 없으면, 가장 높은 등급 카드(B급, 없으면 C급) 1장이 A급으로 바뀌어요.</p>
   <p><b>천장</b> S·SS 없이 70번째 뽑기는 S급 확정, SS 없이 150번째 뽑기는 SS급 확정이에요. 남은 횟수는 뽑기 화면에 나와요.</p>`],
- ['자동사냥 (파밍)',`<p>1분마다 금화가 들어오고, 매번 10% 확률로 5배가 들어와요. 게임을 켜 두면 3배 빠르게, 꺼 두면 기본 속도로 쌓여요.</p>
+ ['자동사냥 (파밍)',`<p>1분마다 금화가 들어오고, 매번 20% 확률로 5배가 들어와요. 게임을 켜 두면 5배 빠르게, 꺼 두면 기본 속도로 쌓여요.</p>
   <table class="mt"><tr><th>스테이지</th><th>입장 조건</th><th>미접속 수익</th></tr>${[1,2,3,4,5].map(i=>`<tr><td>${i}</td><td>덱 5명 모두 ${['C','B','A','S','SS'][i-1]}급 이상</td><td>${BASE[i-1]}G/분</td></tr>`).join('')}</table>`],
  ['보스전',`<p><b>리그</b> 브론즈(C급) · 실버(B급) · 골드(A급) · 플래티넘(S급) · 다이아(SS급) · 챌린저(SSS급), 리그마다 40스테이지예요. SSS급은 챌린저 리그에만 나오는 적으로, SS급과 같은 병종에 체력·공격력만 1.18배예요.</p>
-  <p><b>스테이지</b> 1~35는 순서대로 열리고, 5스테이지마다 적이 10%씩 강해져요(1~5 +10% … 31~35 +70%). 36~40은 35를 깨면 한 번에 열리는 속성 결전으로, 한 속성 5명(+70%)이 속성 강화까지 받아요.</p>
-  <p><b>적 구성</b> 모든 적 팀은 방패병 1 · 힐러 1 · 딜러 3이에요. 적은 역할에 맞게 움직여요: 방패병은 지킬 아군 옆으로, 힐러는 다친 아군을 치료하고, 딜러는 처치할 수 있는 대상과 힐러·마법사를 노려요.</p>
-  <p><b>진행</b> 세로 10×20 전장에서 적은 위, 나는 아래에서 시작해요. 시작 전에 맨 아랫줄에 자유롭게 배치하고, 한 턴에 각 진영이 1명만 움직여요. 이동 후 공격·치료할 수 있고, 그러면 턴이 끝나요. 50턴이 지나면 5턴마다 맨 윗줄과 맨 아랫줄이 하나씩 사라져(사라지는 줄에 있던 캐릭터는 안쪽으로 밀려나요) 결국 가운데에서 맞붙게 돼요. 다음에 사라질 줄은 붉게 표시돼요.</p>
-  <p><b>자동전투</b> 공격할 수 있으면 아무 적이나 공격하고, 다친 아군이 있으면 치료해요. 상성·방패병 위치를 따지지 않으니 스펙이 높을 때 쓰세요.</p>
+  <p><b>스테이지</b> 1~35는 순서대로 열리고, 5스테이지마다 적이 10%씩 강해져요(1~5 +10% … 31~35 +70%). 35를 깨면 36~40 속성 결전과 다음 리그가 한 번에 열려요. 속성 결전은 한 속성 5명(+70%)이 속성 강화까지 받아요.</p>
+  <p><b>적 구성</b> 적 팀은 방패병 1 · 서포터 1이 고정이고, 1~35스테이지는 딜러 3명의 병종 조합(35가지)이 스테이지마다 모두 달라요. 속성 결전은 그 속성의 딜러 3명이에요. 적도 자동전투와 같은 방식으로 싸워요.</p>
+  <p><b>진행</b> 가로 5 × 세로 12 전장에서 적은 위, 나는 아래에서 시작해요. 시작 전에 맨 아랫줄에 자유롭게 배치해요. 한 진영의 <b>차례</b>마다 캐릭터 3명이 한 번씩 <b>턴</b>을 써요(이동 후 행동). 기동은 목적지까지의 최단거리로만 셈해요. 50차례가 지나면 5차례마다 맨 윗줄과 맨 아랫줄이 하나씩 사라져 결국 가운데에서 맞붙게 돼요. 다음에 사라질 줄은 붉게 표시돼요.</p>
+  <table class="mt"><tr><th>병종</th><th>이동·사거리</th><th>특징</th></tr>${CLSK.map(k=>`<tr><td>${CLS[k].n}</td><td>${CLS[k].mob} · ${CLS[k].rng}</td><td>${CLS[k].d}</td></tr>`).join('')}</table>
+  <p><b>자동전투</b> 다섯 명이 진영을 맞춰 고르게 전진해서, 한 명이 쓰러져도 다음 차례에 딜러들이 집중 공격으로 받아칠 수 있게 해요. 서포터는 다친 아군 치료가 1순위, 다친 아군이 없으면 암살자 > 기병 > 마법사 > 궁병 > 보병 > 방패병 순으로 버프를 걸어요. 딜러는 함께 치면 처치할 수 있는 적부터 노리고, 기병은 돌격 거리를 확보해 공격한 뒤 추가 이동으로 거리를 벌려요. 방패병은 차례의 마지막 턴에 다음 차례에 죽을 수 있는 아군 > 마법사 > 암살자 > 서포터 > 궁병 > 기병 > 보병 순으로 수비하고, 지킬 아군이 없을 때만 선제공격해요.</p>
   <p><b>보상</b> 첫 클리어마다 뽑기권 5장, 챌린저 리그는 뽑기권 10장 + 5,000G예요.</p>`],
- ['시련의 탑',`<p>보스전 다이아 1~15를 모두 깨면 열려요. 탑마다 100층이고 아래층부터 차례대로 올라가며, 층마다 첫 클리어 보상은 3,000G예요. 적은 방패병 1 · 힐러 1 · 딜러 3으로 나오고, 이름 옆 (+n)은 체력·공격력 강화 단계(+1 = 5%)예요.</p>
+ ['시련의 탑',`<p>처음부터 열려 있어요. 탑마다 100층이고 아래층부터 차례대로 올라가며, 층마다 첫 클리어 보상은 3,000G예요. 적은 방패병 1 · 서포터 1 · 딜러 3으로 나오고, 이름 옆 (+n)은 체력·공격력 강화 단계(+1 = 5%)예요.</p>
   <p><b>역전의 탑</b> 아군과 적 모두 SS ×1 · S ×1.39 · A ×1.94 · B ×2.70 · C ×3.76 보정을 받아 낮은 등급일수록 강해져요. 적은 모두 C급이고 10층마다 +5%씩 강해져요(1~10층 +0%, 91~100층 +45%).</p>
   <p><b>헬창의 탑</b> 골드 강화·각성·초월은 무시되고 체단실 훈련 효과만 4배로 적용돼요. 적은 모두 SS급이고 1~10층 +5%부터 10층마다 +5%씩 강해져요(91~100층 +50%).</p>`],
- ['꿈과 희망의 세계',`<p>자동사냥 화면의 버튼으로 들어가는 미니게임이에요. 베팅 금액을 직접 입력하고(100G 단위), 네 게임 모두 <b>기대값 100%</b>로 설계돼서 오래 하면 평균적으로 금화가 늘지도 줄지도 않아요.</p>
+ ['도박장',`<p>자동사냥 화면의 버튼으로 들어가는 미니게임이에요. 베팅 금액을 직접 입력하고(100G 단위), 네 게임 모두 <b>기대값 100%</b>로 설계돼서 오래 하면 평균적으로 금화가 늘지도 줄지도 않아요.</p>
   <table class="mt"><tr><th>게임</th><th>규칙</th></tr>
   <tr><td>홀짝</td><td>1~100 중 나온 숫자의 홀짝을 맞히면 2배.</td></tr>
   <tr><td>사다리</td><td>4줄 중 당첨(판돈 2배) 1 · ×2 한 번 더(판돈 2배로 다시) 1 · 꽝 2.</td></tr>
@@ -982,7 +1031,7 @@ const HELP=[
   <p>클라우드 저장을 쓸 수 있는 계정이면 위쪽에 6자리 접속 코드가 표시되고, 그 코드로 다른 기기에서 이어서 할 수 있어요.</p>
   <p><b>리세마라</b>를 하면 캐릭터·금화·진행도가 모두 지워지고 뽑기권 20장으로 다시 시작해요. 쿠폰도 다시 쓸 수 있어요.</p>`]
 ];
-// ---------- 꿈과 희망의 세계 (미니게임) ----------
+// ---------- 도박장 (미니게임) ----------
 // 공정 설계: 모든 게임의 기대값 = 베팅액의 100% (장기적으로 금화가 늘지도 줄지도 않음, 운에 따라 출렁임만 있음)
 //  홀짝: 1/2 확률 ×2 → 1/2 × 2 = 1
 //  가위바위보: 승 ×1.8 · 패 0 · 첫 무승부는 판돈 ×2로 한 판 더(승 ×3.6), 두 번째 무승부는 패배 → 1/3×1.8 + 1/9×3.6 = 1
@@ -1017,7 +1066,7 @@ function collectPending(){
 }
 function vDream(){
  clampBet();
- const head=`<button class="back" data-act="dreamexit">‹ 자동사냥</button><h2>꿈과 희망의 세계</h2>`;
+ const head=farmNav('dream');
  const lockB=G&&G.st!=='idle';
  const bet=`<div class="card betbox"><label class="muted" for="betin">베팅 금액 (100G 단위)</label>
   <div class="row betrow"><input id="betin" type="number" inputmode="numeric" min="100" step="100" value="${S.bet}" ${lockB?'disabled':''}><span class="gtxt">G</span><button data-act="bet" data-v="max" ${lockB?'disabled':''}>최대</button></div>
@@ -1072,6 +1121,10 @@ function drawLadder(p){
 }
 const DACT={
  dream:()=>{farmSub='dream';render()},
+ fnav:v=>{if(farmSub==='dream'&&v!=='dream')collectPending();farmSub=v;render()},
+ sell1:v=>{const g=sellCards(v,1);if(g){save();sfx('gacha');toast(`+${fmt(g)}G`)}render()},
+ sellc:v=>{const g=sellCards(v,S.owned[v].n-1);if(g){save();sfx('gacha');toast(`+${fmt(g)}G`)}render()},
+ sellall:v=>{let g=0;CH.filter(c=>c.g===v&&S.owned[c.id]).forEach(c=>g+=sellCards(c.id,S.owned[c.id].n-1));if(g){save();sfx('gacha');toast(`${v}급 여분 판매 +${fmt(g)}G`)}render()},
  dreamexit:()=>{collectPending();farmSub='main';render()},
  dgame:v=>{G={k:v,st:'idle',pot:0};render()},
  dgquit:()=>{collectPending();render()},
@@ -1108,7 +1161,7 @@ const DACT={
 // ---------- 전투 탭: 허브 · 시련의 탑 ----------
 let fsub='hub',twSel=0,gymTimer=null;
 const dur=ms=>{const m=Math.floor(ms/60000);return `${Math.floor(m/60)}시간 ${m%60}분`};
-const towerOpen=()=>[...Array(15).keys()].every(i=>S.clr[4].includes(i));
+const towerOpen=()=>true;
 const back=(to='hub',label='전투')=>`<button class="back" data-act="fsub" data-v="${to}">‹ ${label}</button>`;
 function vFight(){
  if(fsub==='tower'&&towerOpen())return vTower();
@@ -1186,7 +1239,8 @@ function afterRender(){if(tab==='up'&&upSub==='gym')gymAnim();else clearInterval
 // ---------- 전투 ----------
 let B=null;
 const DIRS=[[1,0],[-1,0],[0,1],[0,-1]];
-const BW=10,BH=20;
+const BW=5,BH=12;
+const ACTS=3; // 한 턴에 진영마다 움직일 수 있는 캐릭터 수
 const inB=(x,y)=>x>=0&&x<BW&&y>=(B?B.top:0)&&y<=(B?B.bot:BH-1);
 // 50턴이 지나면 5턴마다(55·60·…턴) 맨 윗줄과 맨 아랫줄이 하나씩 사라져 결국 가운데에서 만나게 됨
 const SHRINK_FROM=50,SHRINK_EVERY=5;
@@ -1202,43 +1256,51 @@ function mult(a,d,boost){
  if(a==='dark'&&d==='light')return boost?2.16:1.95;
  return 1;
 }
-const canAtk=u=>u.c.cls!=='shd'&&u.c.cls!=='hea';
-const isMelee=u=>u.c.cls==='inf'||u.c.cls==='cav';
+// ===== 전투 규칙 v3 =====
+// 기동은 목적지까지의 최단거리(막힌 칸은 돌아감). 한 진영의 '차례' = 캐릭터 3명의 '턴'
+const isMeleeAtk=a=>a.c.cls==='inf'||a.c.cls==='cav'||a.c.cls==='shd'||(a.c.cls==='asn'&&!a.stealth);
 const boostOf=u=>B.boost[u.side]===u.c.el;
-function reach(u){const out=[],seen=new Set([u.x+','+u.y]),q=[[u.x,u.y,0]];while(q.length){const [x,y,d]=q.shift();if(d>=u.c.mob)continue;for(const [dx,dy] of DIRS){const nx=x+dx,ny=y+dy,k=nx+','+ny;if(!inB(nx,ny)||seen.has(k)||at(nx,ny))continue;seen.add(k);out.push({x:nx,y:ny,d:d+1});q.push([nx,ny,d+1])}}return out}
-// a가 거리 d에서 t를 칠 때의 피해 (방패병 대신맞기 판정 전)
-function rawDmg(a,t,d){let m=mult(a.c.el,t.c.el,boostOf(a));
- if(a.c.cls==='mag'&&t.c.cls==='shd')m*=1.5;
- if(a.c.cls==='arc')m*=ARC_FALL(d);
- if(a.c.cls==='asn')m*=a.stealth?2:0.5;
- return Math.max(1,Math.round(a.atk*m))}
-// 대신 맞아줄 방패병: 은신한 암살자의 공격이 아니면, 대상 바로 옆(상하좌우)의 아군 방패병(체력이 가장 많은 쪽)
-function guardOf(a,t){if(a.c.cls==='asn'&&a.stealth)return null;let g=null;for(const s of B.units)if(s.hp>0&&s.side===t.side&&s!==t&&s.c.cls==='shd'&&dist(s.x,s.y,t.x,t.y)===1&&(!g||s.hp>g.hp))g=s;return g}
-// 공격 결과 예측. 반격은 방패병이 살아남았고 공격자가 보병·기병일 때만(대신 맞은 경우 2칸까지), 기병에게 1.5배
-function predict(a,t,fx=a.x,fy=a.y){
- const g=guardOf(a,t),def=g||t,dm=rawDmg(a,def,dist(fx,fy,t.x,t.y));
- let cnt=0;
- if(def.c.cls==='shd'&&def.hp>dm&&isMelee(a)&&dist(fx,fy,def.x,def.y)<=(g?2:1))cnt=Math.max(1,Math.round(def.atk*mult(def.c.el,a.c.el,boostOf(def))*(a.c.cls==='cav'?1.5:1)));
- return{def,dm,cnt,guard:!!g}}
+const prog=(side,y)=>side==='p'?BH-1-y:y; // 전진한 정도
+function reach(u,mob=u.c.mob){const out=[],seen=new Set([u.x+','+u.y]),q=[[u.x,u.y,0]];while(q.length){const [x,y,d]=q.shift();if(d>=mob)continue;for(const [dx,dy] of DIRS){const nx=x+dx,ny=y+dy,k=nx+','+ny;if(!inB(nx,ny)||seen.has(k)||at(nx,ny))continue;seen.add(k);out.push({x:nx,y:ny,d:d+1});q.push([nx,ny,d+1])}}return out}
+const ARC_M=d=>d>=4?1:d===3?0.9:d===2?0.8:0.7;            // 궁병: 4칸 100% · 3칸 90% · 2칸 80% · 1칸 70%
+const POSTMV={cav:3,asn:2}; // 공격 후 추가 이동
+const CAV_M=m=>0.5+0.1*Math.min(5,Math.max(0,m));          // 기병: 이동 0~5칸 → 50%~100%
+// t를 수비 중인 방패병(t가 방패병 자신이거나 방패병이 고른 아군이고, 아직 2칸 안에 있을 때)
+function defOf(t){for(const s of B.units)if(s.hp>0&&s.side===t.side&&s.c.cls==='shd'&&s.def&&(s===t||s.def===t.id&&dist(s.x,s.y,t.x,t.y)<=2))return s;return null}
+// a가 거리 d에서(이번 턴 이동 mv칸) t를 칠 때의 피해
+function rawDmg(a,t,d,mv=0){let m=mult(a.c.el,t.c.el,boostOf(a));const k=a.c.cls;
+ if(k==='cav')m*=CAV_M(mv);
+ else if(k==='shd')m*=0.6;
+ else if(k==='arc')m*=ARC_M(d)*(t.hp>=t.max*0.5?1.2:1); // 궁병: 체력 50% 이상인 적에게 1.2배
+ else if(k==='mag'&&t.c.cls==='shd')m*=1.5;
+ else if(k==='asn')m*=a.stealth?(t.c.cls==='mag'?(defOf(t)?2.5:2):(defOf(t)?2:1.5)):0.5;
+ else if(k==='hea')m*=0.5;
+ return Math.max(1,Math.round((a.atk+(a.buff||0))*m))}
+const cntDmg=(s,a)=>Math.max(1,Math.round((s.atk+(s.buff||0))*mult(s.c.el,a.c.el,boostOf(s))*(a.c.cls==='cav'?1.5:1)));
+// 반격: 수비 중인 대상이 근접 공격(보병·기병·방패병 선제공격·은신 풀린 암살자)을 받으면, 방패병이 사거리와 상관없이 공격력 100%(기병 150%)
+function predict(a,t,fx=a.x,fy=a.y,mv=0){const dm=rawDmg(a,t,dist(fx,fy,t.x,t.y),mv),s=isMeleeAtk(a)?defOf(t):null,ok=s&&(s!==t||s.hp>dm);return{def:t,dm,cnt:ok?cntDmg(s,a):0,sh:ok?s:null}}
 function flash(t){const el=document.getElementById('u-'+t.id);if(!el)return;el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit')}
 function popAt(t,text,cls){const e=document.createElement('div');e.className='pop '+(cls||'');e.textContent=text;e.style.left=(t.x+.5)*100/BW+'%';e.style.top=t.y*100/BH+'%';document.querySelector('.units')?.appendChild(e);setTimeout(()=>e.remove(),1100)}
-function doAttack(a,t){
- const r=predict(a,t),def=r.def,sup=mult(a.c.el,def.c.el,boostOf(a))>1;
- def.hp=Math.max(0,def.hp-r.dm);sfx(sup?'crit':'atk');
- popAt(def,(r.guard?'방어 ':'')+(sup?'상성 ':'')+'-'+r.dm,sup||r.guard?'sup':'');flash(def);
- let log=`${a.c.n} → ${t.c.n}`+(r.guard?` (${def.c.n}이 대신 맞음)`:'')+` -${r.dm}`+(def.hp<=0?` · ${def.c.n} 쓰러짐`:'');
- if(r.cnt){a.hp=Math.max(0,a.hp-r.cnt);setTimeout(()=>{popAt(a,'반격 -'+r.cnt,'cnt');flash(a)},280);log+=` · 반격 -${r.cnt}`+(a.hp<=0?` · ${a.c.n} 쓰러짐`:'')}
- if(a.c.cls==='asn'&&a.stealth){a.stealth=false;a.mv=0;a.stAt=null;log+=' · 은신 풀림'}
+function doAttack(a,t,mv=0){
+ const r=predict(a,t,a.x,a.y,mv),sup=mult(a.c.el,t.c.el,boostOf(a))>1,amb=a.c.cls==='asn'&&a.stealth&&defOf(t),bf=a.buff;
+ t.hp=Math.max(0,t.hp-r.dm);sfx(sup?'crit':'atk');
+ popAt(t,(sup?'상성 ':'')+'-'+r.dm,sup?'sup':'');flash(t);
+ let log=`${a.c.n} → ${t.c.n} -${r.dm}`+(a.c.cls==='cav'?` (돌격 ${mv}칸)`:'')+(amb?' (수비 무시)':'')+(bf?' (버프)':'')+(t.hp<=0?` · ${t.c.n} 쓰러짐`:'');
+ a.buff=0;
+ if(r.cnt){const s=r.sh;a.hp=Math.max(0,a.hp-r.cnt);s.buff=0;setTimeout(()=>{popAt(a,'반격 -'+r.cnt,'cnt');flash(a)},280);log+=` · ${s.c.n} 반격 -${r.cnt}`+(a.hp<=0?` · ${a.c.n} 쓰러짐`:'')}
+ if(a.c.cls==='asn'&&a.stealth){a.stealth=false;a.stOff=B.no;log+=' · 은신 풀림'}
  return log}
-// 힐러: 단일(공격력 100%) · 범위(고른 칸 기준 십자 5칸, 70%)
-const CROSS=[[0,0],[1,0],[-1,0],[0,1],[0,-1]];
-const healAmt=(h,area)=>Math.round(h.atk*(area?0.7:1));
-function healTargets(h,cx,cy,area){if(!area){const t=at(cx,cy);return t&&t.side===h.side?[t]:[]}return CROSS.map(([dx,dy])=>at(cx+dx,cy+dy)).filter(t=>t&&t.side===h.side)}
-const healValue=(h,cx,cy,area)=>healTargets(h,cx,cy,area).reduce((s,t)=>s+Math.min(healAmt(h,area),t.max-t.hp),0);
-function doHeal(h,cx,cy,area){let tot=0;healTargets(h,cx,cy,area).forEach(t=>{const v=Math.min(healAmt(h,area),t.max-t.hp);t.hp+=v;tot+=v;popAt(t,'+'+v,'heal')});sfx('gacha');return `${h.c.n}의 ${area?'범위 치료':'치료'} +${tot}`}
-// 이동(암살자는 은신이 풀린 뒤 이동 거리를 누적, 10칸이 되면 다음 턴에 은신)
-function moveUnit(u,p){u.x=p.x;u.y=p.y;if(u.c.cls==='asn'&&!u.stealth){u.mv+=p.d||0;if(u.mv>=10&&u.stAt==null)u.stAt=B.no}}
-function stealthTick(side){B.units.forEach(u=>{if(u.side===side&&u.hp>0&&u.c.cls==='asn'&&!u.stealth&&u.stAt!=null&&B.no>u.stAt){u.stealth=true;u.mv=0;u.stAt=null;popAt(u,'은신!','sup')}})}
+// 궁병 후퇴사격: 공격 후 뒤쪽(아군은 아래, 적은 위)으로 최대 2칸, 막히면 그 앞에서 멈춤
+function retreat(u){const dy=u.side==='p'?1:-1;let n=0;while(n<2){const ny=u.y+dy;if(!inB(u.x,ny)||at(u.x,ny))break;u.y=ny;n++}return n}
+// 서포터
+const healAmt=h=>Math.round((h.atk+(h.buff||0))*0.8);
+const buffAmt=h=>Math.round(h.atk*0.7);
+function doHeal(h,t){const v=Math.min(healAmt(h),t.max-t.hp);t.hp+=v;h.buff=0;popAt(t,'+'+v,'heal');sfx('gacha');return `${h.c.n} → ${t.c.n} 치료 +${v}`}
+function doBuff(h,t){t.buff=buffAmt(h);popAt(t,'공격 +'+t.buff,'sup');sfx('gacha');return `${h.c.n} → ${t===h?'자신':t.c.n} 버프 (공격력 +${t.buff})`}
+function doDefend(s,t){s.def=t.id;popAt(t,'수비','sup');sfx('move');return `${s.c.n} 수비 → ${t===s?'자신':t.c.n+' · 자신'}`}
+function moveUnit(u,p){u.x=p.x;u.y=p.y}
+// 진영의 차례가 시작될 때: 그 진영 방패병의 수비 해제, 은신이 풀린 뒤 세 차례를 보낸 암살자는 다시 은신
+function sideStart(side){B.units.forEach(u=>{if(u.side!==side||u.hp<=0)return;if(u.c.cls==='shd')u.def=null;if(u.c.cls==='asn'&&!u.stealth&&u.stOff!=null&&B.no>=u.stOff+4){u.stealth=true;u.stOff=null;popAt(u,'은신!','sup')}})}
 
 function startBattle(i){const st=STAGES[bossLeague][i];startFight({mode:'boss',li:bossLeague,i,title:`${LEAGUES[bossLeague].n} ${i+1}`,team:st.team,eStat:bossEStat(st)})}
 // sp: {mode, title, team:[{id,x,y}], pStat(c)→{hp,atk}, eStat(c)→{hp,atk}, eLv(+n 표시), floor(바닥 테마)}
@@ -1246,20 +1308,20 @@ function startFight(sp){
  if(S.deck.length<5)return toast('덱 5명이 필요해요');
  if(S.gym&&S.deck.includes(S.gym.id))return toast(`${C_[S.gym.id].n}은(는) 체단실에서 훈련 중이라 전투에 나갈 수 없어요`);
  closeModal();
- const mk=(c,side,x,y,v,k)=>({id:side+k+c.id,c,side,x,y,hp:v.hp,max:v.hp,atk:v.atk,stealth:c.cls==='asn',mv:0,stAt:null});
+ const mk=(c,side,x,y,v,k)=>({id:side+k+c.id,c,side,x,y,hp:v.hp,max:v.hp,atk:v.atk,stealth:c.cls==='asn',stOff:null,buff:0,def:null});
  const ps=sp.pStat||(c=>({hp:curHp(c),atk:curAtk(c)})),es=sp.eStat||(c=>({hp:c.hp,atk:c.atk}));
- const units=S.deck.map((id,k)=>mk(C_[id],'p',COLS[k],BH-1,ps(C_[id]),k))
+ const units=S.deck.map((id,k)=>mk(C_[id],'p',k,BH-1,ps(C_[id]),k))
   .concat(sp.team.map((t,k)=>{const b=C_[t.id],c=sp.eLv?{...b,n:`${b.n}(+${sp.eLv})`}:b;return mk(c,'e',t.x,t.y,es(b),k)}));
- // 속성 강화 적용(양쪽 모두)
  const boost={};
- ['p','e'].forEach(side=>{const us=units.filter(u=>u.side===side),syn=deckSynergy(us.map(u=>u.c));boost[side]=syn.boost;us.forEach(u=>{const m=syn.mul(u.c.el);u.hp=u.max=Math.round(u.hp*m);u.atk=Math.round(u.atk*m)})});
- const pu=units.filter(u=>u.side==='p'),xs=pu.map(u=>S.form[u.c.id]);
- if(xs.every(v=>Number.isInteger(v))&&new Set(xs).size===xs.length)pu.forEach((u,k)=>u.x=xs[k]);
- B={sp,units,boost,top:0,bot:BH-1,phase:'deploy',turn:'p',sel:null,moved:false,origin:null,pend:null,hmode:'single',no:1,busy:false,log:'배치 단계: 아군을 탭한 뒤 맨 아랫줄의 칸을 탭해 자리를 옮기세요.'};
+ ['p','e'].forEach(side=>{const us=units.filter(u=>u.side===side),syn=deckSynergy(us.map(u=>u.c));boost[side]=syn.boost;us.forEach(u=>{const m=syn.mul(u.c.el,u.c.cls);u.hp=u.max=Math.round(u.hp*m);u.atk=Math.round(u.atk*m)})});
+ // 배치: 아래 두 줄. 저장값 = x + 10×(0: 맨 아랫줄, 1: 그 윗줄)
+ const pu=units.filter(u=>u.side==='p'),xs=pu.map(u=>S.form[u.c.id]),ok=v=>Number.isInteger(v)&&v>=0&&v<20&&v%10<BW;
+ if(xs.every(ok)&&new Set(xs).size===xs.length)pu.forEach((u,k)=>{u.x=xs[k]%10;u.y=BH-1-Math.floor(xs[k]/10)});
+ B={sp,units,boost,top:0,bot:BH-1,phase:'deploy',turn:'p',acted:new Set(),sel:null,moved:false,mvd:0,post:false,mode:'',origin:null,no:1,busy:false,log:'배치 단계: 아군을 탭한 뒤 아래 두 줄의 칸을 탭해 자리를 옮기세요.'};
  const el=$('#battle');el.hidden=false;el.className=sp.floor||'';
  el.innerHTML=`<div class="bt-top"><b></b><span id="bturn" class="turn"></span><span class="row" style="gap:6px"><button id="autob" data-act="auto" style="min-height:32px;padding:4px 10px;font-size:12px">자동 OFF</button><button data-act="surrender" style="min-height:32px;padding:4px 10px;font-size:12px">항복</button></span></div>
  <div class="bwrap"><div class="board"><div class="cells">${[...Array(BW*BH)].map((_,k)=>`<button class="cell${(k%BW+Math.floor(k/BW))%2?' alt':''}" data-act="cell" data-v="${k%BW},${Math.floor(k/BW)}" aria-label="칸 ${k%BW+1},${Math.floor(k/BW)+1}"></button>`).join('')}</div>
- <div class="units">${units.map(u=>`<div class="u ${u.side}" id="u-${u.id}"><i class="px" style="background-image:url(${spr(u.c)})"></i><span class="pe" style="background:${EL[u.c.el].c}"></span><span class="ucl">${CLS[u.c.cls].s}</span><span class="hp"><em></em></span></div>`).join('')}</div></div></div>
+ <div class="units">${units.map(u=>`<div class="u ${u.side}" id="u-${u.id}"><i class="px" style="background-image:url(${bsprite(u.c)})"></i><span class="ust"></span><span class="hp"><em></em></span></div>`).join('')}</div></div></div>
  <div class="bt-log" id="blog"></div><div class="info" id="binfo"></div>`;
  el.querySelector('.bt-top b').textContent=sp.title;
  if(window.ResizeObserver){B.ro=new ResizeObserver(fitBoard);B.ro.observe($('.bwrap'))}fitBoard();drawB();playTrack('battle');
@@ -1269,120 +1331,219 @@ function fitBoard(){const w=$('.bwrap'),b=$('.board');if(!w||!b)return;const c=M
 addEventListener('resize',fitBoard);
 function drawB(){
  let moved=false;
- B.units.forEach(u=>{const e=document.getElementById('u-'+u.id),k=u.x+','+u.y;if(e.dataset.p&&e.dataset.p!==k&&u.hp>0)moved=true;e.dataset.p=k;e.style.left=u.x*100/BW+'%';e.style.top=u.y*100/BH+'%';e.querySelector('em').style.width=Math.max(0,u.hp/u.max*100)+'%';e.classList.toggle('dead',u.hp<=0);e.classList.toggle('sel',B.sel===u);e.classList.toggle('stl',!!u.stealth)});
+ B.units.forEach(u=>{const e=document.getElementById('u-'+u.id),k=u.x+','+u.y;if(e.dataset.p&&e.dataset.p!==k&&u.hp>0)moved=true;e.dataset.p=k;e.style.left=u.x*100/BW+'%';e.style.top=u.y*100/BH+'%';e.querySelector('em').style.width=Math.max(0,u.hp/u.max*100)+'%';e.classList.toggle('dead',u.hp<=0);e.classList.toggle('sel',B.sel===u);e.classList.toggle('stl',!!u.stealth);
+  e.querySelector('.ust').textContent=u.hp>0?(defOf(u)?'🛡':'')+(u.buff?'🗡':''):'';
+  e.classList.toggle('done',B.phase==='battle'&&(u.side==='p'?B.turn==='p'&&B.acted.has(u.id):B.turn==='e'&&B.eacted?.has(u.id)))});
  if(moved)sfx('move');
  const cells=document.querySelectorAll('.cell');cells.forEach(c=>c.className=c.classList.contains('alt')?'cell alt':'cell');
  for(let y=0;y<BH;y++)for(let x=0;x<BW;x++){if(y<B.top||y>B.bot)cells[y*BW+x].classList.add('void');else if(B.no>=SHRINK_FROM&&B.bot-B.top>1&&(y===B.top||y===B.bot))cells[y*BW+x].classList.add('warn')}
- const tb=$('#bturn');const left=B.no<SHRINK_FROM?SHRINK_FROM-B.no+SHRINK_EVERY:SHRINK_EVERY-(B.no-SHRINK_FROM)%SHRINK_EVERY;tb.textContent=B.phase==='deploy'?'배치':B.turn==='p'?`내 턴 ${B.no}`+(B.no>=SHRINK_FROM-5&&B.bot-B.top>1?` · 축소 ${left}턴 후`:''):'적 턴';tb.className='turn'+(B.turn==='e'?' e':'');
+ const tb=$('#bturn');const left=B.no<SHRINK_FROM?SHRINK_FROM-B.no+SHRINK_EVERY:SHRINK_EVERY-(B.no-SHRINK_FROM)%SHRINK_EVERY;tb.textContent=B.phase==='deploy'?'배치':B.turn==='p'?`내 차례 ${B.no} · ${B.acted.size}/${ACTS}`+(B.no>=SHRINK_FROM-5&&B.bot-B.top>1?` · 축소 ${left}차례 후`:''):'적 차례';tb.className='turn'+(B.turn==='e'?' e':'');
  $('#blog').textContent=B.log;
  const u=B.sel;
- if(B.phase==='deploy'){for(let x=0;x<BW;x++)cells[(BH-1)*BW+x].classList.add('dp');info(B.view||u);return}
+ if(B.phase==='deploy'){for(let x=0;x<BW;x++){cells[(BH-1)*BW+x].classList.add('dp');cells[(BH-2)*BW+x].classList.add('dp')}info(B.view||u);return}
  if(u&&B.turn==='p'){
-  if(!B.moved)reach(u).forEach(p=>cells[p.y*BW+p.x].classList.add('mv'));
-  if(canAtk(u))for(let y=0;y<BH;y++)for(let x=0;x<BW;x++){const d=dist(u.x,u.y,x,y);if(d<1||d>u.c.rng)continue;const t=at(x,y);cells[y*BW+x].classList.add(t&&t.side!=='p'?'tg':'rg')}
-  if(u.c.cls==='hea'){for(let y=0;y<BH;y++)for(let x=0;x<BW;x++){if(dist(u.x,u.y,x,y)>u.c.rng)continue;const t=at(x,y);cells[y*BW+x].classList.add(B.hmode==='single'?(t&&t.side==='p'?'ht':'rg2'):'rg2')}
-   if(B.pend)CROSS.forEach(([dx,dy])=>{const x=B.pend.x+dx,y=B.pend.y+dy;if(inB(x,y))cells[y*BW+x].classList.add('ao')})}
+  const mark=(x,y,c)=>cells[y*BW+x].classList.add(c);
+  if(B.post){reach(u,POSTMV[u.c.cls]).forEach(p=>mark(p.x,p.y,'mv'))}
+  else{
+   if(!B.moved)reach(u).forEach(p=>mark(p.x,p.y,'mv'));
+   for(let y=B.top;y<=B.bot;y++)for(let x=0;x<BW;x++){const d=dist(u.x,u.y,x,y),t=at(x,y);
+    if(u.c.cls==='shd'&&B.mode==='def'){if(d<=2&&t&&t.side==='p')mark(x,y,'ht');else if(d<=2)mark(x,y,'rg2');continue}
+    if(u.c.cls==='hea'&&B.mode){if(d<=u.c.rng&&t&&t.side==='p'&&(B.mode==='buff'||t!==u&&t.hp<t.max))mark(x,y,'ht');else if(d>=1&&d<=u.c.rng&&t&&t.side==='e')mark(x,y,'tg');else if(d<=u.c.rng)mark(x,y,'rg2');continue}
+    if(d>=1&&d<=u.c.rng)mark(x,y,t&&t.side==='e'?'tg':'rg')}
+  }
  }
  info(B.view||u);
 }
-const unitLine=u=>`<div class="row">${gb(u.c.g)} ${ed(u.c.el)} <b>${u.c.n}</b> <span class="muted">${CLS[u.c.cls].n} · ${u.side==='p'?'아군':'적군'}${u.c.cls==='asn'?(u.stealth?' · 은신 중':` · 은신까지 이동 ${Math.max(0,10-u.mv)}칸${u.stAt!=null?' (다음 턴 은신)':''}`):''}</span></div>
- <div class="muted" style="margin-top:2px">체력 ${u.hp}/${u.max} · 공격 ${u.atk} · 이동 ${u.c.mob} · 사거리 ${u.c.rng}</div>`;
+const stInfo=u=>u.c.cls!=='asn'?'':u.stealth?' · 은신 중':` · ${Math.max(1,u.stOff+4-B.no)}차례 뒤 은신`;
+const unitLine=u=>`<div class="row">${gb(u.c.g)} ${ed(u.c.el)} <b>${u.c.n}</b> <span class="muted">${CLS[u.c.cls].n} · ${u.side==='p'?'아군':'적군'}${stInfo(u)}${u.buff?` · 버프 +${u.buff}`:''}${defOf(u)?' · 수비받는 중':''}</span></div>
+ <div class="muted" style="margin-top:2px">체력 ${u.hp}/${u.max} · 공격 ${u.atk}${u.buff?`(+${u.buff})`:''} · 이동 ${u.c.mob} · 사거리 ${u.c.rng}</div>`;
 function info(u){
  const box=$('#binfo');
- if(B.phase==='deploy'){box.innerHTML=(u?unitLine(u)+`<div class="muted">${CLS[u.c.cls].d}</div>`:'<span class="muted">아군은 맨 아랫줄(노란 칸) 어디에든 둘 수 있어요. 아군끼리 탭하면 자리가 바뀌어요. 방패병은 지켜줄 아군 바로 옆에 두세요.</span>')+'<div class="row" style="margin-top:8px"><button class="hot-btn" data-act="deployed">전투 시작</button></div>';return}
- if(B.auto&&B.phase==='battle'){box.innerHTML='<span class="muted">자동전투 중이에요. 공격할 수 있으면 반드시 공격하고, 다친 아군이 있으면 힐러가 치료해요. 상성·방패병 위치는 따지지 않아요. 상단 버튼으로 언제든 수동으로 바꿀 수 있어요.</span>';return}
- const heal=u&&u.side==='p'&&u.c.cls==='hea'&&B.sel===u;
- const btns=`<div class="row" style="margin-top:6px">${heal?`<button class="${B.hmode==='single'?'gold-btn':''}" data-act="hmode" data-v="single">단일 치료</button><button class="${B.hmode==='area'?'gold-btn':''}" data-act="hmode" data-v="area">범위 치료</button>`:''}${B.moved?'<button data-act="undo">이동 취소</button>':''}<button class="hot-btn" data-act="wait" ${B.turn!=='p'?'disabled':''}>${B.moved?'턴 종료':'대기'}</button></div>`;
- if(!u){box.innerHTML=`<span class="muted">아군을 탭하면 이동 칸(파랑)과 공격 범위가 보여요. 한 턴에 한 명만 움직이고, 공격·치료하면 턴이 끝나요. 방패병 옆의 적을 치면 방패병이 대신 맞아요.</span>${btns}`;return}
- box.innerHTML=unitLine(u)+(heal?`<div class="muted">${B.hmode==='single'?'초록 칸의 아군을 탭하면 공격력 100%만큼 치료해요.':'사거리 안 칸을 탭하면 십자 범위가 보이고, 한 번 더 탭하면 70%만큼 치료해요.'}</div>`:u.side==='p'&&u.c.cls==='shd'?'<div class="muted">방패병은 공격하지 못해요. 지켜줄 아군 옆으로 이동하세요.</div>':'')+btns;
+ if(B.phase==='deploy'){box.innerHTML=(u?unitLine(u)+`<div class="muted">${CLS[u.c.cls].d}</div>`:'<span class="muted">아군은 아래 두 줄(노란 칸) 어디에든 둘 수 있어요. 아군끼리 탭하면 자리가 바뀌어요.</span>')+'<div class="row" style="margin-top:8px"><button class="hot-btn" data-act="deployed">전투 시작</button></div>';return}
+ if(B.auto&&B.phase==='battle'){box.innerHTML='<span class="muted">자동전투 중이에요. 다섯 명이 진영을 맞춰 고르게 전진하고, 서포터는 치료 → 버프, 딜러는 함께 치면 처치할 수 있는 적부터 노려요. 방패병은 차례의 마지막에 위험한 아군을 수비해요. 상단 버튼으로 언제든 수동으로 바꿀 수 있어요.</span>';return}
+ const mine=u&&u.side==='p'&&B.sel===u;
+ let extra='',mb='';
+ if(mine&&B.post){extra=`파란 칸을 탭하면 최대 ${POSTMV[u.c.cls]}칸 추가 이동해요.`;mb='<button data-act="postskip">추가 이동 안 함</button>'}
+ else if(mine&&u.c.cls==='shd'){extra=B.mode==='def'?'2칸 안의 아군(초록)이나 자신을 탭하면 수비해요. 다음 적 차례 동안 자신과 그 아군이 근접 공격을 받으면 반격해요.':'빨간 칸의 적을 탭하면 공격력 60%로 선제공격해요. 수비하려면 [수비]를 누르세요.';mb=`<button class="${B.mode==='def'?'gold-btn':''}" data-act="mode" data-v="def">수비</button>`}
+ else if(mine&&u.c.cls==='hea'){extra=B.mode==='heal'?`초록 칸의 다친 아군을 탭하면 ${healAmt(u)}만큼 치료해요(자신은 불가).`:B.mode==='buff'?`초록 칸의 아군(자신 포함)을 탭하면 공격력 +${buffAmt(u)} 버프를 걸어요. 다음 공격까지 유지돼요.`:'치료나 버프를 고르거나, 빨간 칸의 적을 탭해 공격력 50%로 공격해요.';mb=`<button class="${B.mode==='heal'?'gold-btn':''}" data-act="mode" data-v="heal">치료</button><button class="${B.mode==='buff'?'gold-btn':''}" data-act="mode" data-v="buff">버프</button>`}
+ else if(mine&&u.c.cls==='cav')extra=`지금 공격하면 돌격 ${B.moved?B.mvd:0}칸 · 공격력 ${Math.round(CAV_M(B.moved?B.mvd:0)*100)}%. 공격 후 3칸 추가 이동할 수 있어요.`;
+ else if(mine&&u.c.cls==='arc')extra='공격하면 자동으로 뒤로 2칸 후퇴해요.';
+ const btns=`<div class="row" style="margin-top:6px">${mb}${B.moved&&!B.post?'<button data-act="undo">이동 취소</button>':''}<button class="hot-btn" data-act="wait" ${B.turn!=='p'?'disabled':''}>차례 종료 (${B.acted.size}/${ACTS})</button></div>`;
+ if(!u){box.innerHTML=`<span class="muted">아군을 탭하면 이동 칸(파랑)과 공격 범위가 보여요. 한 차례에 3명까지 움직일 수 있어요(캐릭터마다 이동 후 행동). 다른 아군을 고르면 이동만 한 캐릭터는 행동을 마친 걸로 쳐요.</span>${btns}`;return}
+ box.innerHTML=unitLine(u)+(extra?`<div class="muted">${extra}</div>`:'')+btns;
 }
 function tapCell(x,y){
  if(!B||B.busy)return;
  if(B.phase==='deploy'){
   const u=at(x,y),s=B.sel;B.view=null;
-  if(u&&u.side==='p'){if(s&&s!==u){[s.x,u.x]=[u.x,s.x];B.sel=null}else B.sel=s===u?null:u;return drawB()}
-  if(s&&!u&&y===BH-1){s.x=x;B.sel=null;return drawB()}
+  if(u&&u.side==='p'){if(s&&s!==u){[s.x,u.x]=[u.x,s.x];[s.y,u.y]=[u.y,s.y];B.sel=null}else B.sel=s===u?null:u;return drawB()}
+  if(s&&!u&&y>=BH-2){s.x=x;s.y=y;B.sel=null;return drawB()}
   if(u){B.view=u;return drawB()}
   return;
  }
  if(B.turn!=='p'||B.auto)return;
  const u=at(x,y),s=B.sel;B.view=null;
+ if(s&&B.post){
+  const rp=!u&&reach(s,POSTMV[s.c.cls]).find(p=>p.x===x&&p.y===y);
+  if(rp){moveUnit(s,rp);B.log+=` · ${s.c.n} 추가 이동`;return finishAct()}
+  if(u&&u.side==='p'&&u!==s&&!B.acted.has(u.id)){finishAct(true);if(!B||B.turn!=='p')return;B.sel=u;B.mode=u.c.cls==='hea'?'heal':'';B.log=`${u.c.n} 선택 · 행동 ${B.acted.size}/${ACTS}`;return drawB()}
+  if(u){B.view=u;return drawB()}
+  return;
+ }
  if(s){
   const d=dist(s.x,s.y,x,y),rp=!B.moved&&!u&&reach(s).find(p=>p.x===x&&p.y===y);
-  if(rp){B.origin={x:s.x,y:s.y,mv:s.mv,stAt:s.stAt};moveUnit(s,rp);B.moved=true;B.pend=null;B.log=`${s.c.n} 이동`;return drawB()}
-  if(canAtk(s)&&u&&u.side==='e'&&d>=1&&d<=s.c.rng)return act(()=>doAttack(s,u));
-  if(s.c.cls==='hea'&&d<=s.c.rng){
-   if(B.hmode==='area'){if(B.pend&&B.pend.x===x&&B.pend.y===y)return act(()=>doHeal(s,x,y,true));B.pend={x,y};return drawB()}
-   if(u&&u.side==='p'&&u.hp<u.max)return act(()=>doHeal(s,x,y,false));
-  }
+  if(rp){B.origin={x:s.x,y:s.y};moveUnit(s,rp);B.moved=true;B.mvd=rp.d;B.log=`${s.c.n} 이동 ${rp.d}칸`;return drawB()}
+  if(s.c.cls==='shd'&&B.mode==='def'&&u&&u.side==='p'&&d<=2)return act(()=>doDefend(s,u));
+  if(s.c.cls==='hea'&&B.mode==='heal'&&u&&u.side==='p'&&u!==s&&u.hp<u.max&&d<=s.c.rng)return act(()=>doHeal(s,u));
+  if(s.c.cls==='hea'&&B.mode==='buff'&&u&&u.side==='p'&&d<=s.c.rng)return act(()=>doBuff(s,u));
+  if(u&&u.side==='e'&&d>=1&&d<=s.c.rng)return act(()=>{let l=doAttack(s,u,B.moved?B.mvd:0);if(s.hp>0&&s.c.cls==='arc'){const n=retreat(s);if(n)l+=` · ${n}칸 후퇴`}return l},s.c.cls==='cav'||s.c.cls==='asn');
  }
- if(u&&u.side==='p'&&!B.moved){B.sel=u;B.pend=null;B.log=`${u.c.n} 선택`;return drawB()}
- if(u){B.view=u;B.pend=null;return drawB()}
- B.pend=null;drawB();
+ if(u&&u.side==='p'&&u!==s&&!B.acted.has(u.id)){if(B.moved){B.acted.add(s.id);B.moved=false;if(turnDone('p'))return endPlayer()}B.sel=u;B.mode=u.c.cls==='hea'?'heal':'';B.log=`${u.c.n} 선택 · 행동 ${B.acted.size}/${ACTS}`;return drawB()}
+ if(u&&u.side==='p'&&B.acted.has(u.id)){B.view=u;return drawB()}
+ if(u){B.view=u;return drawB()}
+ drawB();
 }
-function act(f){B.log=f();B.sel=null;B.pend=null;B.moved=false;drawB();endPlayer()}
+// 진영의 이번 차례가 끝났는지: 3명이 행동했거나, 아직 행동하지 않은 생존 캐릭터가 없을 때
+const turnDone=side=>{const set=side==='p'?B.acted:B.eacted;return set.size>=ACTS||!B.units.some(u=>u.side===side&&u.hp>0&&!set.has(u.id))};
+const over=()=>!B.units.some(u=>u.side==='p'&&u.hp>0)||!B.units.some(u=>u.side==='e'&&u.hp>0);
+// post: 공격 후 추가 이동(기병 3칸 · 암살자 2칸)
+function act(f,post){const s=B.sel;B.log=f();if(post&&s.hp>0&&!over()&&reach(s,POSTMV[s.c.cls]).length){B.post=true;B.mode='';drawB();return}finishAct()}
+function finishAct(keep){const s=B.sel;if(s)B.acted.add(s.id);B.sel=null;B.moved=false;B.post=false;B.mode='';drawB();if(check())return;if(turnDone('p')){endPlayer();return}if(!keep){B.log+=` · 행동 ${B.acted.size}/${ACTS}`;drawB()}}
 function endPlayer(){
  if(check())return;
- B.turn='e';B.busy=true;B.sel=null;B.pend=null;B.moved=false;drawB();
+ B.turn='e';B.busy=true;B.sel=null;B.moved=false;B.post=false;B.mode='';drawB();
  setTimeout(enemyTurn,550);
 }
-// ---------- 적 AI (고수준) ----------
-// 상대가 다음 턴에 (x,y)의 u에게 줄 수 있는 가장 큰 한 방
-function threatAt(u,x,y){let mx=0;for(const p of B.units)if(p.side!==u.side&&p.hp>0&&canAtk(p)){const d0=dist(p.x,p.y,x,y);if(d0>p.c.mob+p.c.rng)continue;const d=p.c.cls==='arc'?Math.min(5,Math.max(1,d0)):1;mx=Math.max(mx,rawDmg(p,u,d))}return mx}
-const prio=t=>({hea:25,mag:20,arc:12,asn:12,cav:8,inf:4,shd:0})[t.c.cls];
-function aiPlan(side){
- const mine=B.units.filter(u=>u.side===side&&u.hp>0),foes=B.units.filter(u=>u.side!==side&&u.hp>0);
- // 공격성: 처음엔 대열을 갖추며 조심스럽게, 턴이 지날수록 위험을 무릅쓰고 밀고 들어감(대치 방지)
- const agg=Math.min(1,Math.max(0,(B.no-2)/8));
- const coh=(u,x,y)=>mine.some(a=>a!==u&&dist(a.x,a.y,x,y)<=2)?2:0;
- let best=null;const put=a=>{if(!best||a.val>best.val)best=a};
- for(const u of mine){const ox=u.x,oy=u.y,opts=[{x:ox,y:oy,d:0},...reach(u)];
-  for(const p of opts){u.x=p.x;u.y=p.y;
-   const risk=threatAt(u,p.x,p.y),riskV=risk>=u.hp?(prio(u)+30):risk*0.15;
-   if(canAtk(u))for(const t of foes){const d=dist(p.x,p.y,t.x,t.y);if(d<1||d>u.c.rng)continue;const r=predict(u,t,p.x,p.y);
-    const riskA=(risk>=u.hp?12:risk*0.08)*(1-agg*0.7); // 공격은 그 자체로 가치가 크므로 위험 감점은 작게
-    let val=Math.min(r.dm,r.def.hp)+(r.dm>=r.def.hp?60+r.def.atk*0.8+prio(r.def):prio(r.def)*0.3)-r.cnt*0.8-(r.cnt>=u.hp?90:0)-riskA;
-    if(u.c.cls==='asn'&&u.stealth&&r.dm<r.def.hp&&r.def.hp-r.dm>r.def.max*0.4)val-=15; // 은신 한 방은 마무리나 핵심 대상에 아껴씀
-    put({type:'atk',u,p,t,val})}
-   if(u.c.cls==='hea')for(let y=0;y<BH;y++)for(let x=0;x<BW;x++){if(dist(p.x,p.y,x,y)>u.c.rng)continue;
-    for(const area of [false,true]){const hv=healValue(u,x,y,area);if(hv>0)put({type:'heal',u,p,x,y,area,val:hv*1.15-riskV})}}
-   // 이동만 하는 수: 역할별 위치 가치
-   if(p.d){let val=0;const near=Math.min(...foes.map(f=>dist(p.x,p.y,f.x,f.y))),near0=Math.min(...foes.map(f=>dist(ox,oy,f.x,f.y)));
-    if(u.c.cls==='shd'){const g=(x,y)=>mine.filter(a=>a!==u&&a.c.cls!=='shd'&&dist(a.x,a.y,x,y)===1).reduce((s,a)=>s+threatAt(a,a.x,a.y)*0.6+prio(a)*0.4+4,0);val=g(p.x,p.y)-g(ox,oy)+(near0-near)*0.8}
-    else if(u.c.cls==='hea'){const cov=(x,y)=>mine.filter(a=>a!==u&&dist(a.x,a.y,x,y)<=u.c.rng+1).length;val=(cov(p.x,p.y)-cov(ox,oy))*4-risk*0.4*(1-agg*0.5)+(near<4?-10:0)+(near0-near)*agg}
-    else{const want=u.c.cls==='arc'||u.c.cls==='mag'?5:u.c.rng;const gap=n=>Math.abs(n-want);val=(gap(near0)-gap(near))*3-riskV*1.2*(1-agg*0.8)+coh(u,p.x,p.y)-coh(u,ox,oy);
-     if(u.c.cls==='asn'&&!u.stealth&&u.stAt==null)val+=Math.min(p.d,10-u.mv)*1.2}
-    put({type:'move',u,p,val:val-1})}
-  }
-  u.x=ox;u.y=oy}
- return best;
+
+// ===== 자동전투 · 적 AI (양쪽 같은 두뇌) =====
+// 상대가 다음 차례에 (x,y)의 u에게 3명이 몰아쳐 줄 수 있는 피해 합(대략)
+function threatSum(u,x,y,n=ACTS){const ds=[];for(const p of B.units){if(p.side===u.side||p.hp<=0)continue;const d0=dist(p.x,p.y,x,y);if(d0>p.c.mob+p.c.rng)continue;
+ const d=Math.max(1,Math.min(p.c.rng,d0)),mv=Math.max(0,Math.min(5,d0-1));ds.push(rawDmg(p,u,d,mv))}
+ ds.sort((a,b)=>b-a);return ds.slice(0,n).reduce((a,b)=>a+b,0)}
+const nearOf=(x,y,list)=>list.length?Math.min(...list.map(f=>dist(x,y,f.x,f.y))):99;
+function tierOf(u,t){
+ if(u.c.cls==='mag'&&t.c.cls==='shd')return -1;
+ if(u.c.cls==='asn'&&u.stealth&&defOf(t))return -1;
+ if(t.c.cls==='shd')return 4;
+ if(isMeleeAtk(u)&&defOf(t))return 3;
+ if(t.c.cls==='hea')return 2;
+ return t.c.cls==='arc'||t.c.cls==='mag'?0:1;
+}
+// u가 이번 턴에 t를 칠 수 있는 가장 좋은 자리
+function bestAtkPos(u,t){let best=null;const ox=u.x,oy=u.y;
+ for(const p of [{x:ox,y:oy,d:0},...reach(u)]){const d=dist(p.x,p.y,t.x,t.y);if(d<1||d>u.c.rng)continue;
+  const r=predict(u,t,p.x,p.y,p.d);u.x=p.x;u.y=p.y;const th=threatSum(u,p.x,p.y);u.x=ox;u.y=oy;
+  const sc=r.dm*3-r.cnt*2-(th>=u.hp-r.cnt?15:th/u.hp*6)+(u.c.cls==='arc'&&d===4?4:0);
+  if(!best||sc>best.sc)best={p,dm:r.dm,cnt:r.cnt,sc}}
+ return best}
+// 진영 가치: 적에게 다가가되(원거리는 사거리 거리 유지) 아군 평균 전진선보다 너무 앞서거나 떨어지지 않게
+const WANT={inf:1,cav:6,shd:1,arc:4,mag:3,asn:5,hea:4};
+function posVal(u,x,y,allies,foes,agg){
+ const others=allies.filter(a=>a!==u),free=u.c.cls==='cav'||u.c.cls==='asn';
+ const nE=nearOf(x,y,foes),want=u.c.cls==='asn'&&!u.stealth?6:WANT[u.c.cls];
+ let v=-Math.abs(nE-want)*3-(nE<want&&u.c.cls!=='cav'&&u.c.cls!=='asn'?(want-nE)*3:0);
+ if(others.length){const mp=others.reduce((s,a)=>s+prog(u.side,a.y),0)/others.length,pr=prog(u.side,y),lim=free?3:1.5;
+  if(pr>mp+lim)v-=(pr-mp-lim)*(free?2:5)*(1-agg*0.6);
+  const na=nearOf(x,y,others);if(na>2)v-=(na-2)*(free?1:2.5)}
+ // 위험 감수: 앞줄(보병·방패병)은 맞으면서 들어가고, 몸이 약한 원거리·서포터는 조심
+ const RISK={inf:[6,3],shd:[6,3],cav:[12,5],asn:[10,4],arc:[18,7],mag:[18,7],hea:[18,7]}[u.c.cls];
+ const th=threatSum(u,x,y);v-=(th>=u.hp?RISK[0]:th/u.hp*RISK[1])*(1-agg*0.7)*(u.c.cls==='asn'&&!u.stealth?2:1);
+ return v}
+// 서포터: ① 다친 아군 치료(자신 제외) ② 버프(암살자>기병>마법사>궁병>보병>방패병)
+function supportPlan(h,allies,foes){
+ const P=[{x:h.x,y:h.y,d:0},...reach(h)],risk=p=>threatSum(h,p.x,p.y);
+ const hurt=allies.filter(a=>a!==h&&a.hp<a.max);let best=null;
+ for(const t of hurt){const val=Math.min(t.max-t.hp,healAmt(h))*2+(1-t.hp/t.max)*80;
+  for(const p of P){if(dist(p.x,p.y,t.x,t.y)>h.c.rng)continue;const r=risk(p),sc=val-(r>=h.hp?40:r/h.hp*10);if(!best||sc>best.sc)best={sc,p,t}}}
+ if(best)return{type:'heal',u:h,p:best.p,t:best.t};
+ const BP=['asn','cav','mag','arc','inf','shd'];
+ for(const k of BP)for(const t of allies.filter(a=>a!==h&&!a.buff&&a.c.cls===k)){let b=null;
+  for(const p of P){if(dist(p.x,p.y,t.x,t.y)>h.c.rng)continue;const r=risk(p),sc=-(r>=h.hp?40:r/h.hp*10)-p.d*0.2;if(!b||sc>b.sc)b={sc,p}}
+  if(b)return{type:'buff',u:h,p:b.p,t}}
+ return null}
+// 방패병: 적 사거리 안의 아군 중 다음 적 차례에 죽을 수 있는 아군 > 마법사 > 암살자 > 서포터 > 궁병 > 기병 > 보병 순으로 수비, 지킬 아군이 없을 때만 선제공격
+function shieldPlan(s,allies,foes,agg){
+ const P=[{x:s.x,y:s.y,d:0},...reach(s)],ORD=['mag','asn','hea','arc','cav','inf'];
+ const cand=allies.filter(a=>a!==s).map(a=>({a,th:threatSum(a,a.x,a.y)})).filter(o=>o.th>0)
+  .sort((x,y)=>((y.th>=y.a.hp)-(x.th>=x.a.hp))||ORD.indexOf(x.a.c.cls)-ORD.indexOf(y.a.c.cls));
+ for(const o of cand){let b=null;
+  for(const p of P){if(dist(p.x,p.y,o.a.x,o.a.y)>2)continue;const sc=-nearOf(p.x,p.y,foes)-p.d*0.1;if(!b||sc>b.sc)b={sc,p}}
+  if(b)return{type:'def',u:s,p:b.p,t:o.a,need:true}}
+ if(!cand.length){let atk=null;for(const t of foes){const b=bestAtkPos(s,t);if(b&&b.cnt<s.hp&&(!atk||b.dm>atk.dm))atk={...b,t}}
+  if(atk)return{type:'atk',u:s,p:atk.p,t:atk.t,need:true}}
+ // 지킬 아군에게 닿지 않으면 가장 위험한 아군 쪽으로, 아니면 진영을 따라 이동하며 자신을 수비
+ let b=null;const tg=cand[0]?.a;
+ for(const p of P){const sc=tg?-dist(p.x,p.y,tg.x,tg.y)*3-p.d*0.1:posVal(s,p.x,p.y,allies,foes,agg);if(!b||sc>b.sc)b={sc,p}}
+ return{type:'def',u:s,p:b.p,t:s,need:!!tg};
+}
+// 공격 후 추가 이동(기병 3칸 · 암살자 2칸): 기병은 다음 돌격 거리(적과 6칸)를 벌리고, 암살자는 적에게서 물러나 진영 쪽으로
+function postPos(u){const allies=B.units.filter(a=>a.side===u.side&&a.hp>0&&a!==u),foes=B.units.filter(a=>a.side!==u.side&&a.hp>0);if(!foes.length)return null;let best=null;
+ for(const p of [{x:u.x,y:u.y,d:0},...reach(u,POSTMV[u.c.cls])]){const nE=nearOf(p.x,p.y,foes),th=threatSum(u,p.x,p.y),na=allies.length?nearOf(p.x,p.y,allies):0;
+  let sc=-(th>=u.hp?40:th/u.hp*15)-Math.max(0,na-2)*2+(u.c.cls==='cav'?-Math.abs(nE-6)*2:Math.min(nE,6)*2);
+  if(!best||sc>best.sc)best={sc,p}}
+ return best&&best.p.d?best.p:null}
+function autoPlan(side,acted){
+ const allies=B.units.filter(u=>u.side===side&&u.hp>0),mine=allies.filter(u=>!acted.has(u.id)),foes=B.units.filter(u=>u.side!==side&&u.hp>0);
+ if(!mine.length||!foes.length)return null;
+ const agg=Math.min(1,Math.max(0,(B.no-4)/10)); // 차례가 지날수록 과감해짐(대치 방지)
+ const left=Math.min(ACTS-acted.size,mine.length);
+ const sh=mine.find(u=>u.c.cls==='shd'),shP=sh?shieldPlan(sh,allies,foes,agg):null;
+ const reserve=shP&&shP.need?1:0; // 방패병은 차례의 마지막 턴에
+ if(left-reserve<=0||mine.length===1&&sh)return shP;
+ const free=left-reserve;
+ const sup=mine.find(u=>u.c.cls==='hea');
+ if(sup){const pl=supportPlan(sup,allies,foes);if(pl)return pl}
+ const dealers=mine.filter(u=>DEAL.includes(u.c.cls));
+ // ① 남은 딜러가 함께 치면 이번 차례에 처치할 수 있는 적(필요한 타수가 적은 적 우선)
+ let kill=null;
+ for(const t of foes){
+  const opts=dealers.map(u=>{const b=bestAtkPos(u,t);return b&&b.cnt<u.hp?{u,b}:null}).filter(Boolean).sort((a,b)=>b.b.dm-a.b.dm);
+  let sum=0,k=0;for(const o of opts){if(k>=free)break;sum+=o.b.dm;k++;if(sum>=t.hp)break}
+  if(sum>=t.hp&&k>0){const c={t,k,first:opts[0],tier:tierOf(opts[0].u,t)};if(!kill||c.k<kill.k||(c.k===kill.k&&(c.tier<kill.tier||(c.tier===kill.tier&&t.hp<kill.t.hp))))kill=c}
+ }
+ if(kill)return{type:'atk',u:kill.first.u,p:kill.first.b.p,t:kill.t};
+ // ② 우선순위 공격(은신이 풀린 암살자는 마무리가 아니면 공격하지 않음)
+ let atk=null;
+ for(const u of dealers){if(u.c.cls==='asn'&&!u.stealth)continue;
+  for(const t of foes){const b=bestAtkPos(u,t);if(!b||b.cnt>=u.hp)continue;
+   if(u.c.cls==='cav'&&b.p.d<2&&b.dm<t.hp)continue; // 돌격 거리가 안 나오면 물러났다가 다음 차례에 돌격
+   if(b.cnt>0&&b.dm<t.hp)continue; // 수비받는 대상에게 근접 공격은 처치할 때만(반격을 맞으므로)
+   const key=tierOf(u,t)*10000-b.dm;if(!atk||key<atk.key)atk={key,u,p:b.p,t}}}
+ if(atk)return{type:'atk',u:atk.u,p:atk.p,t:atk.t};
+ // ③ 서포터: 치료·버프할 대상이 없으면 공격(50%)
+ if(sup){let a=null;for(const t of foes){const b=bestAtkPos(sup,t);if(b&&b.cnt<sup.hp&&(!a||b.sc>a.b.sc))a={b,t}}if(a)return{type:'atk',u:sup,p:a.b.p,t:a.t}}
+ // ④ 진영 이동: 뒤처진 캐릭터부터 고르게 전진
+ let mv=null;
+ for(const u of mine){if(u===sh)continue;
+  const others=allies.filter(a=>a!==u),lag=others.length?Math.max(0,others.reduce((s,a)=>s+prog(side,a.y),0)/others.length-prog(side,u.y)):0;
+  const cur=posVal(u,u.x,u.y,allies,foes,agg);
+  for(const p of reach(u)){const g=posVal(u,p.x,p.y,allies,foes,agg)-cur;if(g<=0.3)continue;const sc=g+lag*1.5;if(!mv||sc>mv.sc)mv={sc,u,p}}}
+ if(sh&&!shP.need){const g=posVal(sh,shP.p.x,shP.p.y,allies,foes,agg)-posVal(sh,sh.x,sh.y,allies,foes,agg);const others=allies.filter(a=>a!==sh),lag=others.length?Math.max(0,others.reduce((s,a)=>s+prog(side,a.y),0)/others.length-prog(side,sh.y)):0;
+  if(g>0.3&&(!mv||g+lag*1.5>mv.sc))return shP}
+ if(mv)return{type:'move',u:mv.u,p:mv.p};
+ return shP;
 }
 function execPlan(pl,done){
  if(!pl){B.log='대기';return done()}
- const {u,p}=pl;if(p.d)moveUnit(u,p);drawB();
- setTimeout(()=>{if(!B)return;if(pl.type==='atk')B.log=doAttack(u,pl.t);else if(pl.type==='heal')B.log=doHeal(u,pl.x,pl.y,pl.area);else B.log=`${u.c.n} 이동`;drawB();done()},p.d?320:60);
+ const {u,p}=pl;if(p&&p.d)moveUnit(u,p);drawB();
+ setTimeout(()=>{if(!B)return;
+  if(pl.type==='atk'){B.log=doAttack(u,pl.t,p?p.d||0:0);if(u.hp>0&&u.c.cls==='arc'){const n=retreat(u);if(n)B.log+=` · ${n}칸 후퇴`}drawB();
+   if(u.hp>0&&(u.c.cls==='cav'||u.c.cls==='asn')&&!over()){const q=postPos(u);if(q){setTimeout(()=>{if(!B)return;moveUnit(u,q);B.log+=' · 추가 이동';drawB();done()},300);return}}
+   return done()}
+  if(pl.type==='heal')B.log=doHeal(u,pl.t);else if(pl.type==='buff')B.log=doBuff(u,pl.t);else if(pl.type==='def')B.log=doDefend(u,pl.t);else B.log=`${u.c.n} 이동`;
+  drawB();done()},p&&p.d?320:60);
 }
-function enemyTurn(){stealthTick('e');drawB();execPlan(aiPlan('e'),finishEnemy)}
-// ---------- 내 자동전투 (저수준) ----------
-// 공격할 수 있으면 아무 적이나 무조건 공격, 다친 아군이 있으면 치료, 그 외엔 가까운 적에게 다가감. 상성·방패병 위치는 따지지 않음
+function enemyTurn(){sideStart('e');B.eacted=new Set();drawB();
+ const step=()=>{if(!B||check())return;if(turnDone('e'))return finishEnemy();const pl=autoPlan('e',B.eacted);if(!pl)return finishEnemy();B.eacted.add(pl.u.id);execPlan(pl,()=>setTimeout(step,250))};step()}
 function autoTurn(){
  if(!B||!B.auto||B.phase!=='battle'||B.turn!=='p'||B.busy)return;
- const ps=B.units.filter(u=>u.side==='p'&&u.hp>0),es=B.units.filter(u=>u.side==='e'&&u.hp>0);if(!ps.length)return;
- B.sel=null;B.pend=null;B.moved=false;
- const pick=a=>a[Math.floor(Math.random()*a.length)],go=pl=>{B.busy=true;execPlan(pl,()=>{B.busy=false;endPlayer()})};
- const start=(B.ai=(B.ai||0)+1)%ps.length,order=ps.slice(start).concat(ps.slice(0,start));
- const inR=(u,x,y)=>es.filter(t=>{const d=dist(x,y,t.x,t.y);return d>=1&&d<=u.c.rng});
- for(const u of order)if(canAtk(u)){const ts=inR(u,u.x,u.y);if(ts.length)return go({type:'atk',u,p:{x:u.x,y:u.y,d:0},t:pick(ts)})}
- for(const u of order)if(canAtk(u)){const ok=reach(u).map(p=>({p,ts:inR(u,p.x,p.y)})).filter(o=>o.ts.length);if(ok.length){const c=pick(ok);return go({type:'atk',u,p:c.p,t:pick(c.ts)})}}
- const h=ps.find(u=>u.c.cls==='hea'),hurt=ps.filter(a=>a.hp<a.max*0.7);
- if(h&&hurt.length){for(const p of [{x:h.x,y:h.y,d:0},...reach(h)]){const t=hurt.find(a=>dist(p.x,p.y,a.x,a.y)<=h.c.rng);if(t)return go({type:'heal',u:h,p,x:t.x,y:t.y,area:false})}}
- const u=order[0],near=(x,y)=>Math.min(...es.map(e=>dist(x,y,e.x,e.y)));let bp=null;for(const p of reach(u))if(!bp||near(p.x,p.y)<near(bp.x,bp.y))bp=p;
- go(bp&&near(bp.x,bp.y)<near(u.x,u.y)?{type:'move',u,p:bp}:null);
+ if((B.moved||B.post)&&B.sel)B.acted.add(B.sel.id);
+ B.sel=null;B.moved=false;B.post=false;B.mode='';if(turnDone('p'))return endPlayer();
+ const pl=autoPlan('p',B.acted);if(!pl)return endPlayer();
+ B.busy=true;B.acted.add(pl.u.id);execPlan(pl,()=>{B.busy=false;if(check())return;if(turnDone('p'))endPlayer();else setTimeout(autoTurn,250)});
 }
-function finishEnemy(){setTimeout(()=>{if(check())return;B.turn='p';B.busy=false;B.no++;if(B.no>SHRINK_FROM&&(B.no-SHRINK_FROM)%SHRINK_EVERY===0&&B.bot-B.top>1){shrink();if(check())return}stealthTick('p');if(B.log.indexOf('내 차례')<0)B.log+=' · 내 차례';drawB();if(B.auto)setTimeout(autoTurn,400)},450)}
+function finishEnemy(){setTimeout(()=>{if(check())return;B.turn='p';B.busy=false;B.no++;B.acted=new Set();if(B.no>SHRINK_FROM&&(B.no-SHRINK_FROM)%SHRINK_EVERY===0&&B.bot-B.top>1){shrink();if(check())return}sideStart('p');if(B.log.indexOf('내 차례')<0)B.log+=' · 내 차례';drawB();if(B.auto)setTimeout(autoTurn,400)},450)}
 function check(){const p=B.units.some(u=>u.side==='p'&&u.hp>0),e=B.units.some(u=>u.side==='e'&&u.hp>0);if(!e){end(true);return true}if(!p){end(false);return true}
- // 전장이 다 줄었는데 양쪽 모두 공격할 수 있는 캐릭터가 없으면 더 이상 승부가 나지 않으므로 무승부(클리어 실패)
- if(B.bot-B.top<=1&&!B.units.some(u=>u.hp>0&&canAtk(u))){B.draw=true;end(false);return true}
  if(B.no>200){B.draw=true;end(false);return true}
  return false}
 function shrink(){
@@ -1409,8 +1570,8 @@ const ACT={
  stage:v=>{S.stage=+v;save();render()},
  filter:v=>{charFilter=v;render()},
  detail:v=>detail(v),
- deck:v=>{const i=S.deck.indexOf(v);if(i>=0)S.deck.splice(i,1);else{if(S.deck.length>=5)return toast('덱이 가득 찼어요 (5명)');S.deck.push(v)}save();render();detail(v)},
- autodeck:()=>{S.deck=autoPick([]);save();closeModal();render();toast('방패병·힐러·딜러 역할을 고려해 편성했어요')},
+ deck:v=>{const i=S.deck.indexOf(v);if(i>=0)S.deck.splice(i,1);else{if(S.deck.length>=5)return toast('덱이 가득 찼어요 (5명)');S.deck.push(v)}save();closeModal();render();toast(i>=0?`${C_[v].n}을(를) 덱에서 뺐어요`:`${C_[v].n}을(를) 덱에 넣었어요`)},
+ autodeck:()=>{S.deck=autoPick([]);save();closeModal();render();toast('전투력이 가장 높은 5명으로 편성했어요')},
  filldeck:()=>{const n=fillDeck();save();render();toast(n?`${n}명을 덱에 넣었어요`:'넣을 캐릭터가 없어요')},
  cleardeck:()=>{S.deck=[];save();render()},
  buy:v=>{const n=+v;if(S.gold<TICKET*n)return;S.gold-=TICKET*n;S.tickets+=n;save();render();toast(`뽑기권 ${n}장 구매`)},
@@ -1434,7 +1595,7 @@ const ACT={
  preview:v=>preview(+v),
  fight:v=>startBattle(+v),
  cell:v=>{const [x,y]=v.split(',').map(Number);tapCell(x,y)},
- auto:()=>{if(!B)return;B.auto=!B.auto;S.autoB=B.auto;save();const a=$('#autob');a.textContent=B.auto?'자동 ON':'자동 OFF';a.classList.toggle('gold-btn',B.auto);if(B.auto){toast('자동전투: 단순하게 싸워요. 스펙이 충분할 때 추천');setTimeout(autoTurn,300)}},
+ auto:()=>{if(!B)return;B.auto=!B.auto;S.autoB=B.auto;save();const a=$('#autob');a.textContent=B.auto?'자동 ON':'자동 OFF';a.classList.toggle('gold-btn',B.auto);if(B.auto){toast('자동전투: 진영을 맞춰 싸워요');setTimeout(autoTurn,300)}},
  reroll:()=>modal(`<h2>리세마라</h2><p>캐릭터, 금화, 뽑기권, 보스전 기록이 모두 지워지고 처음부터 다시 시작해요. 되돌릴 수 없어요.</p><p class="muted">접속 코드(${S.code})는 그대로 유지되고, 이 코드의 저장 내용도 새 상태로 바뀌어요.</p><div class="row"><button class="hot-btn" data-act="doreroll">초기화하고 다시 시작</button><button data-act="close">취소</button></div>`),
  doreroll:()=>{const code=S.code;S=fresh();S.code=code;save();doPush();closeModal();tab='farm';render();intro()},
  coupon:()=>modal(`<h2>쿠폰</h2><p class="muted" style="margin-top:-4px">쿠폰 코드를 입력하세요.</p><input id="cpin" maxlength="20" placeholder="쿠폰 코드" autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="row" style="margin-top:10px"><button class="hot-btn" data-act="usecoupon">사용하기</button><button data-act="close">닫기</button></div>`),
@@ -1448,10 +1609,11 @@ const ACT={
   modal(`<h2>이 백업으로 복구할까요?</h2><div class="card" style="font-size:13px">금화 ${fmt(r.gold)} · 뽑기권 ${r.tickets} · 캐릭터 ${Object.keys(r.owned).length}종 · 보스 클리어 ${r.clr.reduce((a,c)=>a+c.length,0)}개${r.savedAt?`<br><span class="muted">백업 시점: ${new Date(r.savedAt).toLocaleString('ko-KR')}</span>`:''}</div><p class="muted">지금 이 기기의 진행 상황은 이 백업으로 바뀌어요.</p><div class="row"><button class="hot-btn" data-act="bkdo">복구</button><button data-act="backup">취소</button></div>`)},
  bkdo:()=>{if(!pendingRestore)return;const code=S.code;S=pendingRestore;pendingRestore=null;S.code=code;S.started=true;S.lastTick=Math.min(S.lastTick,Date.now());save();closeModal();tab='farm';render();offline();renderTop();toast('복구했어요!')},
  help:()=>modal(`<h2>도움말</h2>${HELP.map(([t,b],i)=>`<details class="hlp" ${i?'':'open'}><summary>${t}</summary><div>${b}</div></details>`).join('')}<button style="width:100%;margin-top:10px" data-act="close">닫기</button>`),
- deployed:()=>{if(!B||B.phase!=='deploy')return;B.units.filter(u=>u.side==='p').forEach(u=>S.form[u.c.id]=u.x);save();B.phase='battle';B.sel=null;B.view=null;B.log='전투 시작! 내 차례: 캐릭터를 골라 이동하거나 공격하세요.';drawB();if(B.auto)setTimeout(autoTurn,400)},
- undo:()=>{if(!B.moved)return;const s=B.sel,o=B.origin;s.x=o.x;s.y=o.y;s.mv=o.mv;s.stAt=o.stAt;B.moved=false;B.pend=null;B.log='이동을 취소했어요';drawB()},
- hmode:v=>{if(!B)return;B.hmode=v;B.pend=null;drawB()},
- wait:()=>{if(B.turn!=='p'||B.busy)return;B.log='대기';endPlayer()},
+ deployed:()=>{if(!B||B.phase!=='deploy')return;B.units.filter(u=>u.side==='p').forEach(u=>S.form[u.c.id]=u.x+10*(BH-1-u.y));save();B.phase='battle';B.sel=null;B.view=null;B.log='전투 시작! 내 차례: 캐릭터를 골라 이동하고 행동하세요.';drawB();if(B.auto)setTimeout(autoTurn,400)},
+ undo:()=>{if(!B.moved||B.post)return;const s=B.sel,o=B.origin;s.x=o.x;s.y=o.y;B.moved=false;B.mvd=0;B.log='이동을 취소했어요';drawB()},
+ mode:v=>{if(!B)return;B.mode=B.mode===v&&v==='def'?'':v;drawB()},
+ postskip:()=>{if(!B||!B.post)return;finishAct()},
+ wait:()=>{if(B.turn!=='p'||B.busy||B.auto)return;B.log='차례 종료';B.moved=false;B.post=false;endPlayer()},
  surrender:()=>modal(`<h2>항복할까요?</h2><p class="muted">이번 도전은 패배로 끝나요.</p><div class="row"><button class="hot-btn" data-act="leave">항복</button><button data-act="close">계속 싸우기</button></div>`),
  leave:()=>{closeModal();B?.ro?.disconnect();B=null;playTrack('main');$('#battle').hidden=true;$('#battle').innerHTML='';tab='fight';render()},
  start:()=>{S.started=true;S.lastTick=Date.now();save();closeModal();tab='gacha';render()},
