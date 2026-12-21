@@ -314,9 +314,9 @@ const PROB=[['SS',0.5],['S',1.25],['A',7],['B',21.25],['C',70]];
 //  기병>보병(적당한 격차) · 보병>방패병(근소) · 방패병≫기병(큰 격차) · 궁병은 최대 사거리 선공 시 보병을 이기고, 한 턴 늦으면 짐
 const CLS={
  inf:{n:'보병',s:'보',hp:110,atk:30,mob:4,rng:1,d:'상성이 거의 없는 근접 딜러예요. 능력치가 우수해요. 보급강화: 전투가 시작되면 보병 1명당 자신을 뺀 아군의 체력·공격력이 5%씩 올라요(합연산, 다른 보병도 받음). 덱 전투력에는 들어가지 않아요.'},
- cav:{n:'기병',s:'기',hp:90,atk:40,mob:5,rng:1,d:'전장을 휘젓는 근접 딜러예요. 공격 전에 이동한 거리만큼 강해져요(0칸 50% · 1칸 60% · 2칸 70% · 3칸 80% · 4칸 90% · 5칸 100%). 공격 후 3칸 더 이동할 수 있어요. 수비 중인 방패병의 반격을 1.5배로 받아요.'},
- shd:{n:'방패병',s:'방',hp:130,atk:30,mob:3,rng:1,d:'이동 후 공격(공격력 60% 선제공격) 또는 수비를 골라요. 수비는 자신과 2칸 안의 아군 한 명을 상대의 다음 차례 동안 지켜, 근접 공격(보병·기병·방패병·은신 풀린 암살자)을 받으면 거리와 상관없이 공격력 100%로 반격해요(기병에게 150%). 지켜 준 아군이 2칸 밖으로 움직이면 수비가 풀리니 차례의 마지막에 쓰는 게 좋아요.'},
- arc:{n:'궁병',s:'궁',hp:90,atk:25,mob:2,rng:4,d:'사거리 4칸의 원거리 딜러예요. 4칸 100% · 3칸 90% · 2칸 80% · 1칸 70%. 체력이 50% 이상인 적에게는 피해 1.2배. 공격하면 자동으로 뒤로 2칸 후퇴해요(뒤가 막히면 그 앞까지).'},
+ cav:{n:'기병',s:'기',hp:90,atk:40,mob:5,rng:1,d:'전장을 휘젓는 근접 딜러예요. 공격 전에 이동한 거리만큼 강해져요(0칸 20% · 1칸 40% · 2칸 60% · 3칸 80% · 4칸 100% · 5칸 120%). 공격 후 3칸 더 이동할 수 있어요. 수비 중인 방패병의 반격을 1.5배로 받아요.'},
+ shd:{n:'방패병',s:'방',hp:130,atk:30,mob:3,rng:1,d:'이동 후 공격(공격력 60% 선제공격) 또는 수비를 골라요. 수비는 자신과 2칸 안의 아군 한 명을 상대의 다음 차례 동안 지켜요. 지켜 주는 아군이 공격받으면 방패병이 대신 맞고(은신한 암살자의 공격은 제외), 근접 공격(보병·기병·방패병·은신 풀린 암살자)이면 거리와 상관없이 공격력 100%로 반격해요(기병에게 150%). 지켜 준 아군이 2칸 밖으로 움직이면 수비가 풀리니 차례의 마지막에 쓰는 게 좋아요.'},
+ arc:{n:'궁병',s:'궁',hp:90,atk:30,mob:2,rng:4,d:'사거리 4칸의 원거리 딜러예요. 4칸 100% · 3칸 90% · 2칸 80% · 1칸 70%. 체력이 50% 이상인 적에게는 피해 1.2배. 공격하면 자동으로 뒤로 2칸 후퇴해요(뒤가 막히면 그 앞까지).'},
  mag:{n:'마법사',s:'마',hp:70,atk:45,mob:3,rng:3,d:'원거리 딜러 중 공격력이 가장 강해요. 거리와 상관없이 같은 피해, 방패병에게 150%. 대신 체력이 많이 약해요.'},
  asn:{n:'암살자',s:'암',hp:90,atk:30,mob:5,rng:1,d:'은신한 채 시작해요. 은신 중 공격은 150%, 마법사에게는 200%예요. 방패병이 수비하는 대상도 수비를 무시하고 쳐서 200%(마법사는 250%)가 들어가요(반격 없음). 공격하면 은신이 풀려 50%가 되고, 세 차례를 보낸 뒤 다시 은신해요. 공격 후 2칸 더 이동할 수 있어요.'},
  hea:{n:'서포터',s:'서',hp:90,atk:30,mob:3,rng:3,d:'이동 후 세 가지 중 하나: 치료(사거리 안 아군을 공격력 80%만큼, 자신 제외) · 버프(사거리 안 아군이나 자신의 공격력을 서포터 공격력의 70%만큼 올림, 다음 공격까지 유지, 중첩 안 됨) · 공격(공격력 50%).'}};
@@ -612,6 +612,8 @@ function modal(html){$('#modal .box').innerHTML=html;$('#modal').hidden=false}
 // ---------- 패치노트 (최신이 위) ----------
 // 패치할 때마다 맨 위에 한 항목을 추가하면, 다음 접속 때 패치노트 창이 자동으로 떠요
 const PATCHES=[
+ {v:'1.18',t:'2026-12-21 23:40',items:['밸런스 패치: 기병 돌격 배율 50~100% → 20~120% (이동 0칸 20%, 1칸마다 +20%p, 5칸 120%)','밸런스 패치: 궁병 공격력 25 → 30 (C급 기준)']},
+ {v:'1.17',t:'2026-12-21 23:10',items:['버그 수정: 방패병이 수비 중인 아군이 원거리 공격(궁병·마법사·서포터)을 받을 때 방패병이 대신 맞지 않던 문제 수정. 이제 은신한 암살자를 제외한 모든 공격을 방패병이 대신 맞아요(반격은 근접 공격만)']},
  {v:'1.16',t:'2026-12-21 18:50',items:['편의성 개선: 방패병의 수비, 서포터의 치료·버프는 해당 버튼을 누른 뒤 아군을 골라야 발동돼요. 버튼 없이 아군을 누르면 그 아군이 선택돼요(이동만 했다면 이동 취소). 사거리 안의 적은 누르면 바로 공격해요']},
  {v:'1.15',t:'2026-12-21 18:05',items:['편의성 개선: 완성된 덱에서 캐릭터를 바꾸기가 쉬워졌어요','편의성 개선: 전투 화면에서 캐릭터의 기동력과 사정거리를 한눈에 알아보기 쉬워졌어요','편의성 개선: 방패병·서포터는 수비·치료·버프 범위를 초록 테두리로 먼저 보여줘요. 공격하려면 [공격]을 누르세요','덱 화면에 보유 / 미보유 분류를 추가했어요','편의성 개선: 강화 메뉴(합성 · 골드 강화 · 체단실 · 각성 · 초월)에 분류 기능 추가','합성 자동 채우기: 지금 분류(병종 · 속성)에 맞는 여분을 전부 한 번에 넣고, 넣은 만큼 한꺼번에 합성해요. 예) C→B에서 빛 속성만 골라 두면 빛 속성 C급 여분 20장이 모두 들어가고, 합성 한 번에 B급 10개가 나와요(골드는 합성 개수만큼 들고, 짝이 안 맞는 재료는 남아요)']},
  {v:'1.14',t:'2026-12-21 17:10',items:['보병 지휘 → 보급강화로 이름 변경. 효과는 같고, 덱 전투력에는 넣지 않고 전투가 시작된 직후에 적용돼요(전투 안의 능력치는 이전과 똑같아요)','보스전 1~35스테이지 난이도 재설계: 권장 전투력 브론즈 1 = 5,500 → 챌린저 35 = 19,446. 5스테이지마다 약 3.1%씩 올라가고, 리그를 넘어서도 이어져요(브론즈 35 < 실버 1). 36~40스테이지는 그대로','수동 전투: 차례 종료 버튼을 없애고, 캐릭터마다 [턴 종료] 버튼 추가. 남은 턴을 모두 쓰면 자동으로 적 차례로 넘어가요','수동 전투: 이동만 한 상태에서 다른 아군을 고르면 이동이 자동으로 취소돼요(이동만 하고 끝내려면 [턴 종료])','보스전 각 리그 36~40스테이지 첫 클리어 보상을 뽑기권 10장으로 변경','시련의 탑 › 역전의 탑: 10층마다 적 체력·공격력 +10%(91~100층 +90%)']},
@@ -957,7 +959,7 @@ function preview(i){
  <p class="muted" style="margin:-4px 0 10px">적 체력·공격력 +${Math.round(st.bonus*100)}% · 딜러: ${teamLabel(st.team)}</p>
  ${powerCmp(teamPower(st.team,()=>1+st.bonus),deckPower(S.deck))}
  ${teamCard(st.team,bossEStat(st))}
- <p class="muted" style="margin:8px 0 0">${st.mono?`추천: ${counterTip(st.mono)}`:'방패병이 수비하는 적을 근접 공격하면 반격을 받아요. 원거리 공격이나 은신한 암살자는 반격을 받지 않아요.'}</p>${deckLine()}</div>
+ <p class="muted" style="margin:8px 0 0">${st.mono?`추천: ${counterTip(st.mono)}`:'방패병이 수비하는 적을 치면 방패병이 대신 맞아요(은신한 암살자는 수비 무시). 근접 공격이면 반격도 받아요.'}</p>${deckLine()}</div>
  <div class="row"><button class="hot-btn" data-act="fight" data-v="${i}" ${S.deck.length<5?'disabled':''}>${S.deck.length<5?'덱 5명 필요':'도전'}</button><button data-act="close">닫기</button></div>`);
 }
 function counterTip(dom){return({water:'풀 속성 (1.5배), 빛 속성 (1.25배)',fire:'물 속성 (1.5배), 빛 속성 (1.25배)',grass:'불 속성 (1.5배), 빛 속성 (1.25배)',light:'어둠 속성 (1.95배)',dark:'물·불·풀 속성 (1.25배)'})[dom]}
@@ -1339,7 +1341,7 @@ const prog=(side,y)=>side==='p'?BH-1-y:y; // 전진한 정도
 function reach(u,mob=u.c.mob){const out=[],seen=new Set([u.x+','+u.y]),q=[[u.x,u.y,0]];while(q.length){const [x,y,d]=q.shift();if(d>=mob)continue;for(const [dx,dy] of DIRS){const nx=x+dx,ny=y+dy,k=nx+','+ny;if(!inB(nx,ny)||seen.has(k)||at(nx,ny))continue;seen.add(k);out.push({x:nx,y:ny,d:d+1});q.push([nx,ny,d+1])}}return out}
 const ARC_M=d=>d>=4?1:d===3?0.9:d===2?0.8:0.7;            // 궁병: 4칸 100% · 3칸 90% · 2칸 80% · 1칸 70%
 const POSTMV={cav:3,asn:2}; // 공격 후 추가 이동
-const CAV_M=m=>0.5+0.1*Math.min(5,Math.max(0,m));          // 기병: 이동 0~5칸 → 50%~100%
+const CAV_M=m=>0.2+0.2*Math.min(5,Math.max(0,m));          // 기병: 이동 0~5칸 → 20%~120%
 // t를 수비 중인 방패병(t가 방패병 자신이거나 방패병이 고른 아군이고, 아직 2칸 안에 있을 때)
 function defOf(t){for(const s of B.units)if(s.hp>0&&s.side===t.side&&s.c.cls==='shd'&&s.def&&(s===t||s.def===t.id&&dist(s.x,s.y,t.x,t.y)<=2))return s;return null}
 // a가 거리 d에서(이번 턴 이동 mv칸) t를 칠 때의 피해
@@ -1353,14 +1355,17 @@ function rawDmg(a,t,d,mv=0){let m=mult(a.c.el,t.c.el,boostOf(a));const k=a.c.cls
  return Math.max(1,Math.round((a.atk+(a.buff||0))*m))}
 const cntDmg=(s,a)=>Math.max(1,Math.round((s.atk+(s.buff||0))*mult(s.c.el,a.c.el,boostOf(s))*(a.c.cls==='cav'?1.5:1)));
 // 반격: 수비 중인 대상이 근접 공격(보병·기병·방패병 선제공격·은신 풀린 암살자)을 받으면, 방패병이 사거리와 상관없이 공격력 100%(기병 150%)
-function predict(a,t,fx=a.x,fy=a.y,mv=0){const dm=rawDmg(a,t,dist(fx,fy,t.x,t.y),mv),s=isMeleeAtk(a)?defOf(t):null,ok=s&&(s!==t||s.hp>dm);return{def:t,dm,cnt:ok?cntDmg(s,a):0,sh:ok?s:null}}
+// 수비받는 대상(방패병이 고른 아군)을 치면, 은신한 암살자의 공격이 아니면 방패병이 대신 맞음(피해는 방패병 기준으로 계산, 거리는 원래 노린 대상까지)
+// 반격은 근접 공격(보병·기병·방패병·은신 풀린 암살자)일 때만, 방패병이 살아 있으면
+function predict(a,t,fx=a.x,fy=a.y,mv=0){const s=defOf(t),cover=s&&s!==t&&!(a.c.cls==='asn'&&a.stealth),v=cover?s:t;
+ const dm=rawDmg(a,v,dist(fx,fy,t.x,t.y),mv),ok=s&&isMeleeAtk(a)&&!(v===s&&s.hp<=dm);return{def:v,cover,dm,cnt:ok?cntDmg(s,a):0,sh:ok?s:null}}
 function flash(t){const el=document.getElementById('u-'+t.id);if(!el)return;el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit')}
 function popAt(t,text,cls){const e=document.createElement('div');e.className='pop '+(cls||'');e.textContent=text;e.style.left=(t.x+.5)*100/BW+'%';e.style.top=t.y*100/BH+'%';document.querySelector('.units')?.appendChild(e);setTimeout(()=>e.remove(),1100)}
 function doAttack(a,t,mv=0){
- const r=predict(a,t,a.x,a.y,mv),sup=mult(a.c.el,t.c.el,boostOf(a))>1,amb=a.c.cls==='asn'&&a.stealth&&defOf(t),bf=a.buff;
- t.hp=Math.max(0,t.hp-r.dm);sfx(sup?'crit':'atk');
- popAt(t,(sup?'상성 ':'')+'-'+r.dm,sup?'sup':'');flash(t);
- let log=`${a.c.n} → ${t.c.n} -${r.dm}`+(a.c.cls==='cav'?` (돌격 ${mv}칸)`:'')+(amb?' (수비 무시)':'')+(bf?' (버프)':'')+(t.hp<=0?` · ${t.c.n} 쓰러짐`:'');
+ const r=predict(a,t,a.x,a.y,mv),v=r.def,sup=mult(a.c.el,v.c.el,boostOf(a))>1,amb=a.c.cls==='asn'&&a.stealth&&defOf(t),bf=a.buff;
+ v.hp=Math.max(0,v.hp-r.dm);sfx(sup?'crit':'atk');
+ popAt(v,(r.cover?'수비 ':'')+(sup?'상성 ':'')+'-'+r.dm,sup?'sup':'');flash(v);
+ let log=`${a.c.n} → ${t.c.n}`+(r.cover?` · ${v.c.n}이(가) 대신 맞음`:'')+` -${r.dm}`+(a.c.cls==='cav'?` (돌격 ${mv}칸)`:'')+(amb?' (수비 무시)':'')+(bf?' (버프)':'')+(v.hp<=0?` · ${v.c.n} 쓰러짐`:'');
  a.buff=0;
  if(r.cnt){const s=r.sh;a.hp=Math.max(0,a.hp-r.cnt);s.buff=0;setTimeout(()=>{popAt(a,'반격 -'+r.cnt,'cnt');flash(a)},280);log+=` · ${s.c.n} 반격 -${r.cnt}`+(a.hp<=0?` · ${a.c.n} 쓰러짐`:'')}
  if(a.c.cls==='asn'&&a.stealth){a.stealth=false;a.stOff=B.no;log+=' · 은신 풀림'}
@@ -1515,7 +1520,7 @@ function tierOf(u,t){
  if(u.c.cls==='mag'&&t.c.cls==='shd')return -1;
  if(u.c.cls==='asn'&&u.stealth&&defOf(t))return -1;
  if(t.c.cls==='shd')return 4;
- if(isMeleeAtk(u)&&defOf(t))return 3;
+ if(defOf(t)&&t.c.cls!=='shd')return 3; // 수비받는 대상: 방패병이 대신 맞음(근접이면 반격까지)
  if(t.c.cls==='hea')return 2;
  return t.c.cls==='arc'||t.c.cls==='mag'?0:1;
 }
@@ -1524,7 +1529,7 @@ function bestAtkPos(u,t){let best=null;const ox=u.x,oy=u.y;
  for(const p of [{x:ox,y:oy,d:0},...reach(u)]){const d=dist(p.x,p.y,t.x,t.y);if(d<1||d>u.c.rng)continue;
   const r=predict(u,t,p.x,p.y,p.d);u.x=p.x;u.y=p.y;const th=threatSum(u,p.x,p.y);u.x=ox;u.y=oy;
   const sc=r.dm*3-r.cnt*2-(th>=u.hp-r.cnt?15:th/u.hp*6)+(u.c.cls==='arc'&&d===4?4:0);
-  if(!best||sc>best.sc)best={p,dm:r.dm,cnt:r.cnt,sc}}
+  if(!best||sc>best.sc)best={p,dm:r.cover?0:r.dm,cnt:r.cnt,cover:r.cover,sc}}
  return best}
 // 진영 가치: 적에게 다가가되(원거리는 사거리 거리 유지) 아군 평균 전진선보다 너무 앞서거나 떨어지지 않게
 const WANT={inf:1,cav:6,shd:1,arc:4,mag:3,asn:5,hea:4};
@@ -1594,7 +1599,7 @@ function autoPlan(side,acted){
  // ① 남은 딜러가 함께 치면 이번 차례에 처치할 수 있는 적(필요한 타수가 적은 적 우선)
  let kill=null;
  for(const t of foes){
-  const opts=dealers.map(u=>{const b=bestAtkPos(u,t);return b&&b.cnt<u.hp?{u,b}:null}).filter(Boolean).sort((a,b)=>b.b.dm-a.b.dm);
+  const opts=dealers.map(u=>{const b=bestAtkPos(u,t);return b&&b.cnt<u.hp&&!b.cover?{u,b}:null}).filter(Boolean).sort((a,b)=>b.b.dm-a.b.dm);
   let sum=0,k=0;for(const o of opts){if(k>=free)break;sum+=o.b.dm;k++;if(sum>=t.hp)break}
   if(sum>=t.hp&&k>0){const c={t,k,first:opts[0],tier:tierOf(opts[0].u,t)};if(!kill||c.k<kill.k||(c.k===kill.k&&(c.tier<kill.tier||(c.tier===kill.tier&&t.hp<kill.t.hp))))kill=c}
  }
