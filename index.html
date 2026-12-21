@@ -282,7 +282,8 @@ h3{font-size:15px;margin:16px 0 8px;color:var(--dim)}
 .u.e .ucl{background:#7a1022}
 .u.stl i{opacity:.45}
 .u.done{filter:grayscale(.8) brightness(.7)}
-.cell.ht{box-shadow:inset 0 0 0 3px #4ade80,inset 0 0 0 100px #4ade8055}
+.cell.ht{box-shadow:inset 0 0 0 3px #8dff9f,inset 0 0 0 100px #8dff9f66}
+.cell.gr{box-shadow:inset 0 0 0 2px #8dff9f}.cell.mv.gr{box-shadow:inset 0 0 0 3px #8dff9f}
 .cell.rg2{box-shadow:inset 0 0 0 100px #4ade8022}
 .pop.heal{color:#4ade80}.pop.cnt{color:#ff9d2e}.pop.sup{color:#ffe14d;font-size:15px}
 .pw{display:block;font-size:10px;color:var(--gold)}
@@ -611,7 +612,7 @@ function modal(html){$('#modal .box').innerHTML=html;$('#modal').hidden=false}
 // ---------- 패치노트 (최신이 위) ----------
 // 패치할 때마다 맨 위에 한 항목을 추가하면, 다음 접속 때 패치노트 창이 자동으로 떠요
 const PATCHES=[
- {v:'1.15',t:'2026-12-21 17:25',items:['편의성 개선: 완성된 덱에서 캐릭터를 바꾸기가 쉬워졌어요','편의성 개선: 전투 화면에서 캐릭터의 기동력과 사정거리를 한눈에 알아보기 쉬워졌어요']},
+ {v:'1.15',t:'2026-12-21 18:05',items:['편의성 개선: 완성된 덱에서 캐릭터를 바꾸기가 쉬워졌어요','편의성 개선: 전투 화면에서 캐릭터의 기동력과 사정거리를 한눈에 알아보기 쉬워졌어요','편의성 개선: 방패병·서포터는 수비·치료·버프 범위를 초록 테두리로 먼저 보여줘요. 공격하려면 [공격]을 누르세요','덱 화면에 보유 / 미보유 분류를 추가했어요','편의성 개선: 강화 메뉴(합성 · 골드 강화 · 체단실 · 각성 · 초월)에 분류 기능 추가','합성 자동 채우기: 지금 분류(병종 · 속성)에 맞는 여분을 전부 한 번에 넣고, 넣은 만큼 한꺼번에 합성해요. 예) C→B에서 빛 속성만 골라 두면 빛 속성 C급 여분 20장이 모두 들어가고, 합성 한 번에 B급 10개가 나와요(골드는 합성 개수만큼 들고, 짝이 안 맞는 재료는 남아요)']},
  {v:'1.14',t:'2026-12-21 17:10',items:['보병 지휘 → 보급강화로 이름 변경. 효과는 같고, 덱 전투력에는 넣지 않고 전투가 시작된 직후에 적용돼요(전투 안의 능력치는 이전과 똑같아요)','보스전 1~35스테이지 난이도 재설계: 권장 전투력 브론즈 1 = 5,500 → 챌린저 35 = 19,446. 5스테이지마다 약 3.1%씩 올라가고, 리그를 넘어서도 이어져요(브론즈 35 < 실버 1). 36~40스테이지는 그대로','수동 전투: 차례 종료 버튼을 없애고, 캐릭터마다 [턴 종료] 버튼 추가. 남은 턴을 모두 쓰면 자동으로 적 차례로 넘어가요','수동 전투: 이동만 한 상태에서 다른 아군을 고르면 이동이 자동으로 취소돼요(이동만 하고 끝내려면 [턴 종료])','보스전 각 리그 36~40스테이지 첫 클리어 보상을 뽑기권 10장으로 변경','시련의 탑 › 역전의 탑: 10층마다 적 체력·공격력 +10%(91~100층 +90%)']},
  {v:'1.13',t:'2026-12-21 16:05',items:['패치노트 추가: 설정 › 패치노트에서 언제든 볼 수 있고, 업데이트 후 처음 접속하면 자동으로 떠요(닫기 · 다시 보지 않기)','덱 화면의 주력덱 안내 문구 수정: 주력덱은 보스전과 시련의 탑에 나가요(자동사냥은 별개)']},
  {v:'1.12',t:'2026-12-21 15:49',items:['자동사냥 팀 자동 구성: 덱과 상관없이 보유한 캐릭터 중 등급이 가장 높은 5명이 사냥해요','파밍 스테이지 자동 진입: 들어갈 수 있는 가장 높은 스테이지로 알아서 옮겨가요','주력덱 자동 채우기는 주력덱이 완전히 비어 있을 때만 해요']},
@@ -711,7 +712,7 @@ function vFarm(){
 }
 function renderFarmLog(){const l=$('#flog');if(l)l.innerHTML=S.log.length?S.log.map(h=>`<li class="${h.j?'j':''}"><span>${new Date(h.t).toLocaleTimeString('ko-KR')}</span><span>${h.j?'대박 x5 ':''}+${fmt(h.g)}G</span></li>`).join(''):'<li class="muted">아직 수확 기록이 없어요</li>'}
 
-let clsFilter='all',elFilter='all';
+let clsFilter='all',elFilter='all',ownFilter='all';
 const cb=k=>`<span class="cbadge">${CLS[k].s}</span>`;
 const stars=n=>n?`<span class="stars">${'★'.repeat(n)}</span>`:'';
 let deckView=0;const VD=()=>S.decks[deckView]; // 덱 탭에서 보고 있는 덱
@@ -722,7 +723,7 @@ function swapModal(id){const c=C_[id],D=VD();
  <div class="row" style="margin-top:12px"><button data-act="close">취소</button></div>`)}
 function vChars(){
  const own=Object.keys(S.owned).length,D=VD(),isMain=deckView===S.main;
- let list=CH.slice().reverse();if(charFilter!=='all')list=list.filter(c=>c.g===charFilter);if(clsFilter!=='all')list=list.filter(c=>c.cls===clsFilter);if(elFilter!=='all')list=list.filter(c=>c.el===elFilter);
+ let list=CH.slice().reverse();if(charFilter!=='all')list=list.filter(c=>c.g===charFilter);if(clsFilter!=='all')list=list.filter(c=>c.cls===clsFilter);if(elFilter!=='all')list=list.filter(c=>c.el===elFilter);if(ownFilter!=='all')list=list.filter(c=>ownFilter==='own'?!!S.owned[c.id]:!S.owned[c.id]);
  const syn=deckSynergy(D.map(id=>C_[id]));
  return `<h2>덱 편성</h2>
  <div class="dtabs">${[0,1,2,3,4].map(i=>`<button class="${i===deckView?'on':''}" data-act="dview" data-v="${i}">${i===S.main?'★ ':''}${i+1}번 덱<small>${S.decks[i].length}/5</small></button>`).join('')}</div>
@@ -732,7 +733,8 @@ function vChars(){
  <div class="row" style="margin:8px 0 4px"><button data-act="autodeck">자동 편성</button><button data-act="cleardeck">덱 비우기</button></div>
  <div class="row" style="margin:0 0 4px"><button class="${isMain?'':'gold-btn'}" data-act="setmain" ${isMain?'disabled':''} style="width:100%">${isMain?'★ 지금 주력덱이에요':'주력덱으로 설정'}</button></div>
  <h3>도감 ${own}/${CH.length}</h3>
- <div class="chips">${['all',...GR.slice().reverse()].map(g=>`<button class="${charFilter===g?'on':''}" data-act="filter" data-v="${g}">${g==='all'?'전체':g}</button>`).join('')}</div>
+ <div class="chips">${[['all','전체'],['own','보유'],['not','미보유']].map(([k,n])=>`<button class="${ownFilter===k?'on':''}" data-act="ofilter" data-v="${k}">${n}</button>`).join('')}</div>
+ <div class="chips">${['all',...GR.slice().reverse()].map(g=>`<button class="${charFilter===g?'on':''}" data-act="filter" data-v="${g}">${g==='all'?'전 등급':g}</button>`).join('')}</div>
  <div class="chips">${['all',...CLSK].map(k=>`<button class="${clsFilter===k?'on':''}" data-act="cfilter" data-v="${k}">${k==='all'?'모든 병종':CLS[k].n}</button>`).join('')}</div>
  <div class="chips">${['all',...ELS].map(k=>`<button class="${elFilter===k?'on':''}" data-act="efilter" data-v="${k}">${k==='all'?'모든 속성':`${ed(k)} ${EL[k].n}`}</button>`).join('')}</div>
  <div class="grid">${list.map(c=>card(c)).join('')}</div>`;
@@ -836,24 +838,35 @@ function draw(n){
 // ---------- 강화 탭: 합성 · 골드 강화 · 체단실 · 각성 · 초월 ----------
 let upSub='synth',tcSel=null;
 const UPT=[['synth','합성'],['gold','골드 강화'],['gym','체단실'],['awk','각성'],['tc','초월']];
+// 강화 메뉴 분류(합성·골드 강화·체단실·각성·초월 공통). 합성·초월은 등급이 정해져 있어 병종·속성만
+let upF={g:'all',cls:'all',el:'all'};
+const upOk=c=>(upF.g==='all'||c.g===upF.g)&&(upF.cls==='all'||c.cls===upF.cls)&&(upF.el==='all'||c.el===upF.el);
+const upOkNoG=c=>(upF.cls==='all'||c.cls===upF.cls)&&(upF.el==='all'||c.el===upF.el);
+function upChips(withG){return `<div class="upf">${withG?`<div class="chips">${['all',...GR.slice().reverse()].map(g=>`<button class="${upF.g===g?'on':''}" data-act="upf" data-v="g|${g}">${g==='all'?'전 등급':g}</button>`).join('')}</div>`:''}
+ <div class="chips">${['all',...CLSK].map(k=>`<button class="${upF.cls===k?'on':''}" data-act="upf" data-v="cls|${k}">${k==='all'?'모든 병종':CLS[k].n}</button>`).join('')}</div>
+ <div class="chips">${['all',...ELS].map(k=>`<button class="${upF.el===k?'on':''}" data-act="upf" data-v="el|${k}">${k==='all'?'모든 속성':`${ed(k)} ${EL[k].n}`}</button>`).join('')}</div></div>`}
 const ownedList=f=>CH.filter(c=>S.owned[c.id]&&(!f||f(c))).sort((a,b)=>GR.indexOf(b.g)-GR.indexOf(a.g)||CLSK.indexOf(a.cls)-CLSK.indexOf(b.cls));
 function vUp(){
  const body={synth:synthBody,gold:goldBody,gym:gymBody,awk:awkBody,tc:tcBody}[upSub]();
  return `<h2>강화</h2><div class="tabs up">${UPT.map(([k,n])=>`<button class="${upSub===k?'on':''}" data-act="upsub" data-v="${k}">${n}</button>`).join('')}</div>${body}`;
 }
+// 합성: 재료는 몇 장이든 넣을 수 있고, 넣은 장수 ÷ 필요 장수만큼 한 번에 합성(골드가 허락하는 만큼)
+const synSets=()=>{const R=SYN[synTab],have=Object.values(mats).reduce((a,b)=>a+b,0);return Math.min(Math.floor(have/R.need),Math.floor(S.gold/R.cost))};
 function synthBody(){
- const R=SYN[synTab],have=Object.values(mats).reduce((a,b)=>a+b,0);
- const src=CH.filter(c=>c.g===R.f&&S.owned[c.id]?.n>1);
+ const R=SYN[synTab],have=Object.values(mats).reduce((a,b)=>a+b,0),sets=synSets(),full=Math.floor(have/R.need);
+ const src=CH.filter(c=>c.g===R.f&&S.owned[c.id]?.n>1&&upOkNoG(c));
  return `<div class="tabs">${SYN.map((r,i)=>`<button class="${i===synTab?'on':''}" data-act="syntab" data-v="${i}">${r.f}→${r.t}</button>`).join('')}</div>
- <div class="card"><b>${R.f}급 ${R.need}장 → 랜덤 ${R.t}급 1장</b><p class="muted" style="margin:4px 0 10px">서로 다른 캐릭터도 섞을 수 있어요. 같은 캐릭터가 2장 이상일 때 여분만 재료로 쓰여요. 비용 ${fmt(R.cost)}G</p>
+ <div class="card"><b>${R.f}급 ${R.need}장 → 랜덤 ${R.t}급 1장</b><p class="muted" style="margin:4px 0 10px">서로 다른 캐릭터도 섞을 수 있어요. 같은 캐릭터가 2장 이상일 때 여분만 재료로 쓰여요. 1번에 ${fmt(R.cost)}G · 재료를 여러 벌 넣으면 한 번에 여러 개를 합성해요.<br><b>자동 채우기</b>는 아래 분류에 맞는 ${R.f}급 여분을 전부 넣어요.</p>
  <div class="tray">${Object.entries(mats).flatMap(([id,k])=>Array(k).fill(id)).map(id=>{const c=C_[id];return `<button class="cc" data-act="unmat" data-v="${id}">${sp(c)}<span class="nm">${c.n}</span></button>`}).join('')||'<span class="muted">아래에서 재료를 골라주세요</span>'}</div>
- <div class="row" style="margin-top:10px"><button data-act="autofill">자동 채우기</button><button data-act="clearmat">비우기</button><button class="gold-btn" data-act="synth" ${have===R.need&&S.gold>=R.cost?'':'disabled'}>합성 ${have}/${R.need}</button></div></div>
+ <p class="muted" style="margin:6px 0 0">재료 ${have}장 · ${R.t}급 ${full}개 분량${full>sets?` (골드가 부족해 ${sets}개만 가능)`:''}${have%R.need?` · ${have%R.need}장은 남아요`:''}</p>
+ <div class="row" style="margin-top:10px"><button data-act="autofill">자동 채우기</button><button data-act="clearmat">비우기</button><button class="gold-btn" data-act="synth" ${sets>0?'':'disabled'}>합성 ×${sets} (${fmt(R.cost*sets)}G)</button></div></div>
+ ${upChips(false)}
  <h3>재료로 쓸 수 있는 ${R.f}급 여분</h3>
- <div class="grid">${src.length?src.map(c=>{const left=S.owned[c.id].n-1-(mats[c.id]||0);return card(c,mats[c.id]?'sel':'','mat','여분 '+left,left<1)}).join(''):'<p class="muted" style="grid-column:1/-1">여분 카드가 없어요. 같은 캐릭터를 2장 이상 모아보세요.</p>'}</div>`;
+ <div class="grid">${src.length?src.map(c=>{const left=S.owned[c.id].n-1-(mats[c.id]||0);return card(c,mats[c.id]?'sel':'','mat','여분 '+left,left<1)}).join(''):'<p class="muted" style="grid-column:1/-1">조건에 맞는 여분 카드가 없어요. 같은 캐릭터를 2장 이상 모아보세요.</p>'}</div>`;
 }
 function goldBody(){
  return `<p class="muted">골드로 체력·공격력을 함께 2%씩, 최대 5단계(+10%)까지 올려요. 성공률은 100% → 85% → 70% → 55% → 40%이고, 실패하면 골드만 사라져요.</p>
- <div class="grid">${ownedList().map(c=>card(c,'','goldpick',`Lv${S.owned[c.id].g}`)).join('')}</div>`;
+ ${upChips(true)}<div class="grid">${ownedList(upOk).map(c=>card(c,'','goldpick',`Lv${S.owned[c.id].g}`)).join('')||'<p class="muted" style="grid-column:1/-1">조건에 맞는 캐릭터가 없어요</p>'}</div>`;
 }
 function goldModal(id){
  const c=C_[id],o=S.owned[id],lv=o.g,done=lv>=5,cost=done?0:UPC[c.g]*GCOST[lv];
@@ -865,7 +878,7 @@ function goldModal(id){
 }
 function awkBody(){
  return `<p class="muted">같은 캐릭터 여분 1장을 써서 체력·공격력을 함께 10%씩, 최대 5번(+50%)까지 올려요. 100% 성공하고, 각성할수록 별(★)이 늘어나요.</p>
- <div class="grid">${ownedList().map(c=>{const o=S.owned[c.id];return card(c,'','awkpick',o.aw>=5?'MAX':`여분 ${o.n-1}`,o.aw>=5||o.n<2)}).join('')}</div>`;
+ ${upChips(true)}<div class="grid">${ownedList(upOk).map(c=>{const o=S.owned[c.id];return card(c,'','awkpick',o.aw>=5?'MAX':`여분 ${o.n-1}`,o.aw>=5||o.n<2)}).join('')||'<p class="muted" style="grid-column:1/-1">조건에 맞는 캐릭터가 없어요</p>'}</div>`;
 }
 function awkModal(id){
  const c=C_[id],o=S.owned[id];
@@ -882,15 +895,15 @@ function gymBody(){
   <p class="muted" style="margin:0">지금 끝내면 체력·공격력 각 <b id="gymg">+${(gain*0.2).toFixed(1)}%</b> (1시간마다 0.2%, 분 단위는 버림)<br>누적 훈련 ${o.tr}/50시간 (현재 +${(o.tr*0.2).toFixed(1)}%)</p>
   <button class="hot-btn" style="width:100%;margin-top:10px" data-act="gymend">훈련 끝내기</button></div>`}
  else body=`<p class="muted">훈련시킬 캐릭터를 고르세요. 1시간마다 체력·공격력이 각각 0.2%씩 오르고, 최대 10%(50시간)까지 쌓여요. 훈련 중인 캐릭터는 보스전·시련의 탑에 나갈 수 없어요.</p>
-  <div class="grid">${ownedList().map(c=>{const o=S.owned[c.id];return card(c,'','gympick',o.tr>=50?'MAX':'+'+(o.tr*0.2).toFixed(1)+'%',o.tr>=50)}).join('')||'<p class="muted">캐릭터가 없어요</p>'}</div>`;
+  ${upChips(true)}<div class="grid">${ownedList(upOk).map(c=>{const o=S.owned[c.id];return card(c,'','gympick',o.tr>=50?'MAX':'+'+(o.tr*0.2).toFixed(1)+'%',o.tr>=50)}).join('')||'<p class="muted" style="grid-column:1/-1">조건에 맞는 캐릭터가 없어요</p>'}</div>`;
  return `<div class="gym"><canvas id="gymcv" width="160" height="90"></canvas>${c?`<i class="px gymchar" style="background-image:url(${spr(c)})"></i><span class="gymbub">하나 더!</span>`:'<span class="gymbub idle">자리 비었음</span>'}</div>${body}`;
 }
 // 초월: SS급, 각성 1회 이상. 재료 = 같은 속성·같은 병종의 A·B·C급 여분 카드 (C 0.1% · B 0.2% · A 0.4%, 상한 없음)
 const tcMats=id=>{const c=C_[id];return ['A','B','C'].map(g=>C_[`${g}-${c.el}-${c.cls}`]).filter(m=>S.owned[m.id])};
 function tcBody(){
- const ss=ownedList(c=>c.g==='SS');
+ const ss=ownedList(c=>c.g==='SS'&&upOkNoG(c));
  return `<p class="muted">SS급 중 각성을 한 번 이상 한 캐릭터만 초월할 수 있어요. 같은 속성·같은 병종의 A·B·C급 여분 카드를 재료로 써서 체력·공격력을 올려요(C급 1장 0.1% · B급 0.2% · A급 0.4%). 초월에는 상한이 없어요.</p>
- <div class="grid">${ss.length?ss.map(c=>{const o=S.owned[c.id];return card(c,'','tcpick',o.aw?'+'+pct(o.tc*0.001):'각성 필요',!o.aw)}).join(''):'<p class="muted" style="grid-column:1/-1">SS급 캐릭터가 없어요</p>'}</div>`;
+ ${upChips(false)}<div class="grid">${ss.length?ss.map(c=>{const o=S.owned[c.id];return card(c,'','tcpick',o.aw?'+'+pct(o.tc*0.001):'각성 필요',!o.aw)}).join(''):'<p class="muted" style="grid-column:1/-1">SS급 캐릭터가 없어요</p>'}</div>`;
 }
 function tcModal(){
  const id=tcSel.id,c=C_[id],ms=tcMats(id),gain=ms.reduce((a,m)=>a+(tcSel.m[m.id]||0)*TCV[m.g],0);
@@ -904,6 +917,7 @@ const UACT={
  upsub:v=>{upSub=v;render()},
  cfilter:v=>{clsFilter=v;render()},
  efilter:v=>{elFilter=v;render()},
+ ofilter:v=>{ownFilter=v;render()},
  goldpick:v=>goldModal(v),
  gup:v=>{const c=C_[v],o=S.owned[v],lv=o.g;if(lv>=5)return;const cost=UPC[c.g]*GCOST[lv];if(S.gold<cost)return;S.gold-=cost;const ok=Math.random()<GRATE[lv];if(ok)o.g++;save();render();goldModal(v);sfx(ok?'win':'lose');toast(ok?`강화 성공! ${o.g}단계 (+${o.g*2}%)`:'강화 실패… 골드만 사라졌어요')},
  awkpick:v=>awkModal(v),
@@ -1407,13 +1421,16 @@ function drawB(){
   else{
    // 이동 가능 칸 = 파란 면, 공격 사거리 = 빨간 테두리(지금 자리에서 닿는 칸 + 이동한 뒤 닿을 수 있는 이동 범위 바깥 칸)
    const mvs=B.moved?[]:reach(u),inMv=new Set(mvs.map(p=>p.x+','+p.y));mvs.forEach(p=>mark(p.x,p.y,'mv'));
-   const modeOn=(u.c.cls==='shd'&&B.mode==='def')||(u.c.cls==='hea'&&B.mode);
-   if(!modeOn&&mvs.length){const far=new Set();for(const p of mvs)for(let y=B.top;y<=B.bot;y++)for(let x=0;x<BW;x++){const dd=dist(p.x,p.y,x,y);if(dd>=1&&dd<=u.c.rng)far.add(x+','+y)}
-    far.forEach(k=>{const [x,y]=k.split(',').map(Number);if(inMv.has(k)||(x===u.x&&y===u.y)||dist(u.x,u.y,x,y)<=u.c.rng)return;mark(x,y,'ar')})}
-   for(let y=B.top;y<=B.bot;y++)for(let x=0;x<BW;x++){const d=dist(u.x,u.y,x,y),t=at(x,y);
-    if(u.c.cls==='shd'&&B.mode==='def'){if(d<=2&&t&&t.side==='p')mark(x,y,'ht');else if(d<=2)mark(x,y,'rg2');continue}
-    if(u.c.cls==='hea'&&B.mode){if(d<=u.c.rng&&t&&t.side==='p'&&(B.mode==='buff'||t!==u&&t.hp<t.max))mark(x,y,'ht');else if(d>=1&&d<=u.c.rng&&t&&t.side==='e')mark(x,y,'tg');else if(d<=u.c.rng)mark(x,y,'rg2');continue}
-    if(d>=1&&d<=u.c.rng)mark(x,y,t&&t.side==='e'?'tg':'ar')}
+   // 방패병·서포터는 기본이 지원 모드(초록 테두리), [공격]을 고를 때만 빨간 테두리
+   const sup=(u.c.cls==='shd'&&B.mode==='def')||(u.c.cls==='hea'&&(B.mode==='heal'||B.mode==='buff'));
+   const R=sup&&u.c.cls==='shd'?2:u.c.rng,minD=sup?0:1,ring=sup?'gr':'ar';
+   const okT=t=>t&&t.side==='p'&&(u.c.cls==='shd'||B.mode==='buff'||(t!==u&&t.hp<t.max));
+   if(mvs.length){const far=new Set();for(const p of mvs)for(let y=B.top;y<=B.bot;y++)for(let x=0;x<BW;x++){const dd=dist(p.x,p.y,x,y);if(dd>=minD&&dd<=R)far.add(x+','+y)}
+    far.forEach(k=>{const [x,y]=k.split(',').map(Number);if(inMv.has(k)||(x===u.x&&y===u.y))return;const t=at(x,y);mark(x,y,sup&&okT(t)&&dist(u.x,u.y,x,y)<=R?'ht':!sup&&t&&t.side==='e'&&dist(u.x,u.y,x,y)<=R?'tg':ring)})}
+   for(let y=B.top;y<=B.bot;y++)for(let x=0;x<BW;x++){const d=dist(u.x,u.y,x,y),t=at(x,y);if(d<minD||d>R)continue;
+    // 이동 전에는 지금 바로 행동할 수 있는 대상만 강조(테두리는 위의 최대 사거리로), 이동 후에는 그 자리의 사거리 = 최대 사거리
+    if(mvs.length){if(sup&&okT(t))mark(x,y,'ht');else if(!sup&&t&&t.side==='e')mark(x,y,'tg');continue}
+    if(sup)mark(x,y,okT(t)?'ht':'gr');else mark(x,y,t&&t.side==='e'?'tg':'ar')}
   }
  }
  info(B.view||u);
@@ -1423,13 +1440,15 @@ const unitLine=u=>`<div class="row">${gb(u.c.g)} ${ed(u.c.el)} <b>${u.c.n}</b> <
  <div class="muted" style="margin-top:2px">체력 ${u.hp}/${u.max} · 공격 ${u.atk}${u.buff?`(+${u.buff})`:''} · 이동 ${u.c.mob} · 사거리 ${u.c.rng}</div>`;
 function info(u){
  const box=$('#binfo');
+ // 내 캐릭터를 고른 채 다른 캐릭터를 눌러 보면: 그 캐릭터 정보를 위에 보여주고, 고른 캐릭터의 버튼은 그대로
+ if(u&&B.sel&&u!==B.sel&&B.phase==='battle'&&B.turn==='p'&&!B.auto){info(B.sel);box.innerHTML=unitLine(u)+'<hr style="border:0;border-top:1px dashed #fff3;margin:6px 0">'+box.innerHTML;return}
  if(B.phase==='deploy'){box.innerHTML=(u?unitLine(u)+`<div class="muted">${CLS[u.c.cls].d}</div>`:'<span class="muted">아군은 아래 두 줄(노란 칸) 어디에든 둘 수 있어요. 아군끼리 탭하면 자리가 바뀌어요.</span>')+'<div class="row" style="margin-top:8px"><button class="hot-btn" data-act="deployed">전투 시작</button></div>';return}
  if(B.auto&&B.phase==='battle'){box.innerHTML='<span class="muted">자동전투 중이에요. 다섯 명이 진영을 맞춰 고르게 전진하고, 서포터는 치료 → 버프, 딜러는 함께 치면 처치할 수 있는 적부터 노려요. 방패병은 차례의 마지막에 위험한 아군을 수비해요. 상단 버튼으로 언제든 수동으로 바꿀 수 있어요.</span>';return}
  const mine=u&&u.side==='p'&&B.sel===u;
  let extra='',mb='';
  if(mine&&B.post){extra=`파란 칸을 탭해 최대 ${POSTMV[u.c.cls]}칸 추가 이동할 자리를 고르세요(다시 탭해 바꿀 수 있어요). 추가 이동을 하든 안 하든 [턴 종료]를 눌러야 턴이 끝나요.`}
- else if(mine&&u.c.cls==='shd'){extra=B.mode==='def'?'2칸 안의 아군(초록)이나 자신을 탭하면 수비해요. 다음 적 차례 동안 자신과 그 아군이 근접 공격을 받으면 반격해요.':'빨간 칸의 적을 탭하면 공격력 60%로 선제공격해요. 수비하려면 [수비]를 누르세요.';mb=`<button class="${B.mode==='def'?'gold-btn':''}" data-act="mode" data-v="def">수비</button>`}
- else if(mine&&u.c.cls==='hea'){extra=B.mode==='heal'?`초록 칸의 다친 아군을 탭하면 ${healAmt(u)}만큼 치료해요(자신은 불가).`:B.mode==='buff'?`초록 칸의 아군(자신 포함)을 탭하면 공격력 +${buffAmt(u)} 버프를 걸어요. 다음 공격까지 유지돼요.`:'치료나 버프를 고르거나, 빨간 칸의 적을 탭해 공격력 50%로 공격해요.';mb=`<button class="${B.mode==='heal'?'gold-btn':''}" data-act="mode" data-v="heal">치료</button><button class="${B.mode==='buff'?'gold-btn':''}" data-act="mode" data-v="buff">버프</button>`}
+ else if(mine&&u.c.cls==='shd'){extra=B.mode==='def'?'초록 테두리 안(2칸)의 아군이나 자신을 탭하면 수비해요. 다음 적 차례 동안 자신과 그 아군이 근접 공격을 받으면 반격해요.':'빨간 칸의 적을 탭하면 공격력 60%로 선제공격해요.';mb=`<button class="${B.mode==='def'?'gold-btn':''}" data-act="mode" data-v="def">수비</button><button class="${B.mode==='atk'?'gold-btn':''}" data-act="mode" data-v="atk">공격</button>`}
+ else if(mine&&u.c.cls==='hea'){extra=B.mode==='heal'?`초록으로 강조된 다친 아군을 탭하면 ${healAmt(u)}만큼 치료해요(자신은 불가).`:B.mode==='buff'?`초록으로 강조된 아군(자신 포함)을 탭하면 공격력 +${buffAmt(u)} 버프를 걸어요. 다음 공격까지 유지돼요.`:'빨간 칸의 적을 탭하면 공격력 50%로 공격해요.';mb=`<button class="${B.mode==='heal'?'gold-btn':''}" data-act="mode" data-v="heal">치료</button><button class="${B.mode==='buff'?'gold-btn':''}" data-act="mode" data-v="buff">버프</button><button class="${B.mode==='atk'?'gold-btn':''}" data-act="mode" data-v="atk">공격</button>`}
  else if(mine&&u.c.cls==='cav')extra=`지금 공격하면 돌격 ${B.moved?B.mvd:0}칸 · 공격력 ${Math.round(CAV_M(B.moved?B.mvd:0)*100)}%. 공격 후 3칸 추가 이동할 수 있어요.`;
  else if(mine&&u.c.cls==='arc')extra='공격하면 자동으로 뒤로 2칸 후퇴해요.';
  const left=Math.min(ACTS,B.units.filter(x=>x.side==='p'&&x.hp>0&&!B.acted.has(x.id)).length+B.acted.size);
@@ -1437,6 +1456,7 @@ function info(u){
  if(!u){box.innerHTML=`<span class="muted">아군을 탭하면 이동 칸(파랑)과 공격 범위가 보여요. 한 차례에 3명이 한 턴씩 써요(캐릭터마다 이동 후 행동). 이동만 하고 끝내려면 [턴 종료]를 누르세요. 이동만 한 상태에서 다른 아군을 고르면 이동이 취소돼요.</span>${btns}`;return}
  box.innerHTML=unitLine(u)+(extra?`<div class="muted">${extra}</div>`:'')+btns;
 }
+const defMode=u=>u.c.cls==='shd'?'def':u.c.cls==='hea'?'heal':'';
 function tapCell(x,y){
  if(!B||B.busy)return;
  if(B.phase==='deploy'){
@@ -1461,9 +1481,9 @@ function tapCell(x,y){
   if(s.c.cls==='shd'&&B.mode==='def'&&u&&u.side==='p'&&d<=2)return act(()=>doDefend(s,u));
   if(s.c.cls==='hea'&&B.mode==='heal'&&u&&u.side==='p'&&u!==s&&u.hp<u.max&&d<=s.c.rng)return act(()=>doHeal(s,u));
   if(s.c.cls==='hea'&&B.mode==='buff'&&u&&u.side==='p'&&d<=s.c.rng)return act(()=>doBuff(s,u));
-  if(u&&u.side==='e'&&d>=1&&d<=s.c.rng)return act(()=>{let l=doAttack(s,u,B.moved?B.mvd:0);if(s.hp>0&&s.c.cls==='arc'){const n=retreat(s);if(n)l+=` · ${n}칸 후퇴`}return l},s.c.cls==='cav'||s.c.cls==='asn');
+  if(u&&u.side==='e'&&d>=1&&d<=s.c.rng&&(!['shd','hea'].includes(s.c.cls)||B.mode==='atk'))return act(()=>{let l=doAttack(s,u,B.moved?B.mvd:0);if(s.hp>0&&s.c.cls==='arc'){const n=retreat(s);if(n)l+=` · ${n}칸 후퇴`}return l},s.c.cls==='cav'||s.c.cls==='asn');
  }
- if(u&&u.side==='p'&&u!==s&&!B.acted.has(u.id)){if(B.moved&&s){s.x=B.origin.x;s.y=B.origin.y;B.moved=false;B.mvd=0}B.sel=u;B.mode=u.c.cls==='hea'?'heal':'';B.log=`${u.c.n} 선택 · 행동 ${B.acted.size}/${ACTS}`;return drawB()}
+ if(u&&u.side==='p'&&u!==s&&!B.acted.has(u.id)){if(B.moved&&s){s.x=B.origin.x;s.y=B.origin.y;B.moved=false;B.mvd=0}B.sel=u;B.mode=defMode(u);B.log=`${u.c.n} 선택 · 행동 ${B.acted.size}/${ACTS}`;return drawB()}
  if(u&&u.side==='p'&&B.acted.has(u.id)){B.view=u;return drawB()}
  if(u){B.view=u;return drawB()}
  drawB();
@@ -1655,12 +1675,17 @@ const ACT={
  buy:v=>{const n=+v;if(S.gold<TICKET*n)return;S.gold-=TICKET*n;S.tickets+=n;save();render();toast(`뽑기권 ${n}장 구매`)},
  draw:v=>draw(+v),
  syntab:v=>{synTab=+v;mats={};render()},
- mat:v=>{const R=SYN[synTab],have=Object.values(mats).reduce((a,b)=>a+b,0);if(have>=R.need)return toast(`재료는 ${R.need}장이에요`);if(S.owned[v].n-1-(mats[v]||0)<1)return;mats[v]=(mats[v]||0)+1;render()},
+ upf:v=>{const [k,x]=v.split('|');upF[k]=x;render()},
+ mat:v=>{if(S.owned[v].n-1-(mats[v]||0)<1)return;mats[v]=(mats[v]||0)+1;render()},
  unmat:v=>{if(--mats[v]<=0)delete mats[v];render()},
  clearmat:()=>{mats={};render()},
- autofill:()=>{const R=SYN[synTab];mats={};let have=0;for(const c of CH.filter(c=>c.g===R.f)){const o=S.owned[c.id];if(!o)continue;let sp=o.n-1;while(sp-->0&&have<R.need){mats[c.id]=(mats[c.id]||0)+1;have++}}if(have<R.need)toast('여분이 부족해요');render()},
- synth:()=>{const R=SYN[synTab],have=Object.values(mats).reduce((a,b)=>a+b,0);if(have!==R.need||S.gold<R.cost)return;S.gold-=R.cost;for(const [id,k] of Object.entries(mats))S.owned[id].n-=k;mats={};const c=randChar(R.t),isNew=addCard(c.id);fillDeck();save();render();
-  modal(`<h2>합성 성공</h2><div class="hero"><i class="pt" style="background-image:url(${portrait(c)})"></i><div>${gb(c.g)} ${ed(c.el)}<h2 style="margin:4px 0">${c.n}</h2>${isNew?'<span class="badge" style="background:var(--ok)">NEW</span>':''}</div></div><button class="gold-btn" style="width:100%" data-act="close">확인</button>`)},
+ autofill:()=>{const R=SYN[synTab];mats={};let have=0;for(const c of CH.filter(c=>c.g===R.f&&upOkNoG(c))){const o=S.owned[c.id];if(!o||o.n<2)continue;mats[c.id]=o.n-1;have+=o.n-1}render();toast(have?`분류에 맞는 ${R.f}급 여분 ${have}장을 넣었어요 → ${R.t}급 ${Math.floor(have/R.need)}개 분량`:'분류에 맞는 여분이 없어요')},
+ synth:()=>{const R=SYN[synTab],sets=synSets();if(sets<1)return;S.gold-=R.cost*sets;
+  // 재료는 넣은 순서대로 sets×필요 장수만큼 쓰고, 나머지는 트레이에 남김
+  let use=sets*R.need;for(const id of Object.keys(mats)){if(!use)break;const k=Math.min(mats[id],use);S.owned[id].n-=k;mats[id]-=k;use-=k;if(!mats[id])delete mats[id]}
+  const res=[...Array(sets)].map(()=>{const c=randChar(R.t);return{c,isNew:addCard(c.id)}});fillDeck();save();render();sfx('gacha');
+  if(sets===1){const {c,isNew}=res[0];return modal(`<h2>합성 성공</h2><div class="hero"><i class="pt" style="background-image:url(${portrait(c)})"></i><div>${gb(c.g)} ${ed(c.el)}<h2 style="margin:4px 0">${c.n}</h2>${isNew?'<span class="badge" style="background:var(--ok)">NEW</span>':''}</div></div><button class="gold-btn" style="width:100%" data-act="close">확인</button>`)}
+  modal(`<h2>합성 성공 ×${sets}</h2><div class="res-grid">${res.map(r=>`<div class="cc" style="background:${EL[r.c.el].d}">${gb(r.c.g)}${sp(r.c)}<span class="nm">${r.c.n}</span>${r.isNew?'<span class="new">NEW</span>':''}</div>`).join('')}</div><button class="gold-btn" style="width:100%;margin-top:12px" data-act="close">확인</button>`)},
  league:v=>{bossLeague=+v;render()},
  fsub:v=>{fsub=v;render()},
  twsel:v=>{twSel=+v;render()},
@@ -1693,7 +1718,7 @@ const ACT={
  help:()=>modal(`<h2>도움말</h2>${HELP.map(([t,b],i)=>`<details class="hlp" ${i?'':'open'}><summary>${t}</summary><div>${b}</div></details>`).join('')}<button style="width:100%;margin-top:10px" data-act="close">닫기</button>`),
  deployed:()=>{if(!B||B.phase!=='deploy')return;B.units.filter(u=>u.side==='p').forEach(u=>S.form[u.c.id]=u.x+10*(BH-1-u.y));save();B.phase='battle';B.sel=null;B.view=null;B.log='전투 시작! 내 차례: 캐릭터를 골라 이동하고 행동하세요.';drawB();if(B.auto)setTimeout(autoTurn,400)},
  undo:()=>{if(!B.moved||B.post)return;const s=B.sel,o=B.origin;s.x=o.x;s.y=o.y;B.moved=false;B.mvd=0;B.log='이동을 취소했어요';drawB()},
- mode:v=>{if(!B)return;B.mode=B.mode===v&&v==='def'?'':v;drawB()},
+ mode:v=>{if(!B)return;B.mode=v;drawB()},
  postskip:()=>{if(!B||!B.post)return;finishAct()},
  endturn:()=>{if(!B||B.turn!=='p'||B.busy||B.auto||!B.sel)return;B.log=`${B.sel.c.n} 턴 종료`;finishAct()},
 
