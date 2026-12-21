@@ -222,6 +222,7 @@ h3{font-size:15px;margin:16px 0 8px;color:var(--dim)}
 .setlist button{display:grid;gap:2px;text-align:left;padding:14px;border:2px solid #000}
 .setlist b{font-size:16px}
 .hlp{border-bottom:1px dashed var(--line);padding:4px 0}
+.pnlist{max-height:58vh;overflow:auto;padding-right:4px}.pn{border-bottom:1px dashed var(--line);padding:8px 0}.pnh{display:flex;align-items:center;gap:8px;font-size:15px}.pnh .muted{margin-left:auto;font-size:12px}.pnew{background:var(--hot);color:#fff;font-size:11px;padding:1px 6px;border-radius:4px}.pn ul{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.5}
 .hlp summary{cursor:pointer;font-weight:700;padding:8px 0;font-size:15px}
 .hlp p{margin:6px 0;font-size:13px}
 .mt{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}
@@ -555,6 +556,7 @@ function clean(o){
  f.savedAt=n(o.savedAt);
  f.autoB=!!o.autoB;
  f.unlockAll=!!o.unlockAll;
+ f.patchHide=typeof o.patchHide==='string'?o.patchHide:'';
  f.snd={bgm:o.snd?.bgm!==false,sfx:o.snd?.sfx!==false};
  f.lastBackup=n(o.lastBackup);
  const gid=o.gym&&mapId(o.gym.id);f.gym=gid&&f.owned[gid]&&n(o.gym.t)>0?{id:gid,t:Math.min(n(o.gym.t),Date.now())}:null;
@@ -599,7 +601,30 @@ let tab='farm',charFilter='all',synTab=0,mats={},bossLeague=0;
 
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),1600)}
 function modal(html){$('#modal .box').innerHTML=html;$('#modal').hidden=false}
-function closeModal(){$('#modal').hidden=true}
+// ---------- 패치노트 (최신이 위) ----------
+// 패치할 때마다 맨 위에 한 항목을 추가하면, 다음 접속 때 패치노트 창이 자동으로 떠요
+const PATCHES=[
+ {v:'1.13',t:'2026-12-21 16:05',items:['패치노트 추가: 설정 › 패치노트에서 언제든 볼 수 있고, 업데이트 후 처음 접속하면 자동으로 떠요(닫기 · 다시 보지 않기)','덱 화면의 주력덱 안내 문구 수정: 주력덱은 보스전과 시련의 탑에 나가요(자동사냥은 별개)']},
+ {v:'1.12',t:'2026-12-21 15:49',items:['자동사냥 팀 자동 구성: 덱과 상관없이 보유한 캐릭터 중 등급이 가장 높은 5명이 사냥해요','파밍 스테이지 자동 진입: 들어갈 수 있는 가장 높은 스테이지로 알아서 옮겨가요','주력덱 자동 채우기는 주력덱이 완전히 비어 있을 때만 해요']},
+ {v:'1.11',t:'2026-12-21 15:44',items:['덱 5개: 덱 탭에서 1~5번 덱을 따로 편성할 수 있어요','주력덱으로 설정 버튼 추가: 보스전·시련의 탑에는 주력덱이 나가요','덱 탭을 열면 항상 주력덱부터 보여요','메뉴 이름 변경: 캐릭터 → 덱']},
+ {v:'1.10',t:'2026-12-21 14:44',items:['자동전투 방패병 수비 우선순위 변경: 다음 적 차례에 죽을 수 있는 아군 > 남은 체력 비율이 낮은 아군 > 마법사 > 궁병 > 그 외 딜러 > 서포터']},
+ {v:'1.9',t:'2026-12-21 14:37',items:['자동전투 방패병은 항상 수비 우선. 아군 딜러가 모두 쓰러졌고 적에게 근접 딜러도 없을 때만 선제공격']},
+ {v:'1.8',t:'2026-12-21 14:11',items:['전투 화면: 병종 글자 대신 캐릭터가 병종 무기를 들고 있어요(기병 창 · 보병 칼 · 방패병 방패 · 궁병 활 · 마법사 지팡이 · 서포터 십자가 지팡이 · 암살자 단검)','전투 캐릭터 크기 확대','보스 미리보기의 옛 규칙 안내 문구 수정']},
+ {v:'1.7',t:'2026-12-21 14:06',items:['배치: 아군은 아래 두 줄, 적은 위 두 줄에 서요','전투 화면의 속성 색 점 제거']},
+ {v:'1.6',t:'2026-12-21 14:02',items:['보스전 36~40 속성 결전 딜러 고정: 기병·궁병·암살자 / 보병·궁병·암살자 / 보병·기병·마법사 / 보병·마법사·암살자 / 보병·궁병·마법사']},
+ {v:'1.5',t:'2026-12-21 13:51',items:['암살자: 은신이 풀린 뒤 세 차례를 보내야 다시 은신(기존 두 차례)','기병 돌격 배율: 이동 0~5칸 50% → 100%(기존 20% → 120%)','궁병: 체력 50% 이상인 적에게 피해 1.2배']},
+ {v:'1.4',t:'2026-12-21 12:02',items:['암살자 은신 공격 150%(수비받는 대상 200%), 마법사 상대 200%(250%)','암살자 공격 후 추가 이동 2칸(기병은 3칸 유지)','마법사 체력 70 · 공격력 45','보병 체력 110, 보병 지휘: 보병 1명당 자신을 뺀 아군 체력·공격력 +5%','궁병 공격력 25']},
+ {v:'1.3',t:'2026-12-21 10:50',items:['버프 표시를 칼 모양(🗡)으로 변경','보스전 1~35스테이지 딜러 조합을 35가지로 모두 다르게 고정']},
+ {v:'1.2',t:'2026-12-21 10:40',items:['병종 개편: 기병 돌격 · 방패병 공격/수비와 반격 · 궁병 후퇴사격 · 암살자 은신 · 서포터(치료·버프·공격)','자동전투를 진영 전술로 다시 만듦(적도 같은 방식)','자동사냥: 접속 중 5배, 수확마다 20% 확률로 5배','도박장(이름 변경) · 판매 추가, 덱 속성 분류, 자동 편성은 전투력 순','시련의 탑 처음부터 개방, 보스전 35 클리어 시 다음 리그 개방']},
+ {v:'1.1',t:'2026-12-21 07:32',items:['방패병·힐러도 공격력 50%로 공격 가능, 힐러는 자기 자신을 치료할 수 없음','자동전투: 다친 아군 치료가 1순위']},
+];
+const PATCH_V=PATCHES[0].v;
+function patchHTML(){return PATCHES.map((p,i)=>`<div class="pn"><div class="pnh"><b>v${p.v}</b>${i===0?'<span class="pnew">최신</span>':''}<span class="muted">${p.t}</span></div><ul>${p.items.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}
+// popup: 업데이트 후 첫 접속 때 뜨는 창(다시 보지 않기 버튼 포함)
+function showPatch(popup){modal(`<h2>패치노트</h2><p class="muted" style="margin:-4px 0 8px">현재 버전 v${PATCH_V} · 최신 버전부터 이전 버전까지</p><div class="pnlist">${patchHTML()}</div>
+ <div class="row" style="margin-top:12px">${popup?'<button data-act="patchhide">다시 보지 않기</button>':''}<button class="gold-btn" data-act="close">닫기</button></div>`)}
+let pendingPatch=false;
+function closeModal(){$('#modal').hidden=true;if(pendingPatch){pendingPatch=false;setTimeout(()=>showPatch(true),60)}}
 
 // ---------- 파밍 ----------
 // 자동사냥 팀: 주력덱과 상관없이, 보유한 캐릭터 중 등급이 가장 높은 5명(같은 등급이면 전투력 순)이 자동으로 나감
@@ -687,7 +712,7 @@ function vChars(){
  const syn=deckSynergy(D.map(id=>C_[id]));
  return `<h2>덱 편성</h2>
  <div class="dtabs">${[0,1,2,3,4].map(i=>`<button class="${i===deckView?'on':''}" data-act="dview" data-v="${i}">${i===S.main?'★ ':''}${i+1}번 덱<small>${S.decks[i].length}/5</small></button>`).join('')}</div>
- <p class="muted" style="margin:0 0 8px">${isMain?'<b style="color:var(--gold)">★ 주력덱</b> · 자동사냥과 전투에 이 덱이 나가요':`${deckView+1}번 덱 · 주력덱은 ${S.main+1}번이에요`}</p>
+ <p class="muted" style="margin:0 0 8px">${isMain?'<b style="color:var(--gold)">★ 주력덱</b> · 보스전과 시련의 탑에 이 덱이 나가요 (자동사냥은 덱과 상관없이 상위 5명)':`${deckView+1}번 덱 · 주력덱은 ${S.main+1}번이에요`}</p>
  <div class="deck">${[0,1,2,3,4].map(i=>{const c=C_[D[i]];return c?`<button class="slot f" style="background:${EL[c.el].d}" data-act="detail" data-v="${c.id}">${gb(c.g)}${cb(c.cls)}${sp(c)}</button>`:`<div class="slot muted">빈칸</div>`}).join('')}</div>
  <p class="deckpw">덱 전투력 <b>${fmt(deckPower(D))}</b></p><p class="muted" style="margin:2px 0 0">${D.length?D.map(id=>CLS[C_[id].cls].n).join(' · '):'덱이 비어 있어요'}${syn.text?` · <b style="color:var(--gold)">${syn.text}</b>`:''}</p>
  <div class="row" style="margin:8px 0 4px"><button data-act="autodeck">자동 편성</button><button data-act="cleardeck">덱 비우기</button></div>
@@ -993,6 +1018,7 @@ function vSet(){
  return `<h2>설정</h2>
  <div class="setlist">
   <button data-act="reroll"><b>리세마라</b><span class="muted">모든 진행을 지우고 처음부터 다시 시작</span></button>
+  <button data-act="patch"><b>패치노트</b><span class="muted">버전별 업데이트 내역 (현재 v${PATCH_V})</span></button>
   <button data-act="coupon"><b>쿠폰</b><span class="muted">쿠폰 코드를 입력하고 보상 받기</span></button>
   <div class="row"><button data-act="snd" data-v="bgm">배경음 ${S.snd.bgm?'켜짐':'꺼짐'}</button><button data-act="snd" data-v="sfx">효과음 ${S.snd.sfx?'켜짐':'꺼짐'}</button></div>
   <button data-act="backup"><b>백업 · 복구</b><span class="muted">인터넷 기록을 지워도 진행을 되살릴 수 있게 저장 · 마지막 백업: ${S.lastBackup?new Date(S.lastBackup).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'없음'}</span></button>
@@ -1600,7 +1626,7 @@ const ACT={
  filldeck:()=>{const n=fillDeck();save();render();toast(n?`${n}명을 덱에 넣었어요`:'넣을 캐릭터가 없어요')},
  cleardeck:()=>{setDeck(deckView,[]);save();render()},
  dview:v=>{deckView=+v;render()},
- setmain:()=>{S.main=deckView;S.deck=S.decks[deckView];save();render();toast(`${deckView+1}번 덱을 주력덱으로 설정했어요`+(S.deck.length<5?' · 5명을 채워야 자동사냥과 전투에 나갈 수 있어요':''))},
+ setmain:()=>{S.main=deckView;S.deck=S.decks[deckView];save();render();toast(`${deckView+1}번 덱을 주력덱으로 설정했어요`+(S.deck.length<5?' · 5명을 채워야 보스전과 시련의 탑에 나갈 수 있어요':''))},
  buy:v=>{const n=+v;if(S.gold<TICKET*n)return;S.gold-=TICKET*n;S.tickets+=n;save();render();toast(`뽑기권 ${n}장 구매`)},
  draw:v=>draw(+v),
  syntab:v=>{synTab=+v;mats={};render()},
@@ -1625,6 +1651,8 @@ const ACT={
  auto:()=>{if(!B)return;B.auto=!B.auto;S.autoB=B.auto;save();const a=$('#autob');a.textContent=B.auto?'자동 ON':'자동 OFF';a.classList.toggle('gold-btn',B.auto);if(B.auto){toast('자동전투: 진영을 맞춰 싸워요');setTimeout(autoTurn,300)}},
  reroll:()=>modal(`<h2>리세마라</h2><p>캐릭터, 금화, 뽑기권, 보스전 기록이 모두 지워지고 처음부터 다시 시작해요. 되돌릴 수 없어요.</p><p class="muted">접속 코드(${S.code})는 그대로 유지되고, 이 코드의 저장 내용도 새 상태로 바뀌어요.</p><div class="row"><button class="hot-btn" data-act="doreroll">초기화하고 다시 시작</button><button data-act="close">취소</button></div>`),
  doreroll:()=>{const code=S.code;S=fresh();S.code=code;save();doPush();closeModal();tab='farm';render();intro()},
+ patch:()=>showPatch(false),
+ patchhide:()=>{S.patchHide=PATCH_V;save();pendingPatch=false;closeModal();toast('이 버전의 패치노트는 다시 띄우지 않아요')},
  coupon:()=>modal(`<h2>쿠폰</h2><p class="muted" style="margin-top:-4px">쿠폰 코드를 입력하세요.</p><input id="cpin" maxlength="20" placeholder="쿠폰 코드" autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="row" style="margin-top:10px"><button class="hot-btn" data-act="usecoupon">사용하기</button><button data-act="close">닫기</button></div>`),
  usecoupon:()=>{const v=($('#cpin')?.value||'').trim().toUpperCase();if(!v)return toast('쿠폰 코드를 입력해주세요');if(!Object.hasOwn(COUPONS,v))return toast('없는 쿠폰 코드예요');if(S.coupons.includes(v))return toast('이미 사용한 쿠폰이에요');S.coupons.push(v);
   if(v===MASTER){let k=0;CH.forEach(c=>{if(!S.owned[c.id]){S.owned[c.id]={n:1,g:0,aw:0,tr:0,tc:0};k++}});S.gold+=10000000;S.unlockAll=true;fillDeck();save();closeModal();render();sfx('fanfare');return toast(`마스터 코드! 캐릭터 ${k}명 추가 · 1,000만G · 보스전·시련의 탑 전부 개방`)}
@@ -1674,7 +1702,7 @@ function intro(){modal(`<h2>환영합니다!</h2><p>자동사냥으로 금화를
 window.claude?.hot?.snapshot?.(()=>S);
 try{navigator.storage?.persist?.()}catch(e){}
 render();
-if(!S.started)intro();else{if(fillDeck())save();offline()}
+if(!S.started){S.patchHide=PATCH_V;intro()}else{if(fillDeck())save();offline();if(S.patchHide!==PATCH_V){if($('#modal').hidden)showPatch(true);else pendingPatch=true}}
 renderTop();
 }
 </script>
