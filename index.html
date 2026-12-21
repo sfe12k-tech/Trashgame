@@ -68,7 +68,7 @@ h3{font-size:15px;margin:16px 0 8px;color:var(--dim)}
  <main id="view"></main>
  <nav id="nav">
   <button data-act="tab" data-v="farm">파밍</button>
-  <button data-act="tab" data-v="chars">캐릭터</button>
+  <button data-act="tab" data-v="chars">덱</button>
   <button data-act="tab" data-v="up">강화</button>
   <button data-act="tab" data-v="gacha">뽑기</button>
   <button data-act="tab" data-v="fight">전투</button>
@@ -100,6 +100,7 @@ h3{font-size:15px;margin:16px 0 8px;color:var(--dim)}
 
 <style>
 .deck{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.dtabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:0 0 6px}.dtabs button{min-height:40px;padding:4px 2px;font-size:12px;line-height:1.2;display:flex;flex-direction:column;align-items:center}.dtabs button small{font-size:10px;opacity:.75}.dtabs button.on{outline:2px solid var(--gold);outline-offset:-2px}
 .slot{aspect-ratio:1;border:2px dashed var(--line);border-radius:8px;display:grid;place-items:center;position:relative;background:#0004;padding:0}
 .slot.f{border-style:solid;border-color:#000}
 .slot i{width:80%;height:80%}
@@ -527,7 +528,7 @@ const stageOpen=(li,i)=>leagueOpen(li)&&(S.unlockAll||(i<35?(i===0||S.clr[li].in
 const KEY='idle-collect-v2';
 const COUPONS={ABCDE:10,THANKYOU:50,WJDDJS57:0}; // 쿠폰 코드 → 지급 뽑기권 (계정당 1회, 리세마라 시 다시 사용 가능)
 const MASTER='WJDDJS57'; // 마스터 코드: 모든 캐릭터 + 1,000만G + 보스전·시련의 탑 전부 개방
-const fresh=()=>({gold:0,tickets:20,owned:{},deck:[],stage:1,lastTick:Date.now(),clr:[[],[],[],[],[],[]],unlockAll:false,started:false,log:[],code:'',savedAt:0,pS:0,pSS:0,form:{},coupons:[],snd:{bgm:true,sfx:true},lastBackup:0,gym:null,tw:[0,0],bet:100});
+const fresh=()=>({gold:0,tickets:20,owned:{},deck:[],decks:[[],[],[],[],[]],main:0,stage:1,lastTick:Date.now(),clr:[[],[],[],[],[],[]],unlockAll:false,started:false,log:[],code:'',savedAt:0,pS:0,pSS:0,form:{},coupons:[],snd:{bgm:true,sfx:true},lastBackup:0,gym:null,tw:[0,0],bet:100});
 const CODECH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const newCode=()=>[...Array(6)].map(()=>CODECH[Math.floor(Math.random()*CODECH.length)]).join('');
 // 저장 데이터는 다른 기기에서 올 수 있으므로 형식을 다시 검증
@@ -540,7 +541,11 @@ function clean(o){
   const old=v.g===undefined; // 옛 형식(체력·공격력 따로 강화) → 새 형식(골드 5단계·각성 5회, 둘 다 체력·공격력 동시)
   const g=old?Math.max(cap(v.hp,3),cap(v.atk,3)):cap(v.g,5),aw=old?Math.min(5,cap(v.ahp,2)+cap(v.aatk,2)):cap(v.aw,5);
   const pv=f.owned[id];f.owned[id]={n:Math.floor(n(v.n))+(pv?pv.n:0),g:Math.max(g,pv?.g||0),aw:Math.max(aw,pv?.aw||0),tr:Math.max(cap(v.tr,50),pv?.tr||0),tc:Math.max(0,Math.floor(n(v.tc)))+(pv?.tc||0)}}
- f.deck=(Array.isArray(o.deck)?o.deck:[]).map(mapId).filter((id,i,a)=>id&&f.owned[id]&&a.indexOf(id)===i).slice(0,5);
+ const okDeck=d=>(Array.isArray(d)?d:[]).map(mapId).filter((id,i,a)=>id&&f.owned[id]&&a.indexOf(id)===i).slice(0,5);
+ // 덱 5개(이전 저장은 기존 덱이 1번 덱이 됨) · 주력덱 번호
+ f.decks=[0,1,2,3,4].map(i=>okDeck(Array.isArray(o.decks)?o.decks[i]:(i===0?o.deck:[])));
+ f.main=Number.isInteger(o.main)&&o.main>=0&&o.main<5?o.main:0;
+ f.deck=f.decks[f.main];
  f.stage=[1,2,3,4,5].includes(o.stage)?o.stage:1;
  f.lastTick=n(o.lastTick)||Date.now();
  if(Array.isArray(o.clr))f.clr=f.clr.map((_,i)=>Array.isArray(o.clr[i])?[...new Set(o.clr[i].filter(k=>Number.isInteger(k)&&k>=0&&k<NSTAGE))]:[]);
@@ -597,9 +602,12 @@ function modal(html){$('#modal .box').innerHTML=html;$('#modal').hidden=false}
 function closeModal(){$('#modal').hidden=true}
 
 // ---------- 파밍 ----------
-const minGrade=()=>S.deck.length<5?-1:Math.min(...S.deck.map(id=>GR.indexOf(C_[id].g)));
+// 자동사냥 팀: 주력덱과 상관없이, 보유한 캐릭터 중 등급이 가장 높은 5명(같은 등급이면 전투력 순)이 자동으로 나감
+function farmTeam(){return Object.keys(S.owned).map(id=>C_[id]).filter(Boolean).sort((a,b)=>GR.indexOf(b.g)-GR.indexOf(a.g)||pw(b)-pw(a)).slice(0,5)}
+const minGrade=()=>{const t=farmTeam();return t.length<5?-1:Math.min(...t.map(c=>GR.indexOf(c.g)))};
 const stageOk=s=>minGrade()>=s-1;
-function activeStage(){if(stageOk(S.stage))return S.stage;for(let s=5;s>=1;s--)if(stageOk(s))return s;return 0}
+// 들어갈 수 있는 가장 높은 스테이지로 자동 진입(뽑기·합성으로 팀이 강해지면 바로 다음 스테이지로)
+function activeStage(){for(let s=5;s>=1;s--)if(stageOk(s))return s;return 0}
 function harvest(online){
  const st=activeStage();if(!st)return null;
  let g=BASE[st-1]*(online?ONLINE:1);const j=Math.random()<0.2;if(j)g*=5;
@@ -655,15 +663,16 @@ function sellCards(id,k){const o=S.owned[id];k=Math.min(k,o.n-1);if(k<=0)return 
 function vFarm(){
  if(farmSub==='dream')return vDream();
  if(farmSub==='sell')return vSell();
- const st=activeStage(),deck=S.deck.map(id=>C_[id]);
- const cond=['덱 5명 모두 C급 이상','덱 5명 모두 B급 이상','덱 5명 모두 A급 이상','덱 5명 모두 S급 이상','덱 5명 모두 SS급 이상'];
+ const st=activeStage(),deck=farmTeam(),nOwn=Object.keys(S.owned).length;
+ const cond=['상위 5명 모두 C급 이상','상위 5명 모두 B급 이상','상위 5명 모두 A급 이상','상위 5명 모두 S급 이상','상위 5명 모두 SS급 이상'];
  return farmNav('main')+`
- ${st?'':`<div class="warn"><b>금화가 들어오지 않고 있어요</b><p class="muted" style="margin:4px 0 8px;color:#ffd5dc">덱이 ${S.deck.length}/5명이에요. 5명을 채워야 자동사냥이 돌아가요.</p>${Object.keys(S.owned).length>S.deck.length?'<button class="hot-btn" data-act="filldeck" style="width:100%">빈자리 자동으로 채우기</button>':'<button class="hot-btn" data-act="tab" data-v="gacha" style="width:100%">캐릭터 뽑으러 가기</button>'}</div>`}
+ ${st?'':`<div class="warn"><b>금화가 들어오지 않고 있어요</b><p class="muted" style="margin:4px 0 8px;color:#ffd5dc">보유한 캐릭터가 ${nOwn}/5명이에요. 5명을 모으면 자동사냥이 시작돼요.</p><button class="hot-btn" data-act="tab" data-v="gacha" style="width:100%">캐릭터 뽑으러 가기</button></div>`}
  <div class="scene"><div class="sky"></div><div class="party">${deck.map(c=>sp(c)).join('')}</div>${st?`<i class="px mob" style="background-image:url(${sprite('mob'+st,['#8b6b4a','#6b7280','#7c3a2d','#3f6b8a','#7a2d6b'][st-1],'C')})"></i>`:''}</div>
  <div class="bar"><i id="fbar"></i></div><div class="muted" id="fnext"></div>
  <div class="card" style="margin-top:12px"><div class="row" style="justify-content:space-between"><b>${st?`스테이지 ${st} 사냥 중`:'사냥 중지'}</b><span class="muted">1분마다 수확</span></div>
- <p class="muted" style="margin:6px 0 0">${st?`접속 중 ${fmt(BASE[st-1]*ONLINE)}G/분 · 미접속 ${fmt(BASE[st-1])}G/분 · 수확마다 20% 확률로 5배`:'덱을 5명으로 채워야 첫 스테이지에 입장할 수 있어요.'}</p></div>
- <h3>파밍 스테이지</h3><div class="stages">${[1,2,3,4,5].map(s=>`<button class="stage ${st===s?'on':''}" data-act="stage" data-v="${s}" ${stageOk(s)?'':'disabled'}><b>${s}</b><span>${cond[s-1]}<br><span class="muted">미접속 ${BASE[s-1]}G/분 · 접속 중 ${BASE[s-1]*ONLINE}G/분</span></span><span>${stageOk(s)?(st===s?'사냥 중':'입장'):'입장 불가'}</span></button>`).join('')}</div>
+ <p class="muted" style="margin:6px 0 0">자동사냥 팀: 보유한 캐릭터 중 등급이 가장 높은 5명이 덱과 상관없이 자동으로 나가고, 들어갈 수 있는 가장 높은 스테이지로 알아서 옮겨가요.</p>
+ <p class="muted" style="margin:6px 0 0">${st?`접속 중 ${fmt(BASE[st-1]*ONLINE)}G/분 · 미접속 ${fmt(BASE[st-1])}G/분 · 수확마다 20% 확률로 5배`:'캐릭터 5명을 모으면 1스테이지부터 사냥해요.'}</p></div>
+ <h3>파밍 스테이지</h3><div class="stages">${[1,2,3,4,5].map(s=>`<button class="stage ${st===s?'on':''}" ${stageOk(s)?'':'disabled'} tabindex="-1" style="cursor:default"><b>${s}</b><span>${cond[s-1]}<br><span class="muted">미접속 ${BASE[s-1]}G/분 · 접속 중 ${BASE[s-1]*ONLINE}G/분</span></span><span>${st===s?'사냥 중':stageOk(s)?'입장 가능':'조건 미달'}</span></button>`).join('')}</div>
  <h3>최근 수확</h3><ul class="log" id="flog"></ul>`;
 }
 function renderFarmLog(){const l=$('#flog');if(l)l.innerHTML=S.log.length?S.log.map(h=>`<li class="${h.j?'j':''}"><span>${new Date(h.t).toLocaleTimeString('ko-KR')}</span><span>${h.j?'대박 x5 ':''}+${fmt(h.g)}G</span></li>`).join(''):'<li class="muted">아직 수확 기록이 없어요</li>'}
@@ -671,14 +680,18 @@ function renderFarmLog(){const l=$('#flog');if(l)l.innerHTML=S.log.length?S.log.
 let clsFilter='all',elFilter='all';
 const cb=k=>`<span class="cbadge">${CLS[k].s}</span>`;
 const stars=n=>n?`<span class="stars">${'★'.repeat(n)}</span>`:'';
+let deckView=0;const VD=()=>S.decks[deckView]; // 덱 탭에서 보고 있는 덱
 function vChars(){
- const own=Object.keys(S.owned).length;
+ const own=Object.keys(S.owned).length,D=VD(),isMain=deckView===S.main;
  let list=CH.slice().reverse();if(charFilter!=='all')list=list.filter(c=>c.g===charFilter);if(clsFilter!=='all')list=list.filter(c=>c.cls===clsFilter);if(elFilter!=='all')list=list.filter(c=>c.el===elFilter);
- const syn=deckSynergy(S.deck.map(id=>C_[id]));
+ const syn=deckSynergy(D.map(id=>C_[id]));
  return `<h2>덱 편성</h2>
- <div class="deck">${[0,1,2,3,4].map(i=>{const c=C_[S.deck[i]];return c?`<button class="slot f" style="background:${EL[c.el].d}" data-act="detail" data-v="${c.id}">${gb(c.g)}${cb(c.cls)}${sp(c)}</button>`:`<div class="slot muted">빈칸</div>`}).join('')}</div>
- <p class="deckpw">덱 전투력 <b>${fmt(deckPower(S.deck))}</b></p><p class="muted" style="margin:2px 0 0">${S.deck.length?S.deck.map(id=>CLS[C_[id].cls].n).join(' · '):'덱이 비어 있어요'}${syn.text?` · <b style="color:var(--gold)">${syn.text}</b>`:''}</p>
+ <div class="dtabs">${[0,1,2,3,4].map(i=>`<button class="${i===deckView?'on':''}" data-act="dview" data-v="${i}">${i===S.main?'★ ':''}${i+1}번 덱<small>${S.decks[i].length}/5</small></button>`).join('')}</div>
+ <p class="muted" style="margin:0 0 8px">${isMain?'<b style="color:var(--gold)">★ 주력덱</b> · 자동사냥과 전투에 이 덱이 나가요':`${deckView+1}번 덱 · 주력덱은 ${S.main+1}번이에요`}</p>
+ <div class="deck">${[0,1,2,3,4].map(i=>{const c=C_[D[i]];return c?`<button class="slot f" style="background:${EL[c.el].d}" data-act="detail" data-v="${c.id}">${gb(c.g)}${cb(c.cls)}${sp(c)}</button>`:`<div class="slot muted">빈칸</div>`}).join('')}</div>
+ <p class="deckpw">덱 전투력 <b>${fmt(deckPower(D))}</b></p><p class="muted" style="margin:2px 0 0">${D.length?D.map(id=>CLS[C_[id].cls].n).join(' · '):'덱이 비어 있어요'}${syn.text?` · <b style="color:var(--gold)">${syn.text}</b>`:''}</p>
  <div class="row" style="margin:8px 0 4px"><button data-act="autodeck">자동 편성</button><button data-act="cleardeck">덱 비우기</button></div>
+ <div class="row" style="margin:0 0 4px"><button class="${isMain?'':'gold-btn'}" data-act="setmain" ${isMain?'disabled':''} style="width:100%">${isMain?'★ 지금 주력덱이에요':'주력덱으로 설정'}</button></div>
  <h3>도감 ${own}/${CH.length}</h3>
  <div class="chips">${['all',...GR.slice().reverse()].map(g=>`<button class="${charFilter===g?'on':''}" data-act="filter" data-v="${g}">${g==='all'?'전체':g}</button>`).join('')}</div>
  <div class="chips">${['all',...CLSK].map(k=>`<button class="${clsFilter===k?'on':''}" data-act="cfilter" data-v="${k}">${k==='all'?'모든 병종':CLS[k].n}</button>`).join('')}</div>
@@ -710,7 +723,7 @@ function deckPower(ids,f=c=>pw(c)){const cs=ids.map(id=>C_[id]),syn=deckSynergy(
 function teamPower(team,m){const cs=team.map(t=>C_[t.id]),syn=deckSynergy(cs);return Math.round(cs.reduce((a,c)=>a+1000*GM[c.g]*m(c)*syn.mul(c.el,c.cls),0))}
 function powerCmp(rec,mine){const ok=mine>=rec;return `<div class="pwcmp"><div><span class="muted">권장 전투력</span><b>${fmt(rec)}</b></div><div><span class="muted">내 전투력</span><b class="${ok?'ok':'ng'}">${fmt(mine)}</b></div></div>${S.deck.length<5?'<p class="muted" style="margin:4px 0 0">덱 5명을 채워야 도전할 수 있어요</p>':''}`}
 function detail(id){
- const c=C_[id],o=S.owned[id],inDeck=S.deck.includes(id),p=parts(id);
+ const c=C_[id],o=S.owned[id],inDeck=VD().includes(id),p=parts(id);
  modal(`<div class="hero"><i class="pt" style="background-image:url(${portrait(c)})"></i><div><div>${gb(c.g)} ${ed(c.el)} ${EL[c.el].n} · ${CLS[c.cls].n} <i class="px mini" style="background-image:url(${spr(c)})"></i></div><h2 style="margin:4px 0">${c.n} ${stars(o.aw)}</h2><span class="muted">보유 ${o.n}장 · 여분 ${o.n-1}장</span></div></div>
  <dl class="stat"><dt>전투력</dt><dd><b style="color:var(--gold)">${fmt(pw(c))}</b> <span class="muted">(강화 전 ${fmt(pw(c,0))})</span></dd><dt>체력</dt><dd>${fmt(curHp(c))} <span class="muted">(기본 ${c.hp})</span></dd><dt>공격력</dt><dd>${fmt(curAtk(c))} <span class="muted">(기본 ${c.atk})</span></dd>
  <dt>기동성</dt><dd>${c.mob}칸</dd><dt>사거리</dt><dd>${c.rng}칸</dd><dt>병종</dt><dd class="muted">${CLS[c.cls].d}</dd><dt>상성</dt><dd class="muted">${matchup(c.el)}</dd></dl>
@@ -744,7 +757,9 @@ function autoPick(keep){
  const free=Object.keys(S.owned).map(id=>C_[id]).filter(c=>!keep.includes(c.id)&&S.gym?.id!==c.id).sort((a,b)=>pw(b)-pw(a));
  return keep.concat(free.slice(0,Math.max(0,5-keep.length)).map(c=>c.id));
 }
-function fillDeck(){if(S.deck.length>=5)return 0;const before=S.deck.length;S.deck=autoPick(S.deck);return S.deck.length-before}
+// 덱 i번을 통째로 바꿀 때(주력덱이면 S.deck도 같은 배열로)
+function setDeck(i,arr){S.decks[i]=arr;if(i===S.main)S.deck=arr}
+function fillDeck(){if(S.deck.length>0)return 0;const before=S.deck.length;setDeck(S.main,autoPick(S.deck));return S.deck.length-before}
 
 function addCard(id){const o=S.owned[id]||(S.owned[id]={n:0,g:0,aw:0,tr:0,tc:0});o.n++;return o.n===1}
 const PITY_S=70,PITY_SS=150;
@@ -768,7 +783,7 @@ function draw(n){
  const top=res[0].c.g,show=()=>{sfx(top==='S'||top==='SS'?'shine':'gacha');
  modal(`<h2>뽑기 결과</h2><div class="res-grid">${res.map((r,i)=>`<div class="cc ${r.c.g==='SS'?'glowSS':r.c.g==='S'?'glowS':''}" style="animation-delay:${i*60}ms;background:${EL[r.c.el].d}">${gb(r.c.g)}${r.why?`<span class="pity">${r.why}</span>`:''}${sp(r.c)}<span class="nm">${r.c.n}</span>${r.isNew?'<span class="new">NEW</span>':''}</div>`).join('')}</div>
  <p class="muted" style="margin:10px 0 0">S 확정까지 ${PITY_S-S.pS}회 · SS 확정까지 ${PITY_SS-S.pSS}회</p>
- ${filled?`<p class="muted" style="margin:4px 0 0">덱 빈자리에 ${filled}명을 자동으로 넣었어요${S.deck.length>=5?' · 자동사냥 시작!':''}</p>`:''}
+ ${filled?`<p class="muted" style="margin:4px 0 0">주력덱이 비어 있어서 ${filled}명을 자동으로 넣었어요</p>`:''}
  <div class="row" style="margin-top:14px"><button data-act="close">확인</button></div>`)};
  if(top==='S'||top==='SS'){
   sfx('fanfare');const f=document.createElement('div');f.id='flash';f.className=top==='SS'?'ss':'';
@@ -1011,8 +1026,8 @@ const HELP=[
   <p>모든 카드는 한 장씩 따로 확률이 적용되고, 등급이 정해지면 그 등급 35명 중 하나가 무작위로 나와요.</p>
   <p><b>10회 뽑기 보장</b> 10장 중 A급 이상이 하나도 없으면, 가장 높은 등급 카드(B급, 없으면 C급) 1장이 A급으로 바뀌어요.</p>
   <p><b>천장</b> S·SS 없이 70번째 뽑기는 S급 확정, SS 없이 150번째 뽑기는 SS급 확정이에요. 남은 횟수는 뽑기 화면에 나와요.</p>`],
- ['자동사냥 (파밍)',`<p>1분마다 금화가 들어오고, 매번 20% 확률로 5배가 들어와요. 게임을 켜 두면 5배 빠르게, 꺼 두면 기본 속도로 쌓여요.</p>
-  <table class="mt"><tr><th>스테이지</th><th>입장 조건</th><th>미접속 수익</th></tr>${[1,2,3,4,5].map(i=>`<tr><td>${i}</td><td>덱 5명 모두 ${['C','B','A','S','SS'][i-1]}급 이상</td><td>${BASE[i-1]}G/분</td></tr>`).join('')}</table>`],
+ ['자동사냥 (파밍)',`<p>1분마다 금화가 들어오고, 매번 20% 확률로 5배가 들어와요. 게임을 켜 두면 5배 빠르게, 꺼 두면 기본 속도로 쌓여요. 사냥은 덱과 상관없이 보유한 캐릭터 중 등급이 가장 높은 5명이 자동으로 하고, 들어갈 수 있는 가장 높은 스테이지로 알아서 옮겨가요.</p>
+  <table class="mt"><tr><th>스테이지</th><th>입장 조건</th><th>미접속 수익</th></tr>${[1,2,3,4,5].map(i=>`<tr><td>${i}</td><td>상위 5명 모두 ${['C','B','A','S','SS'][i-1]}급 이상</td><td>${BASE[i-1]}G/분</td></tr>`).join('')}</table>`],
  ['보스전',`<p><b>리그</b> 브론즈(C급) · 실버(B급) · 골드(A급) · 플래티넘(S급) · 다이아(SS급) · 챌린저(SSS급), 리그마다 40스테이지예요. SSS급은 챌린저 리그에만 나오는 적으로, SS급과 같은 병종에 체력·공격력만 1.18배예요.</p>
   <p><b>스테이지</b> 1~35는 순서대로 열리고, 5스테이지마다 적이 10%씩 강해져요(1~5 +10% … 31~35 +70%). 35를 깨면 36~40 속성 결전과 다음 리그가 한 번에 열려요. 속성 결전은 한 속성 5명(+70%)이 속성 강화까지 받아요.</p>
   <p><b>적 구성</b> 적 팀은 방패병 1 · 서포터 1이 고정이고, 1~35스테이지는 딜러 3명의 병종 조합(35가지)이 스테이지마다 모두 달라요. 속성 결전은 그 속성의 딜러 3명이에요. 적도 자동전투와 같은 방식으로 싸워요.</p>
@@ -1575,14 +1590,17 @@ function end(win){
 // ---------- 동작 ----------
 const ACT={
  close:closeModal,
- tab:v=>{if(v!==tab){if(v==='fight')fsub='hub';if(tab==='farm')collectPending();farmSub='main'}tab=v;render()},
+ tab:v=>{if(v==='chars')deckView=S.main; // 덱 탭은 항상 주력덱부터
+  if(v!==tab){if(v==='fight')fsub='hub';if(tab==='farm')collectPending();farmSub='main'}tab=v;render()},
  stage:v=>{S.stage=+v;save();render()},
  filter:v=>{charFilter=v;render()},
  detail:v=>detail(v),
- deck:v=>{const i=S.deck.indexOf(v);if(i>=0)S.deck.splice(i,1);else{if(S.deck.length>=5)return toast('덱이 가득 찼어요 (5명)');S.deck.push(v)}save();closeModal();render();toast(i>=0?`${C_[v].n}을(를) 덱에서 뺐어요`:`${C_[v].n}을(를) 덱에 넣었어요`)},
- autodeck:()=>{S.deck=autoPick([]);save();closeModal();render();toast('전투력이 가장 높은 5명으로 편성했어요')},
+ deck:v=>{const D=VD(),i=D.indexOf(v);if(i>=0)D.splice(i,1);else{if(D.length>=5)return toast('덱이 가득 찼어요 (5명)');D.push(v)}save();closeModal();render();toast(i>=0?`${C_[v].n}을(를) 덱에서 뺐어요`:`${C_[v].n}을(를) 덱에 넣었어요`)},
+ autodeck:()=>{setDeck(deckView,autoPick([]));save();closeModal();render();toast('전투력이 가장 높은 5명으로 편성했어요')},
  filldeck:()=>{const n=fillDeck();save();render();toast(n?`${n}명을 덱에 넣었어요`:'넣을 캐릭터가 없어요')},
- cleardeck:()=>{S.deck=[];save();render()},
+ cleardeck:()=>{setDeck(deckView,[]);save();render()},
+ dview:v=>{deckView=+v;render()},
+ setmain:()=>{S.main=deckView;S.deck=S.decks[deckView];save();render();toast(`${deckView+1}번 덱을 주력덱으로 설정했어요`+(S.deck.length<5?' · 5명을 채워야 자동사냥과 전투에 나갈 수 있어요':''))},
  buy:v=>{const n=+v;if(S.gold<TICKET*n)return;S.gold-=TICKET*n;S.tickets+=n;save();render();toast(`뽑기권 ${n}장 구매`)},
  draw:v=>draw(+v),
  syntab:v=>{synTab=+v;mats={};render()},
