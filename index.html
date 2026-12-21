@@ -565,6 +565,7 @@ function clean(o){
  f.autoB=!!o.autoB;
  f.unlockAll=!!o.unlockAll;
  f.patchHide=typeof o.patchHide==='string'?o.patchHide:'';
+ const gs0=o.gst&&typeof o.gst==='object'?o.gst:{};f.gst={n:0,SS:0,S:0,A:0,B:0,C:0};for(const k in f.gst){const v=gs0[k];if(Number.isInteger(v)&&v>=0)f.gst[k]=v}
  f.snd={bgm:o.snd?.bgm!==false,sfx:o.snd?.sfx!==false};
  f.lastBackup=n(o.lastBackup);
  const gid=o.gym&&mapId(o.gym.id);f.gym=gid&&f.owned[gid]&&n(o.gym.t)>0?{id:gid,t:Math.min(n(o.gym.t),Date.now())}:null;
@@ -612,6 +613,7 @@ function modal(html){$('#modal .box').innerHTML=html;$('#modal').hidden=false}
 // ---------- 패치노트 (최신이 위) ----------
 // 패치할 때마다 맨 위에 한 항목을 추가하면, 다음 접속 때 패치노트 창이 자동으로 떠요
 const PATCHES=[
+ {v:'1.19',t:'2026-12-22 08:50',items:['기능 추가: 설정 › 뽑기 통계 (총 뽑은 카드 수, SS·S·A·B·C 등급별 개수와 비율). 이번 업데이트 이후 뽑기부터 집계']},
  {v:'1.18',t:'2026-12-21 23:40',items:['밸런스 패치: 기병 돌격 배율 50~100% → 20~120% (이동 0칸 20%, 1칸마다 +20%p, 5칸 120%)','밸런스 패치: 궁병 공격력 25 → 30 (C급 기준)']},
  {v:'1.17',t:'2026-12-21 23:10',items:['버그 수정: 방패병이 수비 중인 아군이 원거리 공격(궁병·마법사·서포터)을 받을 때 방패병이 대신 맞지 않던 문제 수정. 이제 은신한 암살자를 제외한 모든 공격을 방패병이 대신 맞아요(반격은 근접 공격만)']},
  {v:'1.16',t:'2026-12-21 18:50',items:['편의성 개선: 방패병의 수비, 서포터의 치료·버프는 해당 버튼을 누른 뒤 아군을 골라야 발동돼요. 버튼 없이 아군을 누르면 그 아군이 선택돼요(이동만 했다면 이동 취소). 사거리 안의 적은 누르면 바로 공격해요']},
@@ -822,6 +824,7 @@ function draw(n){
  const gs=[...Array(n)].map(pullOne);
  // 10연차: A급 이상이 하나도 없을 때만, 가장 높은 등급(B, 없으면 C) 한 장을 A급으로
  if(n===10&&gs.every(x=>x.g==='B'||x.g==='C')){const k=gs.findIndex(x=>x.g==='B');const t=gs[k>=0?k:0];t.g='A';t.why='A 보장'}
+ gs.forEach(x=>{S.gst.n++;S.gst[x.g]++}); // 뽑기 통계
  const res=gs.map(x=>{const c=randChar(x.g);return{c,why:x.why,isNew:addCard(c.id)}});
  res.sort((a,b)=>GR.indexOf(b.c.g)-GR.indexOf(a.c.g));
  const filled=fillDeck();
@@ -1055,6 +1058,7 @@ function vSet(){
   <button data-act="patch"><b>패치노트</b><span class="muted">버전별 업데이트 내역 (현재 v${PATCH_V})</span></button>
   <button data-act="coupon"><b>쿠폰</b><span class="muted">쿠폰 코드를 입력하고 보상 받기</span></button>
   <div class="row"><button data-act="snd" data-v="bgm">배경음 ${S.snd.bgm?'켜짐':'꺼짐'}</button><button data-act="snd" data-v="sfx">효과음 ${S.snd.sfx?'켜짐':'꺼짐'}</button></div>
+  <button data-act="gstat"><b>뽑기 통계</b><span class="muted">지금까지 뽑은 카드 ${fmt(S.gst.n)}장 · 등급별 개수와 비율</span></button>
   <button data-act="backup"><b>백업 · 복구</b><span class="muted">인터넷 기록을 지워도 진행을 되살릴 수 있게 저장 · 마지막 백업: ${S.lastBackup?new Date(S.lastBackup).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'없음'}</span></button>
   <button data-act="help"><b>도움말</b><span class="muted">상성 · 합성/강화/각성 · 뽑기 · 게임 규칙</span></button>
  </div>
@@ -1717,6 +1721,12 @@ const ACT={
   S.tickets+=COUPONS[v];save();closeModal();render();toast(`쿠폰 사용! 뽑기권 ${COUPONS[v]}장을 받았어요`)},
  snd:v=>{S.snd[v]=!S.snd[v];save();applyVol();render()},
  backup:()=>backupModal(),
+ gstat:()=>{const g=S.gst,pc=k=>g.n?(g[k]/g.n*100).toFixed(1)+'%':'0%';
+  modal(`<h2>뽑기 통계</h2><p class="muted" style="margin:-4px 0 10px">뽑기로 나온 카드만 세요(합성·쿠폰 제외)</p>
+  <div class="card"><div class="upg"><span><b>총 뽑은 카드</b></span><b style="color:var(--gold)">${fmt(g.n)}장</b></div>
+  ${['SS','S','A','B','C'].map(k=>`<div class="upg"><span>${gb(k)} ${k}급</span><span><b>${fmt(g[k])}장</b> <span class="muted">(${pc(k)})</span></span></div>`).join('')}</div>
+  <p class="muted" style="margin:8px 0 0">확률표: SS 0.5% · S 1.25% · A 7% · B 21.25% · C 70% (10연차 A 보장 · 천장 포함 실제 결과)</p>
+  <div class="row" style="margin-top:12px"><button class="gold-btn" data-act="close">닫기</button></div>`)},
  bkcopy:()=>{const ta=$('#bkout'),v=ta.value;const ok=()=>{markBackup();toast('백업 코드를 복사했어요. 카톡이나 메모장에 붙여넣어 두세요')};
   if(navigator.clipboard?.writeText)navigator.clipboard.writeText(v).then(ok,()=>{ta.select();toast('복사가 막혀 있어요. 길게 눌러 전체 선택 후 복사해 주세요')});else{ta.select();try{document.execCommand('copy');ok()}catch(e){toast('길게 눌러 전체 선택 후 복사해 주세요')}}},
  bkfile:()=>{try{const a=document.createElement('a'),d=new Date();a.href=URL.createObjectURL(new Blob([$('#bkout').value],{type:'text/plain'}));a.download=`도트수집_백업_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.txt`;document.body.appendChild(a);a.click();a.remove();markBackup();toast('백업 파일을 저장했어요 (다운로드 폴더)')}catch(e){toast('파일 저장이 막혀 있어요. 코드 복사를 써주세요')}},
