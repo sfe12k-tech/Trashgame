@@ -224,7 +224,7 @@ h3{font-size:15px;margin:16px 0 8px;color:var(--dim)}
 .setlist button{display:grid;gap:2px;text-align:left;padding:14px;border:2px solid #000}
 .setlist b{font-size:16px}
 .hlp{border-bottom:1px dashed var(--line);padding:4px 0}
-.ccard{border-radius:14px;padding:8px;background:linear-gradient(160deg,var(--eld),#141a2e 70%);border:3px solid var(--elc);box-shadow:0 0 0 2px #000,0 6px 18px #0008}
+.ccard{container-type:inline-size;border-radius:14px;padding:8px;background:linear-gradient(160deg,var(--eld),#141a2e 70%);border:3px solid var(--elc);box-shadow:0 0 0 2px #000,0 6px 18px #0008}
 .ccard.g-SS{border-color:#ffd34d;background:linear-gradient(160deg,#5a4410,#1b1630 60%,#2a1f4a)}
 .ccard.g-S{border-color:#ff9fd6}
 .cc-top{display:flex;align-items:center;gap:6px;margin-bottom:6px}
@@ -233,12 +233,16 @@ h3{font-size:15px;margin:16px 0 8px;color:var(--dim)}
 .cc-nm{flex:1;min-width:0}.cc-nm b{font-size:18px;display:block;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cc-st i{font-style:normal;color:#ffffff40;font-size:13px;letter-spacing:1px}.cc-st i.on{color:#ffd34d;text-shadow:0 0 4px #ffb300}
 .cc-pw{display:flex;flex-direction:column;align-items:flex-end;line-height:1.05}.cc-pw small{font-size:9px;opacity:.75}.cc-pw b{font-size:17px;color:var(--gold)}.cc-pw em{font-style:normal;font-size:10px;opacity:.75}
-.cc-art{position:relative;height:38vh;min-height:170px;max-height:420px;aspect-ratio:540/770;width:auto;max-width:100%;margin:0 auto;background-size:contain!important;background-repeat:no-repeat;background-position:center;border-radius:8px;background-size:cover;background-position:center;image-rendering:auto;border:2px solid #0009;overflow:hidden}
+.cc-art{position:relative;height:min(54vh,calc(100cqw / 0.7013));min-height:170px;aspect-ratio:540/770;width:auto;max-width:100%;margin:0 auto;background-size:contain!important;background-repeat:no-repeat;background-position:center;border-radius:8px;background-size:cover;background-position:center;image-rendering:auto;border:2px solid #0009;overflow:hidden}
 .cc-art:not(.holo){background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#0003;image-rendering:pixelated}
-.cc-art .hl{position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 22%,#ff4fb03a 32%,#ffe85a3a 40%,#5affd23a 48%,#4aa8ff3a 56%,#c06bff3a 64%,transparent 76%);background-size:220% 220%;mix-blend-mode:color-dodge;animation:holo 5s ease-in-out infinite;pointer-events:none}
-.cc-art .sp{position:absolute;inset:0;background-image:radial-gradient(circle,#fff 0 1px,transparent 2px),radial-gradient(circle,#fff 0 1px,transparent 2px);background-size:37px 41px,53px 47px;background-position:0 0,19px 23px;mix-blend-mode:overlay;opacity:.8;animation:twk 2.4s ease-in-out infinite;pointer-events:none}
+.cc-art .hl{position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 18%,#ff4fb0 30%,#ffe85a 39%,#5affd2 48%,#4aa8ff 57%,#c06bff 66%,transparent 80%);background-size:220% 220%;mix-blend-mode:color;opacity:.22;animation:holo 5s ease-in-out infinite;pointer-events:none}
+.cc-art .hl::before{content:'';position:absolute;inset:0;background:inherit;background-size:inherit;animation:inherit;mix-blend-mode:color-dodge;opacity:.25}
+.cc-art .hl::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,#ffffff33 47%,#ffffff77 50%,#ffffff33 53%,transparent 60%);background-size:260% 260%;animation:holo 5s ease-in-out infinite;mix-blend-mode:soft-light}
+.cc-art .sp{position:absolute;inset:0;pointer-events:none}
+.cc-art .sp b{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;background:radial-gradient(circle,#fff 0 18%,#ffe9a8 40%,#ffb86b 70%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);filter:drop-shadow(0 0 3px #fff6);transform:scale(0);animation:twk 3.6s ease-in-out infinite}
+.cc-art .sp b:nth-child(1){left:18%;top:14%}.cc-art .sp b:nth-child(2){left:82%;top:26%;animation-delay:.9s}.cc-art .sp b:nth-child(3){left:28%;top:62%;animation-delay:1.8s;width:15px;height:15px;margin:-7px 0 0 -7px}.cc-art .sp b:nth-child(4){left:74%;top:78%;animation-delay:2.7s}.cc-art .sp b:nth-child(5){left:52%;top:40%;animation-delay:1.35s;width:14px;height:14px;margin:-7px 0 0 -7px}
 @keyframes holo{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-@keyframes twk{0%,100%{opacity:.35}50%{opacity:.9}}
+@keyframes twk{0%,55%,100%{transform:scale(0) rotate(0)}20%{transform:scale(1) rotate(45deg)}35%{transform:scale(.2) rotate(90deg)}}
 .cc-art .cc-top{position:absolute;left:0;right:0;top:0;z-index:2;margin:0;padding:7px 8px 16px;background:linear-gradient(#000c,#0008 65%,transparent)}
 .cc-art .cc-stats{position:absolute;left:6px;right:6px;bottom:6px;z-index:2;margin:0}
 .cc-art .cc-stats span{background:#000b;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);border:1px solid #ffffff2a}
@@ -249,6 +253,8 @@ h3{font-size:15px;margin:16px 0 8px;color:var(--dim)}
 .dlg-top{flex:none}
 .dlg-mid{flex:1;min-height:0;overflow-y:auto;margin:0 -6px;padding:0 6px 4px}
 .dlg-foot{flex:none;margin-top:10px}
+.cc-line{display:flex;justify-content:space-around;align-items:center;margin-top:6px;background:#0005;border-radius:8px;padding:5px 4px}
+.cc-line span{display:inline-flex;align-items:center;gap:4px}.cc-line svg{width:18px;height:18px}.cc-line b{font-size:15px}
 .cc-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px}
 .cc-stats span{background:#0005;border-radius:6px;padding:4px 2px;text-align:center;display:flex;flex-direction:column;line-height:1.15}
 .cc-stats small{font-size:10px;opacity:.75}.cc-stats b{font-size:14px}.cc-stats em{font-style:normal;font-size:10px;color:#9ef0a8}
@@ -658,7 +664,7 @@ function openDeckPop(){const bx=$('#modal .box'),keep=dpShown?bx.scrollTop:0,D=V
 // ---------- 패치노트 (최신이 위) ----------
 // 패치할 때마다 맨 위에 한 항목을 추가하면, 다음 접속 때 패치노트 창이 자동으로 떠요
 const PATCHES=[
- {v:'1.22',t:'2026-12-22 15:30',items:['기능 추가: SS급 및 S급 마법사 (전 속성) 일러스트 변경','편의성 개선: 캐릭터 창의 일러스트와 하단 버튼(덱에 넣기 · 덱에서 빼기 · 닫기)을 고정하고 설명만 스크롤되도록 변경, 이름 · 등급 · 전투력은 일러스트 위로, 능력치는 일러스트 아래로 이동']},
+ {v:'1.22',t:'2026-12-22 15:30',items:['기능 추가: SS급 및 S급 마법사 (전 속성) 일러스트 변경','편의성 개선: 캐릭터 창의 일러스트와 하단 버튼(덱에 넣기 · 덱에서 빼기 · 닫기)을 고정하고 설명만 스크롤되도록 변경, 이름 · 등급 · 전투력은 일러스트 위로, 능력치는 일러스트 아래로 이동','편의성 개선: 캐릭터 창 일러스트를 카드 폭에 맞게 확대하고, 체력 · 공격력 · 기동성 · 사거리를 아이콘(하트 · 칼 · 신발 · 활)과 숫자로 한 줄에 표시','편의성 개선: 마법사 병종 아이콘을 지팡이 그림으로 변경','편의성 개선: 홀로그램 효과가 밝은 일러스트에서도 보이도록 무지갯빛 색조를 보강하고, 반짝이 점은 하나씩 번갈아 반짝이는 별 5개로 변경']},
  {v:'1.21',t:'2026-12-22 14:40',items:['기능 추가: 보스전 · 시련의 탑 입장 화면에 [덱 변경] 추가 — 팝업에서 덱을 편성하고 [이 덱으로 도전]으로 바로 전투 시작(그 덱이 주력덱으로 설정됨)','밸런스 패치: 서포터가 자신에게 버프를 건 상태에서 버프를 쓰면 버프량이 (공격력 + 자신의 버프) × 70%로 계산되고, 자신의 버프는 해제됨 (예: 공격력 10 → 자신 버프 +7 → 아군 버프 +12)']},
  {v:'1.20',t:'2026-12-22 10:50',items:['기능 추가: 일러스트 작업 시작(SS급 및 S급 빛, 마법사. 일러스트는 추후 확대 예정)','편의성 개선: 캐릭터 능력치를 일러스트 카드로 한눈에 보기 쉽게 변경']},
  {v:'1.19',t:'2026-12-22 08:50',items:['기능 추가: 설정 › 뽑기 통계 (총 뽑은 카드 수, SS·S·A·B·C 등급별 개수와 비율). 이번 업데이트 이후 뽑기부터 집계']},
@@ -845,7 +851,7 @@ const CLSICON={
  inf:'<svg viewBox="0 0 24 24"><path d="M14 2l1 1-1 11-2 0-1-11z" fill="#e8eef7" stroke="#2b2f3a" stroke-width="1.2"/><rect x="8" y="14" width="10" height="2.4" rx="1" fill="#ffd34d" stroke="#2b2f3a"/><rect x="12" y="16.4" width="2.2" height="4" fill="#8a5a33"/><circle cx="13.1" cy="21.5" r="1.4" fill="#ffd34d" stroke="#2b2f3a"/></svg>',
  cav:'<svg viewBox="0 0 24 24"><path d="M5 21L17 7" stroke="#8a5a33" stroke-width="2.4" stroke-linecap="round"/><path d="M21 2l-2 7-4-4z" fill="#e8eef7" stroke="#2b2f3a" stroke-width="1.2"/><circle cx="14.5" cy="9.5" r="1.6" fill="#e8394d"/></svg>',
  arc:'<svg viewBox="0 0 24 24"><path d="M7 2c8 4 8 16 0 20" fill="none" stroke="#8a5a33" stroke-width="2.4"/><path d="M7 2v20" stroke="#fff" stroke-width="1"/><path d="M3 12h15" stroke="#2b2f3a" stroke-width="1.4"/><path d="M18 12l-3-2v4z" fill="#e8eef7" stroke="#2b2f3a"/></svg>',
- mag:'<svg viewBox="0 0 24 24"><path d="M10 22L14 8" stroke="#8a5a33" stroke-width="2.4" stroke-linecap="round"/><path d="M14 8c-2-1-2-4 0-5 3-1 5 2 3 4" fill="none" stroke="#8a5a33" stroke-width="2"/><circle cx="15.2" cy="5.6" r="2.4" fill="#b06cff" stroke="#4c1d95"/></svg>',
+ mag:'<svg viewBox="0 0 24 24"><path d="M4 22.5 13.6 9.4" stroke="#2b2f3a" stroke-width="3.8" stroke-linecap="round"/><path d="M4 22.5 13.6 9.4" stroke="#c9a46a" stroke-width="2.2" stroke-linecap="round"/><path d="M7 18.4l1.4 1M9.4 15.2l1.4 1" stroke="#7a5230" stroke-width="1.1"/><path d="M13.6 9.4C12 7.4 12.5 4 15.2 2.8c2.8-1.2 6 .6 6.2 3.4.2 2.3-1.6 4-3.6 3.8" fill="none" stroke="#2b2f3a" stroke-width="3.6" stroke-linecap="round"/><path d="M13.6 9.4C12 7.4 12.5 4 15.2 2.8c2.8-1.2 6 .6 6.2 3.4.2 2.3-1.6 4-3.6 3.8" fill="none" stroke="#c9a46a" stroke-width="2" stroke-linecap="round"/><path d="M12.4 11.2l2 1.4M11.6 12.4l2 1.4" stroke="#c0392b" stroke-width="1.4"/><circle cx="17" cy="6.3" r="1.9" fill="#ffd34d" stroke="#2b2f3a" stroke-width="1"/><circle cx="16.4" cy="5.8" r=".5" fill="#fff"/></svg>',
  hea:'<svg viewBox="0 0 24 24"><path d="M12 9v13" stroke="#ffd34d" stroke-width="2.4" stroke-linecap="round"/><path d="M12 1.5v8M8 5.5h8" stroke="#ffd34d" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="5.5" r="1.4" fill="#5cc8ff"/></svg>',
  asn:'<svg viewBox="0 0 24 24"><path d="M12 2v6" stroke="#5e3b1f" stroke-width="2.6" stroke-linecap="round"/><rect x="8" y="8" width="8" height="2.2" rx="1" fill="#ffd34d" stroke="#2b2f3a"/><path d="M11 10.2h3l-.6 9-1.5 3-1-3z" fill="#e8eef7" stroke="#2b2f3a" stroke-width="1.1"/></svg>'};
 const icon=(x,cls='')=>`<span class="ic ${cls}">${x}</span>`;
@@ -863,13 +869,18 @@ function skills(c,atk){const r=x=>Math.round(atk*x);return({
  asn:[['습격',r(.5),'상대에게 공격력의 50%만큼 피해를 입힙니다.'],['암살',`${r(1.5)}/${r(2)}`,'은신 중 공격 시, 상대에게 공격력의 150%만큼 피해를 입힙니다. 상대가 수비를 받는 경우, 수비를 무시하고 200%의 피해를 입힙니다.<br>단, 상대가 마법사일 경우 공격력의 50%만큼 추가 피해를 입힙니다.'],['위장','2칸','습격 또는 암살 후, 2칸 더 이동할 수 있습니다.'],['은신','','전투가 시작되면 은신합니다. 은신은 암살 후 해제되며, 세 차례가 지나면 다시 은신합니다.']],
  hea:[['신성공격',r(.5),'상대에게 공격력의 50%만큼 피해를 입힙니다.'],['치유',r(.8),'아군 한명(자신 제외)을 공격력의 80%만큼 치료합니다.'],['버프',r(.7),'아군 한명(자신 포함)에게 공격력의 70%만큼 추가 공격력을 부여합니다. 버프를 받은 대상이 다음 공격(치료 또는 버프)을 하기 전까지 지속되고 중첩은 되지 않습니다.']]
 })[c.cls]}
+const SICO={
+ hp:'<svg viewBox="0 0 24 24"><path d="M12 21.2C7 17.8 2.5 14 2.5 9 2.5 6 4.8 3.6 7.6 3.6c1.9 0 3.4 1 4.4 2.6 1-1.6 2.5-2.6 4.4-2.6 2.8 0 5.1 2.4 5.1 5.4 0 5-4.5 8.8-9.5 12.2z" fill="#f0525e" stroke="#2b2f3a" stroke-width="1.5" stroke-linejoin="round"/><path d="M6 7.6c.6-1.3 1.8-1.8 3-1.6" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".8"/></svg>',
+ atk:'<svg viewBox="0 0 24 24"><path d="M21.5 2.5l-1.2 5-10 10-3.8-3.8 10-10z" fill="#b9c0e8" stroke="#2b2f3a" stroke-width="1.3" stroke-linejoin="round"/><path d="M21.5 2.5l-1.2 5-10 10-1.9-1.9z" fill="#8e97cf"/><path d="M5.2 13.3l5.5 5.5" stroke="#2b2f3a" stroke-width="4.2" stroke-linecap="round"/><path d="M5.2 13.3l5.5 5.5" stroke="#f5b335" stroke-width="2.4" stroke-linecap="round"/><path d="M8 16l-4.2 4.2" stroke="#2b2f3a" stroke-width="3.6" stroke-linecap="round"/><path d="M8 16l-4.2 4.2" stroke="#e0601f" stroke-width="2" stroke-linecap="round"/><circle cx="3.3" cy="20.7" r="1.7" fill="#f5b335" stroke="#2b2f3a" stroke-width="1.1"/></svg>',
+ mob:'<svg viewBox="0 0 24 24"><path d="M2.5 9.5c0-1.4 1-2.3 2.3-2.3h3.4c.8 2 2.3 3 4.3 3.4l6 1.3c2.2.5 3.5 2 3.5 3.8v1.3H2.5z" fill="#ef4c3c" stroke="#2b2f3a" stroke-width="1.4" stroke-linejoin="round"/><path d="M2.5 17h19v1.4c0 .9-.7 1.6-1.6 1.6H4.1c-.9 0-1.6-.7-1.6-1.6z" fill="#f4f1ec" stroke="#2b2f3a" stroke-width="1.4" stroke-linejoin="round"/><path d="M9.6 10.3l1-1.6M12 11.1l1-1.6M14.4 11.7l.9-1.5" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><path d="M3 12.5h3" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".7"/></svg>',
+ rng:'<svg viewBox="0 0 24 24"><path d="M4.5 6.5C9 1.8 17.5 2.4 19 5s2.2 10-2.5 14.5" fill="none" stroke="#2b2f3a" stroke-width="3.6" stroke-linecap="round"/><path d="M4.5 6.5C9 1.8 17.5 2.4 19 5s2.2 10-2.5 14.5" fill="none" stroke="#a8692c" stroke-width="2" stroke-linecap="round"/><path d="M4.5 6.5l12 13" stroke="#e6dccb" stroke-width=".9"/><path d="M4 20 20.5 3.5" stroke="#2b2f3a" stroke-width="2.8" stroke-linecap="round"/><path d="M4 20 20.5 3.5" stroke="#e6dccb" stroke-width="1.2" stroke-linecap="round"/><path d="M22 2l-1.2 4.8-3.6-3.6z" fill="#cfd6e6" stroke="#2b2f3a" stroke-width="1" stroke-linejoin="round"/><path d="M6.2 17.8 3 18.6l-1 3.4 3.4-1 .8-3.2z" fill="#e2473a" stroke="#2b2f3a" stroke-width="1" stroke-linejoin="round"/></svg>'};
 function detail(id){
  const c=C_[id],o=S.owned[id],inDeck=VD().includes(id),p=parts(id),P=pw(c),P0=pw(c,0),hp=curHp(c),atk=curAtk(c),art=ART[id];
  const aw=o.aw||0,st=[0,1,2,3,4].map(k=>`<i class="${k<aw?'on':''}">★</i>`).join('');
  modal(`<div class="dlg"><div class="dlg-top"><div class="ccard g-${c.g}" style="--elc:${EL[c.el].c};--eld:${EL[c.el].d}">
   <div class="cc-top">${icon(ELICON[c.el],'el')}<div class="cc-nm"><b>${c.n}</b><div class="cc-st">${st}</div></div>${gb(c.g)}<span class="cc-pw"><small>전투력</small><b>${fmt(P)}</b><em>(+${fmt(P-P0)})</em></span>${icon(CLSICON[c.cls],'cls')}</div>
-  <div class="cc-art${art?' holo':''}" style="background-image:${art?svgURL(art):`url(${portrait(c)})`}">${art&&c.g==='SS'?'<i class="hl"></i><i class="sp"></i>':''}</div>
-  <div class="cc-stats"><span><small>체력</small><b>${fmt(hp)}</b><em>(+${fmt(hp-c.hp)})</em></span><span><small>공격력</small><b>${fmt(atk)}</b><em>(+${fmt(atk-c.atk)})</em></span><span><small>기동성</small><b>${c.mob}칸</b></span><span><small>사거리</small><b>${c.rng}칸</b></span></div>
+  <div class="cc-art${art?' holo':''}" style="background-image:${art?svgURL(art):`url(${portrait(c)})`}">${art&&c.g==='SS'?'<i class="hl"></i><i class="sp"><b></b><b></b><b></b><b></b><b></b></i>':''}</div>
+  <div class="cc-line"><span>${SICO.hp}<b>${fmt(hp)}</b></span><span>${SICO.atk}<b>${fmt(atk)}</b></span><span>${SICO.mob}<b>${c.mob}</b></span><span>${SICO.rng}<b>${c.rng}</b></span></div>
   <div class="cc-sub">${EL[c.el].n} · ${CLS[c.cls].n} · 보유 ${o.n}장 · 여분 ${o.n-1}장</div>
  </div></div>
  <div class="dlg-mid"><div class="cc-box">${skills(c,atk).map(([t,v,d])=>`<div class="sk"><div class="skh"><b>${t}</b><b>${v}</b></div><p>${d}</p></div>`).join('')}</div>
