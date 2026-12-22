@@ -224,9 +224,18 @@ h3{font-size:15px;margin:16px 0 8px;color:var(--dim)}
 .setlist button{display:grid;gap:2px;text-align:left;padding:14px;border:2px solid #000}
 .setlist b{font-size:16px}
 .hlp{border-bottom:1px dashed var(--line);padding:4px 0}
-.ccard{container-type:inline-size;border-radius:14px;padding:8px;background:linear-gradient(160deg,var(--eld),#141a2e 70%);border:3px solid var(--elc);box-shadow:0 0 0 2px #000,0 6px 18px #0008}
-.ccard.g-SS{border-color:#ffd34d;background:linear-gradient(160deg,#5a4410,#1b1630 60%,#2a1f4a)}
-.ccard.g-S{border-color:#ff9fd6}
+.ccard{container-type:inline-size;border-radius:16px;padding:8px;border:7px solid transparent;--in:linear-gradient(160deg,var(--eld),#141a2e 70%);background:var(--in) padding-box,var(--gl,linear-gradient(transparent,transparent)) border-box,var(--fr) border-box;background-size:100% 100%,var(--gs,100% 100%),var(--fs,100% 100%);box-shadow:0 0 0 2px #000,0 6px 18px #0008;--fr:#9aa1ab}
+.ccard.g-C,.ccard.g-B,.ccard.g-A{--fr:linear-gradient(160deg,#b4bac3,#8e959f 50%,#a7adb6)}
+.ccard.g-S{--fr:linear-gradient(120deg,#f5f7fa,#7d8796 10%,#ffffff 20%,#8fb3e0 30%,#d6a8ec 40%,#6f7a89 50%,#ffffff 60%,#8fd6e3 70%,#e7b0de 80%,#7d8796 90%,#f5f7fa);--fs:300% 300%;animation:frm 7s linear infinite}
+.ccard.g-SS{position:relative;background:var(--in) padding-box,
+ linear-gradient(115deg,transparent 40%,#ffffffe0 50%,transparent 60%) border-box,
+ linear-gradient(120deg,#ff9ed6,#c7a6ff 10%,#86d9ff 20%,#86f2c4 30%,#ffec85 40%,#ff9ed6 50%,#c7a6ff 60%,#86d9ff 70%,#86f2c4 80%,#ffec85 90%,#ff9ed6) border-box;
+ background-size:100% 100%,250% 100%,300% 300%;animation:frmSS 6s linear infinite,ssGlow 2.4s ease-in-out infinite}
+.ccard.g-SS::before,.ccard.g-SS::after{content:'';position:absolute;z-index:3;width:22px;height:22px;background:radial-gradient(circle,#fff 0 20%,#fff3c4 45%,#ffc6ec 75%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);filter:drop-shadow(0 0 4px #fff);transform:scale(0);animation:twk 3s ease-in-out infinite;pointer-events:none}
+.ccard.g-SS::before{top:-14px;right:-14px}.ccard.g-SS::after{bottom:-14px;left:-14px;animation-delay:1.5s}
+@keyframes frm{from{background-position:0 0,0 0,0% 50%}to{background-position:0 0,0 0,100% 50%}}
+@keyframes frmSS{from{background-position:0 0,160% 0,0% 50%}50%{background-position:0 0,-60% 0,50% 50%}to{background-position:0 0,-60% 0,100% 50%}}
+@keyframes ssGlow{0%,100%{box-shadow:0 0 0 2px #000,0 0 8px 1px #ffd6f066,0 6px 18px #0008}50%{box-shadow:0 0 0 2px #000,0 0 16px 4px #c9b8ff99,0 6px 18px #0008}}
 .cc-top{display:flex;align-items:center;gap:6px;margin-bottom:6px}
 .ic{display:inline-flex;width:20px;height:20px;flex:none}.ic svg{width:100%;height:100%}
 .ic.el{width:30px;height:30px}.ic.cls{width:28px;height:28px;background:#0006;border-radius:6px;padding:2px}
@@ -254,7 +263,7 @@ h3{font-size:15px;margin:16px 0 8px;color:var(--dim)}
 .dlg-mid{flex:1;min-height:0;overflow-y:auto;margin:0 -6px;padding:0 6px 4px}
 .dlg-foot{flex:none;margin-top:10px}
 .cc-line{display:flex;justify-content:space-around;align-items:center;margin-top:6px;background:#0005;border-radius:8px;padding:5px 4px}
-.cc-line span{display:inline-flex;align-items:center;gap:4px}.cc-line svg{width:18px;height:18px}.cc-line b{font-size:15px}
+.cc-line span{display:inline-flex;align-items:center;gap:4px}.cc-line svg{width:18px;height:18px}.cc-line b{font-size:15px}.cc-line em{font-style:normal;font-size:11px;color:#9ef0a8;margin-left:-1px}
 .cc-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px}
 .cc-stats span{background:#0005;border-radius:6px;padding:4px 2px;text-align:center;display:flex;flex-direction:column;line-height:1.15}
 .cc-stats small{font-size:10px;opacity:.75}.cc-stats b{font-size:14px}.cc-stats em{font-style:normal;font-size:10px;color:#9ef0a8}
@@ -664,7 +673,7 @@ function openDeckPop(){const bx=$('#modal .box'),keep=dpShown?bx.scrollTop:0,D=V
 // ---------- 패치노트 (최신이 위) ----------
 // 패치할 때마다 맨 위에 한 항목을 추가하면, 다음 접속 때 패치노트 창이 자동으로 떠요
 const PATCHES=[
- {v:'1.22',t:'2026-12-22 15:30',items:['기능 추가: SS급 및 S급 마법사 (전 속성) 일러스트 변경','편의성 개선: 캐릭터 창의 일러스트와 하단 버튼(덱에 넣기 · 덱에서 빼기 · 닫기)을 고정하고 설명만 스크롤되도록 변경, 이름 · 등급 · 전투력은 일러스트 위로, 능력치는 일러스트 아래로 이동','편의성 개선: 캐릭터 창 일러스트를 카드 폭에 맞게 확대하고, 체력 · 공격력 · 기동성 · 사거리를 아이콘(하트 · 칼 · 신발 · 활)과 숫자로 한 줄에 표시','편의성 개선: 마법사 병종 아이콘을 지팡이 그림으로 변경','편의성 개선: 홀로그램 효과가 밝은 일러스트에서도 보이도록 무지갯빛 색조를 보강하고, 반짝이 점은 하나씩 번갈아 반짝이는 별 5개로 변경']},
+ {v:'1.22',t:'2026-12-22 15:30',items:['기능 추가: SS급 및 S급 마법사 (전 속성) 일러스트 변경','편의성 개선: 캐릭터 창의 일러스트와 하단 버튼(덱에 넣기 · 덱에서 빼기 · 닫기)을 고정하고 설명만 스크롤되도록 변경, 이름 · 등급 · 전투력은 일러스트 위로, 능력치는 일러스트 아래로 이동','편의성 개선: 캐릭터 창 일러스트를 카드 폭에 맞게 확대하고, 체력 · 공격력 · 기동성 · 사거리를 아이콘(하트 · 칼 · 신발 · 활)과 숫자로 한 줄에 표시 (체력 · 공격력은 강화로 오른 수치를 괄호로 함께 표시)','편의성 개선: 마법사 병종 아이콘을 지팡이 그림으로 변경','편의성 개선: 캐릭터 카드 안쪽 배경을 속성 색으로 통일','편의성 개선: 캐릭터 카드 테두리를 등급별로 변경 (SS 반짝이는 무지갯빛 홀로그램 · S 은빛 홀로그램 · A · B · C 회색)','편의성 개선: 홀로그램 효과가 밝은 일러스트에서도 보이도록 무지갯빛 색조를 보강하고, 반짝이 점은 하나씩 번갈아 반짝이는 별 5개로 변경']},
  {v:'1.21',t:'2026-12-22 14:40',items:['기능 추가: 보스전 · 시련의 탑 입장 화면에 [덱 변경] 추가 — 팝업에서 덱을 편성하고 [이 덱으로 도전]으로 바로 전투 시작(그 덱이 주력덱으로 설정됨)','밸런스 패치: 서포터가 자신에게 버프를 건 상태에서 버프를 쓰면 버프량이 (공격력 + 자신의 버프) × 70%로 계산되고, 자신의 버프는 해제됨 (예: 공격력 10 → 자신 버프 +7 → 아군 버프 +12)']},
  {v:'1.20',t:'2026-12-22 10:50',items:['기능 추가: 일러스트 작업 시작(SS급 및 S급 빛, 마법사. 일러스트는 추후 확대 예정)','편의성 개선: 캐릭터 능력치를 일러스트 카드로 한눈에 보기 쉽게 변경']},
  {v:'1.19',t:'2026-12-22 08:50',items:['기능 추가: 설정 › 뽑기 통계 (총 뽑은 카드 수, SS·S·A·B·C 등급별 개수와 비율). 이번 업데이트 이후 뽑기부터 집계']},
@@ -880,7 +889,7 @@ function detail(id){
  modal(`<div class="dlg"><div class="dlg-top"><div class="ccard g-${c.g}" style="--elc:${EL[c.el].c};--eld:${EL[c.el].d}">
   <div class="cc-top">${icon(ELICON[c.el],'el')}<div class="cc-nm"><b>${c.n}</b><div class="cc-st">${st}</div></div>${gb(c.g)}<span class="cc-pw"><small>전투력</small><b>${fmt(P)}</b><em>(+${fmt(P-P0)})</em></span>${icon(CLSICON[c.cls],'cls')}</div>
   <div class="cc-art${art?' holo':''}" style="background-image:${art?svgURL(art):`url(${portrait(c)})`}">${art&&c.g==='SS'?'<i class="hl"></i><i class="sp"><b></b><b></b><b></b><b></b><b></b></i>':''}</div>
-  <div class="cc-line"><span>${SICO.hp}<b>${fmt(hp)}</b></span><span>${SICO.atk}<b>${fmt(atk)}</b></span><span>${SICO.mob}<b>${c.mob}</b></span><span>${SICO.rng}<b>${c.rng}</b></span></div>
+  <div class="cc-line"><span>${SICO.hp}<b>${fmt(hp)}</b><em>(+${fmt(hp-c.hp)})</em></span><span>${SICO.atk}<b>${fmt(atk)}</b><em>(+${fmt(atk-c.atk)})</em></span><span>${SICO.mob}<b>${c.mob}</b></span><span>${SICO.rng}<b>${c.rng}</b></span></div>
   <div class="cc-sub">${EL[c.el].n} · ${CLS[c.cls].n} · 보유 ${o.n}장 · 여분 ${o.n-1}장</div>
  </div></div>
  <div class="dlg-mid"><div class="cc-box">${skills(c,atk).map(([t,v,d])=>`<div class="sk"><div class="skh"><b>${t}</b><b>${v}</b></div><p>${d}</p></div>`).join('')}</div>
