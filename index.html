@@ -371,7 +371,7 @@ const RACEK=Object.keys(RACEN);
 const RACEMAP={"SS": {"water-shd": "tiger", "water-cav": "bear", "water-arc": "griffin", "water-mag": "unicorn", "water-inf": "rabbit", "water-asn": "dragon", "water-hea": "fox", "fire-inf": "tiger", "fire-arc": "bear", "fire-asn": "rabbit", "fire-cav": "griffin", "fire-shd": "dragon", "fire-mag": "fox", "fire-hea": "unicorn", "grass-hea": "rabbit", "grass-mag": "griffin", "grass-shd": "unicorn", "grass-inf": "bear", "grass-asn": "tiger", "grass-cav": "fox", "grass-arc": "dragon", "light-cav": "unicorn", "light-arc": "fox", "light-asn": "bear", "light-inf": "griffin", "light-hea": "tiger", "light-mag": "dragon", "light-shd": "rabbit", "dark-mag": "tiger", "dark-hea": "griffin", "dark-arc": "unicorn", "dark-inf": "dragon", "dark-shd": "bear", "dark-cav": "rabbit", "dark-asn": "fox"}, "S": {"water-shd": "fox", "water-asn": "dragon", "water-cav": "bear", "water-inf": "rabbit", "water-arc": "griffin", "water-hea": "unicorn", "water-mag": "tiger", "fire-mag": "dragon", "fire-shd": "unicorn", "fire-asn": "bear", "fire-inf": "griffin", "fire-arc": "rabbit", "fire-cav": "tiger", "fire-hea": "fox", "grass-arc": "tiger", "grass-mag": "bear", "grass-shd": "rabbit", "grass-inf": "unicorn", "grass-asn": "griffin", "grass-cav": "fox", "grass-hea": "dragon", "light-inf": "fox", "light-arc": "unicorn", "light-cav": "dragon", "light-asn": "tiger", "light-shd": "griffin", "light-hea": "bear", "light-mag": "rabbit", "dark-cav": "griffin", "dark-inf": "tiger", "dark-arc": "bear", "dark-asn": "unicorn", "dark-shd": "dragon", "dark-hea": "rabbit", "dark-mag": "fox"}, "A": {"water-asn": "tiger", "water-arc": "dragon", "water-cav": "griffin", "water-mag": "fox", "water-hea": "unicorn", "water-inf": "rabbit", "water-shd": "bear", "fire-inf": "fox", "fire-arc": "rabbit", "fire-asn": "unicorn", "fire-mag": "griffin", "fire-shd": "dragon", "fire-hea": "tiger", "fire-cav": "bear", "grass-shd": "griffin", "grass-inf": "bear", "grass-cav": "unicorn", "grass-hea": "rabbit", "grass-asn": "fox", "grass-mag": "dragon", "grass-arc": "tiger", "light-hea": "fox", "light-asn": "dragon", "light-arc": "griffin", "light-shd": "tiger", "light-cav": "rabbit", "light-inf": "unicorn", "light-mag": "bear", "dark-arc": "unicorn", "dark-cav": "tiger", "dark-mag": "rabbit", "dark-inf": "dragon", "dark-asn": "griffin", "dark-hea": "bear", "dark-shd": "fox"}, "B": {"water-mag": "tiger", "water-cav": "griffin", "water-asn": "bear", "water-shd": "fox", "water-inf": "rabbit", "water-arc": "dragon", "water-hea": "unicorn", "fire-arc": "fox", "fire-mag": "rabbit", "fire-shd": "unicorn", "fire-hea": "dragon", "fire-cav": "tiger", "fire-inf": "bear", "fire-asn": "griffin", "grass-cav": "bear", "grass-mag": "fox", "grass-arc": "griffin", "grass-inf": "tiger", "grass-asn": "unicorn", "grass-shd": "dragon", "grass-hea": "rabbit", "light-shd": "tiger", "light-inf": "dragon", "light-cav": "fox", "light-mag": "bear", "light-hea": "griffin", "light-asn": "rabbit", "light-arc": "unicorn", "dark-mag": "dragon", "dark-inf": "griffin", "dark-asn": "fox", "dark-arc": "bear", "dark-shd": "rabbit", "dark-hea": "tiger", "dark-cav": "unicorn"}, "C": {"water-mag": "bear", "water-asn": "tiger", "water-hea": "fox", "water-shd": "rabbit", "water-arc": "dragon", "water-cav": "unicorn", "water-inf": "griffin", "fire-arc": "rabbit", "fire-mag": "unicorn", "fire-inf": "bear", "fire-cav": "fox", "fire-asn": "dragon", "fire-shd": "griffin", "fire-hea": "tiger", "grass-cav": "bear", "grass-asn": "griffin", "grass-arc": "unicorn", "grass-inf": "fox", "grass-mag": "rabbit", "grass-hea": "dragon", "grass-shd": "tiger", "light-shd": "unicorn", "light-inf": "tiger", "light-arc": "bear", "light-mag": "fox", "light-cav": "dragon", "light-asn": "rabbit", "light-hea": "griffin", "dark-mag": "tiger", "dark-shd": "bear", "dark-hea": "unicorn", "dark-cav": "rabbit", "dark-inf": "dragon", "dark-asn": "fox", "dark-arc": "griffin"}}; // 등급별: RACEMAP[등급]['속성-병종'] = 종족 (SS급은 종족마다 대표 병종 포함: 곰 방패병 · 용 마법사 · 유니콘 기병 · 그리핀 궁병 · 토끼 서포터 · 호랑이 보병 · 구미호 암살자)
 const RACEMAP1={"fire-mag": "dragon", "fire-asn": "tiger", "fire-arc": "fox", "fire-shd": "griffin", "fire-cav": "bear", "fire-hea": "unicorn", "fire-inf": "rabbit", "light-mag": "rabbit", "light-asn": "dragon", "light-arc": "tiger", "light-shd": "fox", "light-cav": "griffin", "light-hea": "bear", "light-inf": "unicorn", "grass-mag": "unicorn", "grass-asn": "rabbit", "grass-arc": "dragon", "grass-shd": "tiger", "grass-cav": "fox", "grass-hea": "griffin", "grass-inf": "bear", "water-mag": "bear", "water-asn": "unicorn", "water-arc": "rabbit", "water-shd": "dragon", "water-cav": "tiger", "water-hea": "fox", "water-inf": "griffin", "dark-mag": "griffin", "dark-asn": "bear", "dark-arc": "unicorn", "dark-shd": "rabbit", "dark-cav": "dragon", "dark-hea": "tiger", "dark-inf": "fox"}; // 잠깐 배포됐던 전 등급 공통 배치 — 저장 되돌리기용
 const CLS={
- inf:{n:'보병',s:'보',hp:1100,atk:260,mob:4,rng:1,d:'방패병에게 강한 근접 딜러예요(방패병에게 120%). 방패병의 반격을 70%만 받아요. 보급강화: 전투가 시작되면 보병 1명당 자신을 뺀 아군의 체력·공격력이 5%씩 올라요(합연산).'},
+ inf:{n:'보병',s:'보',hp:1100,atk:260,mob:4,rng:1,d:'방패병에게 강한 근접 딜러예요(방패병에게 120%). 방패병의 반격을 70%만 받아요.'},
  cav:{n:'기병',s:'기',hp:900,atk:300,mob:5,rng:1,d:'보병에게 강한 빠른 근접 딜러예요(보병에게 120%). 공격 후 2칸 더 이동할 수 있어요. 대신 방패병의 반격을 180%로 받아요.'},
  shd:{n:'방패병',s:'방',hp:1300,atk:290,mob:3,rng:1,d:'이동 후 공격(공격력 60% 선제공격) 또는 수비를 골라요. 수비는 자신과 2칸 안의 아군 한 명을 상대의 다음 차례 동안 지켜요. 지켜 주는 아군이 공격받으면 대신 맞고, 근접 공격이면 반격해요(기병 180% · 보병 70% · 그 외 100%). 은신한 암살자의 암살과 마법사의 범위 공격은 막지 못해요.'},
  arc:{n:'궁병',s:'궁',hp:670,atk:290,mob:3,rng:3,d:'사거리 3칸의 원거리 딜러예요. 한 명에게 공격력 100%의 피해를 주고, 원거리라 방패병의 반격을 받지 않아요. 대신 체력이 약해요.'},
@@ -685,6 +685,7 @@ function openDeckPop(){const bx=$('#modal .box'),keep=dpShown?bx.scrollTop:0,D=V
 // ---------- 패치노트 (최신이 위) ----------
 // 패치할 때마다 맨 위에 한 항목을 추가하면, 다음 접속 때 패치노트 창이 자동으로 떠요
 const PATCHES=[
+ {v:'1.26',t:'2026-12-23 23:59',items:['밸런스 패치: 보병의 보급강화 삭제','밸런스 패치: SS급 물 방패병 지휘관의 초절강화를 "체력 25% 이하일 때 받는 피해 50% 감소" → "체력 35% 이하일 때 받는 피해 40% 감소"로 변경','기능 추가: SS급 특정 종족 · 병종 지휘관에 추가 초절강화 — 용 마법사(마법공격 피해 +25%) · 구미호 암살자(은신 해제된 암살자 피해 +50%) · 그리핀 궁병(궁병 기선제압: 체력 100%인 적에게 +80%) · 유니콘 기병(행동 직전 이동 1칸당 피해 · 치료 · 버프 · 반격 +4%)']},
  {v:'1.25',t:'2026-12-23 15:30',items:['기능 추가: 지휘관 · 초절강화 — 덱 맨 앞 자리가 지휘관, S · SS급 지휘관의 초절강화가 덱에 적용 (같은 속성 · 종족 아군 체력 · 공격력: SS 지휘관 20%/10%, S 지휘관 10%/5%)','기능 추가: 방패병 · 보병 · 서포터 지휘관의 속성별 추가 초절강화 (S급 지휘관은 절반)','편의성 개선: 캐릭터 창에 [지휘관 지정] 버튼 추가, 자동 편성 시 전투력이 가장 높은 S · SS급이 지휘관','편의성 개선: 덱 편성에 덱 캐릭터별 체력 · 공격력 표시 (괄호 안은 초절강화로 오른 수치)','기능 추가: SS급 및 S급 보병 (전 속성) 일러스트 추가','기능 추가: SS급 및 S급 방패병 (전 속성) 일러스트 추가','기능 추가: 종족 추가 (곰 · 용 · 유니콘 · 구미호 · 호랑이 · 토끼 · 그리핀) — 종족마다 속성 5개 · 서로 다른 병종 5개로 구성, 캐릭터 창과 도움말에 표시','밸런스 패치: 종족 재설정으로 캐릭터의 이름 · 일러스트 · 종족이 바뀜 — 보유 카드는 등급 · 속성 · 병종 기준으로 유지 (예: 빛 속성 SS 마법사는 그대로 빛 속성 SS 마법사)','밸런스 패치: 초절강화의 같은 속성 강화가 같은 종족에게도 적용 (중복 적용 없음)','편의성 개선: 덱 편성 · 강화 메뉴에 종족 필터 추가','밸런스 패치: 종족별 병종 구성을 등급마다 다르게 재배치 — SS급은 종족마다 대표 병종 포함(곰 방패병 · 용 마법사 · 유니콘 기병 · 그리핀 궁병 · 토끼 서포터 · 호랑이 보병 · 구미호 암살자), S급은 SS급 같은 종족에 없는 병종 2개를 반드시 포함','버그 수정: 리세마라 직후 뽑기를 하면 오류가 나서 뽑기가 되지 않던 문제 수정','기능 추가: 신규 쿠폰 추가 (뽑기권 300장 · 50,000G), 기존 쿠폰 2종 사용 종료','밸런스 패치: 속성 상성 삭제, 같은 속성 덱 효과(+10%/+20% · 상성 강화) 삭제','밸런스 패치: 뽑기 확률 SS 0.5% → 0.3% · S 1.25% → 1.4% · A 7% → 7.05%, 천장 S 70 → 100회 · SS 150 → 400회']},
  {v:'1.24',t:'2026-12-23 13:50',items:['밸런스 패치: 모든 캐릭터의 체력 · 공격력 10배 (피해 · 치료 · 버프의 소수점은 버림)','밸런스 패치: 암살자 은신 공격 300% → 225%, 궁병 · 마법사 추가 피해(375%) 삭제','밸런스 패치: 궁병 사거리 4 → 3','밸런스 패치: 보병 이동 3 → 4','버그 수정: 직접 조작 중 근접 공격으로 적을 쓰러뜨리면 공격한 캐릭터가 쓰러진 적의 자리로 이동하던 문제 수정','버그 수정: 자동전투에서 은신이 풀린 암살자가 아군이 3명 이하로 남아도 도망만 다니던 문제 수정 — 3명 이하부터는 공격']},
  {v:'1.23',t:'2026-12-23 12:30',items:['밸런스 패치: 병종 기본 능력치 재설정 (C급 기준 체력/공격력/이동/사거리) — 보병 110/26/3/1 · 기병 90/30/5/1 · 방패병 130/29/3/1 · 궁병 67/29/3/4 · 마법사 65/19/3/3 · 암살자 88/39/5/1 · 서포터 85/28/3/3','밸런스 패치: 근접 상성 추가 — 기병 → 보병 120%, 보병 → 방패병 120%, 방패병 반격 기병 180% · 보병 70%','밸런스 패치: 기병 이동 거리 비례 피해 삭제(항상 100%), 공격 후 추가 이동 3칸 → 2칸','밸런스 패치: 궁병 거리별 피해 · 체력 50% 이상 추가 피해 · 자동 후퇴 삭제','밸런스 패치: 마법사 방패병 150% 삭제, 대상과 주변 1칸의 적 모두에게 피해(수비 · 반격 없음)','밸런스 패치: 암살자 은신 공격 300% (궁병 · 마법사 375%), 은신은 전투당 1번(재은신 삭제)','밸런스 패치: 자동전투 마법사는 가장 많은 적을 맞힐 수 있는 대상을 노림','밸런스 패치: 자동전투 보병이 방패병을 먼저 노리지 않음','버그 수정: 자동전투에서 은신이 풀린 암살자가 이동만 하며 차례를 쓰던 문제 수정 (마무리 일격일 때만 행동)','버그 수정: 자동전투 암살자가 은신 공격을 방패병 · 근접 병종에게 쓰던 문제 수정 — 마법사 > 궁병 > 서포터 순으로 노리고, 다음 차례에 닿는 거리에서 대기']},
@@ -837,8 +838,8 @@ function card(c,extra='',act='detail',lab=null,dis=false){
 const SUPPLY=0.05;
 function deckSynergy(cs){const e=null,ni=cs.filter(c=>c.cls==='inf').length,cnt={};
  const et='';
- const st=ni?`보급강화 ${ni}명(전투 시작 시): 다른 아군 +${ni*5}%${ni>1?`(보병은 +${(ni-1)*5}%)`:''}`:'';
- return{el:e||null,n:e?cnt[e]:0,ni,mul:k=>1,supply:cls=>1+SUPPLY*(ni-(cls==='inf'?1:0)),boost:e&&cnt[e]>=5?e:null,text:et,stext:st}}
+ const st=''; // v1.26: 보급강화 삭제
+ return{el:e||null,n:e?cnt[e]:0,ni,mul:k=>1,supply:cls=>1,boost:e&&cnt[e]>=5?e:null,text:et,stext:st}}
 // 강화 합계(체력·공격력에 똑같이, 모두 합연산): 골드 2%×5 · 각성 10%×5 · 체단실 0.2%/시간(최대 10%) · 초월(C 0.1% · B 0.2% · A 0.4% / 장, 상한 없음)
 const GOLDP=0.02,AWP=0.10,GCOST=[1,2,4,7,12],GRATE=[1,0.85,0.7,0.55,0.4],TCV={C:1,B:2,A:4};
 const trB=id=>Math.min(50,S.owned[id]?.tr||0)*0.002;
@@ -860,12 +861,14 @@ const cmdHalf=c=>c.g==='S'?0.5:1;
 const cmdElMul=(cmd,c)=>hasCmd(cmd)&&(cmd.el===c.el||cmd.race===c.race)?1+CMD_EL[cmd.g][c.g==='SS'?0:1]:1; // 같은 속성 또는 같은 종족 (중복 없음)
 const pct2=v=>(Math.round(v*1000)/10)+'%';
 function cmdText(c){if(!hasCmd(c))return [];const [a,b]=CMD_EL[c.g],h=cmdHalf(c),out=[`${EL[c.el].n} 속성 또는 ${RACEN[c.race]}족 아군의 공격력/체력이 등급(SS/S,A,B,C)에 따라 (${pct2(a)}/${pct2(b)}) 강화됩니다. (중복 적용되지 않습니다)`];
- if(c.cls==='shd'||c.cls==='inf'){const [,v,cond]=CMD_HP[c.el];out.push(`아군${cond?' '+cond+',':'이'} 적에게 ${c.cls==='shd'?'받는':'주는'} 피해가 ${pct2(v*h)} ${c.cls==='shd'?'감소합니다':'증가합니다'}.`)}
+ if(c.cls==='shd'||c.cls==='inf'){const [,v,cond]=c.cls==='shd'?shdHP(c):CMD_HP[c.el];out.push(`아군${cond?' '+cond+',':'이'} 적에게 ${c.cls==='shd'?'받는':'주는'} 피해가 ${pct2(v*h)} ${c.cls==='shd'?'감소합니다':'증가합니다'}.`)}
  if(c.cls==='hea')out.push({light:`주위 2칸 내 아군이 있을 시, 적에게 주는 피해가 ${pct2(0.2*h)} 증가합니다.`,dark:`주위 2칸 내 아군이 없을 시, 적에게 주는 피해가 ${pct2(0.3*h)} 증가합니다.`,fire:`주위 3칸 내 적군의 수에 따라, 적에게 주는 피해가 ${pct2(0.15*h)}씩 증가합니다.`,water:`주위 5칸 내 (적군의 수 - 아군의 수)에 따라 적에게 주는 피해가 ${pct2(0.2*h)}씩 증가합니다.`,grass:`주위 5칸 내 (아군의 수 - 적군의 수)에 따라 적에게 주는 피해가 ${pct2(0.2*h)}씩 증가합니다.`}[c.el]);
+ const sx=spOf(c);if(sx)out.push(SPX[sx]);
  return out}
 // 전투 중: 진영의 지휘관
 const cmdOf=side=>B&&B.cmd&&hasCmd(B.cmd[side])?B.cmd[side]:null;
-function takeMul(t){const c=cmdOf(t.side);if(!c||c.cls!=='shd')return 1;const [f,v]=CMD_HP[c.el];return f(t.hp/t.max)?1-v*cmdHalf(c):1}
+const shdHP=c=>c.g==='SS'&&c.el==='water'?[r=>r<=0.35,0.4,'체력이 35% 이하일 경우']:CMD_HP[c.el]; // SS급 물 방패병만 35% 이하 · 40%
+function takeMul(t){const c=cmdOf(t.side);if(!c||c.cls!=='shd')return 1;const [f,v]=shdHP(c);return f(t.hp/t.max)?1-v*cmdHalf(c):1}
 function dealMul(a,fx=a.x,fy=a.y){const c=cmdOf(a.side);if(!c)return 1;const h=cmdHalf(c);
  if(c.cls==='inf'){const [f,v]=CMD_HP[c.el];return f(a.hp/a.max)?1+v*h:1}
  if(c.cls!=='hea')return 1;
@@ -875,6 +878,17 @@ function dealMul(a,fx=a.x,fy=a.y){const c=cmdOf(a.side);if(!c)return 1;const h=c
  if(c.el==='fire')return 1+0.15*h*cnt(0,3);
  if(c.el==='water')return 1+0.2*h*Math.max(0,cnt(0,5)-cnt(1,5));
  return 1+0.2*h*Math.max(0,cnt(1,5)-cnt(0,5))}
+// SS급 특정 종족·병종 지휘관의 추가 초절강화
+const SPX={'dragon-mag':'마법공격으로 인한 피해가 25% 증가합니다.','fox-asn':'은신이 해제된 암살자가 주는 피해가 50% 증가합니다.','griffin-arc':'궁병에게 기선제압(상대의 체력이 100%일 때 80%의 추가 피해) 버프를 부여합니다.','unicorn-cav':'아군이 행동(공격·치료·버프·수비) 직전 이동한 거리(칸) × 4%만큼 주는 피해·치료·버프·반격이 증가합니다.'};
+const spOf=c=>c&&c.g==='SS'?SPX[`${c.race}-${c.cls}`]&&`${c.race}-${c.cls}`:null;
+const MELEE={inf:1,cav:1,shd:1,asn:1};
+const mvMul=(u,mv)=>{const c=cmdOf(u.side);return spOf(c)==='unicorn-cav'?1+0.04*(mv||u.lm||0):1};
+function spMul(a,t,mv){const c=cmdOf(a.side),k=spOf(c);if(!k)return 1;let x=mvMul(a,mv);
+ if(k==='dragon-mag'&&a.c.cls==='mag')x*=1.25;
+ if(k==='fox-asn'&&a.c.cls==='asn'&&!a.stealth)x*=1.5;
+ if(k==='griffin-arc'&&a.c.cls==='arc'&&t.hp>=t.max)x*=1.8;
+ return x}
+function spCnt(s){const c=cmdOf(s.side),k=spOf(c);if(!k)return 1;return k==='unicorn-cav'?1+0.04*(s.defMv||0):1}
 function deckPower(ids,f=c=>pw(c)){const cs=ids.map(id=>C_[id]),cmd=cs[0];return Math.round(cs.reduce((a,c)=>a+f(c)*cmdElMul(cmd,c),0))}
 function teamPower(team,m){const cs=team.map(t=>C_[t.id]),syn=deckSynergy(cs);return Math.round(cs.reduce((a,c)=>a+1000*GM[c.g]*m(c)*syn.mul(c.el),0))}
 function powerCmp(rec,mine){const ok=mine>=rec;return `<div class="pwcmp"><div><span class="muted">권장 전투력</span><b>${fmt(rec)}</b></div><div><span class="muted">내 전투력</span><b class="${ok?'ok':'ng'}">${fmt(mine)}</b></div></div>${S.deck.length<5?'<p class="muted" style="margin:4px 0 0">덱 5명을 채워야 도전할 수 있어요</p>':''}`}
@@ -945,7 +959,7 @@ const mRow=list=>list.map(([els,m])=>`<span class="mu">${els.map(e=>icon(ELICON[
 // 병종 기술 설명(현재 공격력 기준 수치)
 function skills(c,atk){const r=x=>Math.floor(atk*x+1e-9);return({
  shd:[['선제공격',r(.6),'상대에게 공격력의 60%만큼 피해를 입힙니다.'],['수비(반격)',`0(${atk})`,'2칸 이내의 아군 한 명을 지정하여 상대의 다음 차례동안 피해를 대신 받습니다.<br>수비에 성공하면, 상대의 근접 공격에 한하여 거리와 상관없이 공격력의 100%만큼 피해(반격)를 입힙니다.<br>단, 기병에게는 180%, 보병에게는 70%만큼 피해(반격)를 입힙니다.<br>단, 은신 상태의 암살과 마법사의 범위 공격은 수비할 수 없습니다.']],
- inf:[['물리공격',`${atk}/${r(1.2)}`,'상대에게 공격력의 100%만큼 피해를 입힙니다. 단, 방패병에게는 120%만큼 피해를 입힙니다.<br>방패병의 반격을 70%만 받습니다.'],['보급강화','5%','전투가 시작되면 자신을 제외한 아군의 체력·공격력이 5% 강화됩니다. 보급강화는 중첩이 가능합니다.(합연산)']],
+ inf:[['물리공격',`${atk}/${r(1.2)}`,'상대에게 공격력의 100%만큼 피해를 입힙니다. 단, 방패병에게는 120%만큼 피해를 입힙니다.<br>방패병의 반격을 70%만 받습니다.']],
  cav:[['돌진',`${atk}/${r(1.2)}`,'상대에게 공격력의 100%만큼 피해를 입힙니다. 단, 보병에게는 120%만큼 피해를 입힙니다.<br>방패병의 반격을 180% 받습니다.'],['기동전술','2칸','돌진 후, 2칸 더 이동할 수 있습니다.']],
  arc:[['사격',atk,'3칸 이내의 상대 한 명에게 공격력의 100%만큼 피해를 입힙니다.<br>원거리 공격이라 방패병의 반격을 받지 않습니다.']],
  mag:[['범위마법',atk,'상대 한 명과 그 주변 1칸(대각선 포함)에 있는 모든 적에게 공격력의 100%만큼 피해를 입힙니다.<br>범위 공격은 방패병의 수비와 반격을 받지 않습니다.']],
@@ -1553,12 +1567,12 @@ const POSTMV={cav:2,asn:2}; // 공격 후 추가 이동
 // t를 수비 중인 방패병(t가 방패병 자신이거나 방패병이 고른 아군이고, 아직 2칸 안에 있을 때)
 function defOf(t){for(const s of B.units)if(s.hp>0&&s.side===t.side&&s.c.cls==='shd'&&s.def&&(s===t||s.def===t.id&&dist(s.x,s.y,t.x,t.y)<=2))return s;return null}
 // a가 거리 d에서(이번 턴 이동 mv칸) t를 칠 때의 피해
-function rawDmg(a,t,d,mv=0,fx=a.x,fy=a.y){const k=a.c.cls;let m=mult(a.c.el,t.c.el,boostOf(a))*((BAL.adv[k]||{})[t.c.cls]||1)*dealMul(a,fx,fy)*takeMul(t);
+function rawDmg(a,t,d,mv=0,fx=a.x,fy=a.y){const k=a.c.cls;let m=mult(a.c.el,t.c.el,boostOf(a))*((BAL.adv[k]||{})[t.c.cls]||1)*dealMul(a,fx,fy)*takeMul(t)*spMul(a,t,mv);
  if(k==='shd')m*=BAL.shdAtk;
  else if(k==='asn')m*=a.stealth?BAL.asnSt*(t.c.cls==='arc'||t.c.cls==='mag'?BAL.asnRanged:1):BAL.asnOff;
  else if(k==='hea')m*=BAL.heaAtk;
  return Math.max(1,Math.floor((a.atk+(a.buff||0))*m+1e-9))} // 소수점 버림
-const cntDmg=(s,a)=>Math.max(1,Math.floor((s.atk+(s.buff||0))*mult(s.c.el,a.c.el,boostOf(s))*(BAL.cnt[a.c.cls]??1)*dealMul(s)*takeMul(a)+1e-9));
+const cntDmg=(s,a)=>Math.max(1,Math.floor((s.atk+(s.buff||0))*mult(s.c.el,a.c.el,boostOf(s))*(BAL.cnt[a.c.cls]??1)*dealMul(s)*takeMul(a)*spCnt(s)+1e-9));
 // 마법사 범위: 대상 주변 1칸(대각선 포함)에 있는 다른 적
 const splashOf=(a,t)=>a.c.cls!=='mag'?[]:B.units.filter(o=>o!==t&&o.hp>0&&o.side===t.side&&Math.abs(o.x-t.x)<=1&&Math.abs(o.y-t.y)<=1);
 const splashDm=(a,t)=>splashOf(a,t).reduce((s,o)=>s+Math.min(o.hp,Math.max(1,Math.floor(rawDmg(a,o,1)*BAL.magSplash+1e-9))),0);
@@ -1582,14 +1596,14 @@ function doAttack(a,t,mv=0){
 // 궁병 후퇴사격: 공격 후 뒤쪽(아군은 아래, 적은 위)으로 최대 2칸, 막히면 그 앞에서 멈춤
 function retreat(u){const dy=u.side==='p'?1:-1;let n=0;while(n<2){const ny=u.y+dy;if(!inB(u.x,ny)||at(u.x,ny))break;u.y=ny;n++}return n}
 // 서포터
-const healAmt=h=>Math.floor((h.atk+(h.buff||0))*0.8+1e-9);
-const buffAmt=h=>Math.floor((h.atk+(h.buff||0))*0.7+1e-9); // 서포터 자신의 버프도 버프량에 반영(그 뒤 서포터 버프는 해제)
+const healAmt=h=>Math.floor((h.atk+(h.buff||0))*0.8*mvMul(h)+1e-9);
+const buffAmt=h=>Math.floor((h.atk+(h.buff||0))*0.7*mvMul(h)+1e-9); // 서포터 자신의 버프도 버프량에 반영(그 뒤 서포터 버프는 해제)
 function doHeal(h,t){const v=Math.min(healAmt(h),t.max-t.hp);t.hp+=v;h.buff=0;popAt(t,'+'+v,'heal');sfx('gacha');return `${h.c.n} → ${t.c.n} 치료 +${v}`}
 function doBuff(h,t){const v=buffAmt(h);h.buff=0;t.buff=v;popAt(t,'공격 +'+t.buff,'sup');sfx('gacha');return `${h.c.n} → ${t===h?'자신':t.c.n} 버프 (공격력 +${t.buff})`}
-function doDefend(s,t){s.def=t.id;popAt(t,'수비','sup');sfx('move');return `${s.c.n} 수비 → ${t===s?'자신':t.c.n+' · 자신'}`}
-function moveUnit(u,p){u.x=p.x;u.y=p.y}
+function doDefend(s,t){s.def=t.id;s.defMv=s.lm||0;popAt(t,'수비','sup');sfx('move');return `${s.c.n} 수비 → ${t===s?'자신':t.c.n+' · 자신'}`}
+function moveUnit(u,p){u.lm=p.d??(Math.abs(p.x-u.x)+Math.abs(p.y-u.y));u.x=p.x;u.y=p.y} // lm: 이번 행동 직전 이동 칸 수
 // 진영의 차례가 시작될 때: 그 진영 방패병의 수비 해제, 은신이 풀린 뒤 세 차례를 보낸 암살자는 다시 은신
-function sideStart(side){B.units.forEach(u=>{if(u.side!==side||u.hp<=0)return;if(u.c.cls==='shd')u.def=null;})}
+function sideStart(side){B.units.forEach(u=>{if(u.side!==side||u.hp<=0)return;u.lm=0;if(u.c.cls==='shd')u.def=null;})}
 
 function startBattle(i){const st=STAGES[bossLeague][i];startFight({mode:'boss',li:bossLeague,i,title:`${LEAGUES[bossLeague].n} ${i+1}`,team:st.team,eStat:bossEStat(st)})}
 // sp: {mode, title, team:[{id,x,y}], pStat(c)→{hp,atk}, eStat(c)→{hp,atk}, eLv(층 강화 단계), floor(바닥 테마)}
@@ -1700,7 +1714,7 @@ function tapCell(x,y){if(B.atkT&&Date.now()-B.atkT<450)return; // 공격 직후 
   if(s.c.cls==='hea'&&B.mode==='buff'&&u&&u.side==='p'&&d<=s.c.rng)return act(()=>doBuff(s,u));
   if(u&&u.side==='e'&&d>=1&&d<=s.c.rng)return act(()=>{let l=doAttack(s,u,B.moved?B.mvd:0);return l},s.c.cls==='cav'||s.c.cls==='asn');
  }
- if(u&&u.side==='p'&&u!==s&&!B.acted.has(u.id)){if(B.moved&&s){s.x=B.origin.x;s.y=B.origin.y;B.moved=false;B.mvd=0}B.sel=u;B.mode=defMode(u);B.log=`${u.c.n} 선택 · 행동 ${B.acted.size}/${ACTS}`;return drawB()}
+ if(u&&u.side==='p'&&u!==s&&!B.acted.has(u.id)){if(B.moved&&s){s.x=B.origin.x;s.y=B.origin.y;B.moved=false;B.mvd=0;s.lm=0}B.sel=u;B.mode=defMode(u);B.log=`${u.c.n} 선택 · 행동 ${B.acted.size}/${ACTS}`;return drawB()}
  if(u&&u.side==='p'&&B.acted.has(u.id)){B.view=u;return drawB()}
  if(u){B.view=u;return drawB()}
  drawB();
@@ -1952,7 +1966,7 @@ const ACT={
  bkdo:()=>{if(!pendingRestore)return;const code=S.code;S=pendingRestore;pendingRestore=null;S.code=code;S.started=true;S.lastTick=Math.min(S.lastTick,Date.now());save();closeModal();tab='farm';render();offline();renderTop();toast('복구했어요!')},
  help:()=>modal(`<h2>도움말</h2>${HELP.map(([t,b],i)=>`<details class="hlp" ${i?'':'open'}><summary>${t}</summary><div>${b}</div></details>`).join('')}<button style="width:100%;margin-top:10px" data-act="close">닫기</button>`),
  deployed:()=>{if(!B||B.phase!=='deploy')return;B.units.filter(u=>u.side==='p').forEach(u=>S.form[u.c.id]=u.x+10*(BH-1-u.y));save();B.phase='battle';B.sel=null;B.view=null;B.log='전투 시작! 내 차례: 캐릭터를 골라 이동하고 행동하세요.';drawB();if(B.auto)setTimeout(autoTurn,400)},
- undo:()=>{if(!B.moved||B.post)return;const s=B.sel,o=B.origin;s.x=o.x;s.y=o.y;B.moved=false;B.mvd=0;B.log='이동을 취소했어요';drawB()},
+ undo:()=>{if(!B.moved||B.post)return;const s=B.sel,o=B.origin;s.x=o.x;s.y=o.y;B.moved=false;B.mvd=0;s.lm=0;B.log='이동을 취소했어요';drawB()},
  mode:v=>{if(!B)return;B.mode=B.mode===v?'':v;drawB()},
  postskip:()=>{if(!B||!B.post)return;finishAct()},
  endturn:()=>{if(!B||B.turn!=='p'||B.busy||B.auto||!B.sel)return;B.log=`${B.sel.c.n} 턴 종료`;finishAct()},
