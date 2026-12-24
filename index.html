@@ -410,6 +410,7 @@ const ROSTER={
 const CH=[],C_={};
 GR.forEach(g=>ELS.forEach(el=>CLSK.forEach((k,i)=>{const K=CLS[k],c={id:`${g}-${el}-${k}`,n:ROSTER[g][el][i],el,g,cls:k,race:RACEMAP[g][`${el}-${k}`],mob:K.mob,rng:K.rng,hp:Math.round(K.hp*GM[g]),atk:Math.round(K.atk*GM[g])};CH.push(c);C_[c.id]=c})));
 // SSS: 챌린저 리그 전용 적. SS급과 병종·속성·기동성·사거리가 같고 체력·공격력만 한 등급(1.18배) 위
+CH.forEach(c=>{if(c.g==='SS'||c.g==='S')c.n=`${EL[c.el].n} ${RACEN[c.race]}`}); // SS·S급 이름 = 속성 + 종족
 const CH3=CH.filter(c=>c.g==='SS').map(c=>({...c,id:`SSS-${c.el}-${c.cls}`,n:'태초의 '+c.n,g:'SSS',hp:Math.round(c.hp*1.18),atk:Math.round(c.atk*1.18),base:c.id}));
 CH3.forEach(c=>C_[c.id]=c);
 // 예전 저장 데이터(캐릭터 60종 시절) 호환: 옛 번호 → 같은 이름의 새 캐릭터
@@ -420,7 +421,6 @@ const OLDN={C:['갓파','우렁각시','도깨비불','샐러맨더','드라이�
  SS:['청룡','티아마트','주작','수르트','현무','가이아','백호','제우스','펜리르','니드호그']};
 const OLDMAP={};Object.entries(OLDN).forEach(([g,ns])=>ns.forEach((n,i)=>{const c=CH.find(x=>x.g===g&&x.n===n);if(c)OLDMAP[`${g}-${i}`]=c.id}));
 // S급은 같은 속성 · 병종의 SS급과 이름이 같음(일러스트 · 능력치만 등급별로 다름). 옛 저장 호환(OLDMAP)을 만든 뒤에 바꿈
-CH.forEach(c=>{if(c.g==='S')c.n=CH.find(x=>x.g==='SS'&&x.el===c.el&&x.race===c.race).n}); // S급은 같은 종족·속성 SS급과 이름이 같음
 const OLDRACE={shd:'bear',mag:'dragon',cav:'unicorn',asn:'fox',inf:'tiger',hea:'rabbit',arc:'griffin'};
 // v1.25 종족 재설정: 개체(종족+속성)는 그대로, 병종만 바뀜 → 옛 저장의 id를 새 병종 id로 옮김
 // 저장 데이터는 등급·속성·병종(id) 기준으로 유지. 잠깐 배포됐던 '개체 따라 옮기기'(rv:1)로 바뀐 id만 원래대로 되돌림
@@ -600,7 +600,7 @@ const stageOpen=(li,i)=>leagueOpen(li)&&(S.unlockAll||(i<35?(i===0||S.clr[li].in
 
 // ---------- 상태 ----------
 const KEY='idle-collect-v2';
-const COUPONS={WELCOME:{t:300,g:50000},WJDDJS57:{t:0,g:0}}; // 쿠폰 코드 → 지급 뽑기권 t · 금화 g (계정당 1회, 리세마라 시 다시 사용 가능)
+const COUPONS={WELCOME:{t:300,g:50000},WJDDJS57:{t:0,g:0},SSSSS:{t:0,g:0,sel:1}}; // 쿠폰 코드 → 지급 뽑기권 t · 금화 g (계정당 1회, 리세마라 시 다시 사용 가능)
 const MASTER='WJDDJS57'; // 마스터 코드: 모든 캐릭터 + 1,000만G + 보스전·시련의 탑 전부 개방
 const fresh=()=>({rv:2,gold:0,tickets:20,owned:{},deck:[],decks:[[],[],[],[],[]],main:0,stage:1,lastTick:Date.now(),clr:[[],[],[],[],[],[]],unlockAll:false,started:false,log:[],code:'',savedAt:0,pS:0,pSS:0,form:{},coupons:[],snd:{bgm:true,sfx:true},lastBackup:0,gym:null,tw:[0,0],bet:100});
 const CODECH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -637,6 +637,7 @@ function clean0(o){
  const gid=o.gym&&mapId(o.gym.id);f.gym=gid&&f.owned[gid]&&n(o.gym.t)>0?{id:gid,t:Math.min(n(o.gym.t),Date.now())}:null;
  f.tw=[0,1].map(i=>Math.min(100,Math.max(0,Math.floor(n(o.tw?.[i])))));
  f.bet=Math.max(100,Math.floor(n(o.bet)/100)*100||100);
+ f.sel=Math.min(9,Math.max(0,Math.floor(n(o.sel)))); // 미사용 SS 선택권
  f.coupons=(Array.isArray(o.coupons)?o.coupons:[]).filter(c=>typeof c==='string'&&Object.hasOwn(COUPONS,c));
  f.pS=Math.min(69,Math.max(0,Math.floor(n(o.pS))));f.pSS=Math.min(149,Math.max(0,Math.floor(n(o.pSS))));
  for(const [id0,v] of Object.entries(o.form||{})){const id=mapId(id0);if(id&&Number.isInteger(v)&&v>=0&&v<20)f.form[id]=v}
@@ -685,7 +686,8 @@ function openDeckPop(){const bx=$('#modal .box'),keep=dpShown?bx.scrollTop:0,D=V
 // ---------- 패치노트 (최신이 위) ----------
 // 패치할 때마다 맨 위에 한 항목을 추가하면, 다음 접속 때 패치노트 창이 자동으로 떠요
 const PATCHES=[
- {v:'1.26',t:'2026-12-23 23:59',items:['밸런스 패치: 보병의 보급강화 삭제','밸런스 패치: SS급 물 방패병 지휘관의 초절강화를 "체력 25% 이하일 때 받는 피해 50% 감소" → "체력 35% 이하일 때 받는 피해 40% 감소"로 변경','기능 추가: SS급 특정 종족 · 병종 지휘관에 추가 초절강화 — 용 마법사(마법공격 피해 +25%) · 구미호 암살자(은신 해제된 암살자 피해 +50%) · 그리핀 궁병(궁병 기선제압: 체력 100%인 적에게 +80%) · 유니콘 기병(행동 직전 이동 1칸당 피해 · 치료 · 버프 · 반격 +4%)']},
+ {v:'1.27',t:'2026-12-24 11:00',items:['기능 추가: SS 선택권 추가 — 초절강화 추가 효과가 있는 SS급 7명(빛 용 · 어둠 구미호 · 물 그리핀 · 빛 유니콘 · 어둠 곰 · 불 호랑이 · 풀 토끼) 중 1명 선택 지급','밸런스 패치: SS급 초절강화 추가 효과 조정 — 빛 용 마법공격 피해 25% → 30% · 어둠 구미호 은신 해제 암살자 피해 50% → 100% · 물 그리핀 궁병 기선제압 → 관통(수비 무시) · 빛 유니콘 이동 1칸당 4% → 5% · 어둠 곰 아군 받는 피해 체력 50% 이하일 때 25% → 항상 12.5% 감소 · 풀 토끼 치료·버프 효과 40% 증가로 변경','밸런스 패치: 초절강화 추가 효과 삭제 — SS급 물 호랑이 · 불 용 · 빛 토끼 · 풀 유니콘 · 물 토끼 · 빛 그리핀 · 어둠 용 · 풀 곰 · 물 구미호 · 불 유니콘 · 빛 호랑이 · 어둠 그리핀, S급 전체']},
+ {v:'1.26',t:'2026-12-23 23:59',items:['밸런스 패치: 보병의 보급강화 삭제','밸런스 패치: SS급 물 방패병 지휘관의 초절강화를 "체력 25% 이하일 때 받는 피해 50% 감소" → "체력 35% 이하일 때 받는 피해 40% 감소"로 변경','개발 편의를 위한 이름 부여: 속성 + 종족으로 임시 이름 부여','기능 추가: SS급 특정 종족 · 병종 지휘관에 추가 초절강화 — 용 마법사(마법공격 피해 +25%) · 구미호 암살자(은신 해제된 암살자 피해 +50%) · 그리핀 궁병(궁병 기선제압: 체력 100%인 적에게 +80%) · 유니콘 기병(행동 직전 이동 1칸당 피해 · 치료 · 버프 · 반격 +4%)']},
  {v:'1.25',t:'2026-12-23 15:30',items:['기능 추가: 지휘관 · 초절강화 — 덱 맨 앞 자리가 지휘관, S · SS급 지휘관의 초절강화가 덱에 적용 (같은 속성 · 종족 아군 체력 · 공격력: SS 지휘관 20%/10%, S 지휘관 10%/5%)','기능 추가: 방패병 · 보병 · 서포터 지휘관의 속성별 추가 초절강화 (S급 지휘관은 절반)','편의성 개선: 캐릭터 창에 [지휘관 지정] 버튼 추가, 자동 편성 시 전투력이 가장 높은 S · SS급이 지휘관','편의성 개선: 덱 편성에 덱 캐릭터별 체력 · 공격력 표시 (괄호 안은 초절강화로 오른 수치)','기능 추가: SS급 및 S급 보병 (전 속성) 일러스트 추가','기능 추가: SS급 및 S급 방패병 (전 속성) 일러스트 추가','기능 추가: 종족 추가 (곰 · 용 · 유니콘 · 구미호 · 호랑이 · 토끼 · 그리핀) — 종족마다 속성 5개 · 서로 다른 병종 5개로 구성, 캐릭터 창과 도움말에 표시','밸런스 패치: 종족 재설정으로 캐릭터의 이름 · 일러스트 · 종족이 바뀜 — 보유 카드는 등급 · 속성 · 병종 기준으로 유지 (예: 빛 속성 SS 마법사는 그대로 빛 속성 SS 마법사)','밸런스 패치: 초절강화의 같은 속성 강화가 같은 종족에게도 적용 (중복 적용 없음)','편의성 개선: 덱 편성 · 강화 메뉴에 종족 필터 추가','밸런스 패치: 종족별 병종 구성을 등급마다 다르게 재배치 — SS급은 종족마다 대표 병종 포함(곰 방패병 · 용 마법사 · 유니콘 기병 · 그리핀 궁병 · 토끼 서포터 · 호랑이 보병 · 구미호 암살자), S급은 SS급 같은 종족에 없는 병종 2개를 반드시 포함','버그 수정: 리세마라 직후 뽑기를 하면 오류가 나서 뽑기가 되지 않던 문제 수정','기능 추가: 신규 쿠폰 추가 (뽑기권 300장 · 50,000G), 기존 쿠폰 2종 사용 종료','밸런스 패치: 속성 상성 삭제, 같은 속성 덱 효과(+10%/+20% · 상성 강화) 삭제','밸런스 패치: 뽑기 확률 SS 0.5% → 0.3% · S 1.25% → 1.4% · A 7% → 7.05%, 천장 S 70 → 100회 · SS 150 → 400회']},
  {v:'1.24',t:'2026-12-23 13:50',items:['밸런스 패치: 모든 캐릭터의 체력 · 공격력 10배 (피해 · 치료 · 버프의 소수점은 버림)','밸런스 패치: 암살자 은신 공격 300% → 225%, 궁병 · 마법사 추가 피해(375%) 삭제','밸런스 패치: 궁병 사거리 4 → 3','밸런스 패치: 보병 이동 3 → 4','버그 수정: 직접 조작 중 근접 공격으로 적을 쓰러뜨리면 공격한 캐릭터가 쓰러진 적의 자리로 이동하던 문제 수정','버그 수정: 자동전투에서 은신이 풀린 암살자가 아군이 3명 이하로 남아도 도망만 다니던 문제 수정 — 3명 이하부터는 공격']},
  {v:'1.23',t:'2026-12-23 12:30',items:['밸런스 패치: 병종 기본 능력치 재설정 (C급 기준 체력/공격력/이동/사거리) — 보병 110/26/3/1 · 기병 90/30/5/1 · 방패병 130/29/3/1 · 궁병 67/29/3/4 · 마법사 65/19/3/3 · 암살자 88/39/5/1 · 서포터 85/28/3/3','밸런스 패치: 근접 상성 추가 — 기병 → 보병 120%, 보병 → 방패병 120%, 방패병 반격 기병 180% · 보병 70%','밸런스 패치: 기병 이동 거리 비례 피해 삭제(항상 100%), 공격 후 추가 이동 3칸 → 2칸','밸런스 패치: 궁병 거리별 피해 · 체력 50% 이상 추가 피해 · 자동 후퇴 삭제','밸런스 패치: 마법사 방패병 150% 삭제, 대상과 주변 1칸의 적 모두에게 피해(수비 · 반격 없음)','밸런스 패치: 암살자 은신 공격 300% (궁병 · 마법사 375%), 은신은 전투당 1번(재은신 삭제)','밸런스 패치: 자동전투 마법사는 가장 많은 적을 맞힐 수 있는 대상을 노림','밸런스 패치: 자동전투 보병이 방패병을 먼저 노리지 않음','버그 수정: 자동전투에서 은신이 풀린 암살자가 이동만 하며 차례를 쓰던 문제 수정 (마무리 일격일 때만 행동)','버그 수정: 자동전투 암살자가 은신 공격을 방패병 · 근접 병종에게 쓰던 문제 수정 — 마법사 > 궁병 > 서포터 순으로 노리고, 다음 차례에 닿는 거리에서 대기']},
@@ -861,34 +863,26 @@ const cmdHalf=c=>c.g==='S'?0.5:1;
 const cmdElMul=(cmd,c)=>hasCmd(cmd)&&(cmd.el===c.el||cmd.race===c.race)?1+CMD_EL[cmd.g][c.g==='SS'?0:1]:1; // 같은 속성 또는 같은 종족 (중복 없음)
 const pct2=v=>(Math.round(v*1000)/10)+'%';
 function cmdText(c){if(!hasCmd(c))return [];const [a,b]=CMD_EL[c.g],h=cmdHalf(c),out=[`${EL[c.el].n} 속성 또는 ${RACEN[c.race]}족 아군의 공격력/체력이 등급(SS/S,A,B,C)에 따라 (${pct2(a)}/${pct2(b)}) 강화됩니다. (중복 적용되지 않습니다)`];
- if(c.cls==='shd'||c.cls==='inf'){const [,v,cond]=c.cls==='shd'?shdHP(c):CMD_HP[c.el];out.push(`아군${cond?' '+cond+',':'이'} 적에게 ${c.cls==='shd'?'받는':'주는'} 피해가 ${pct2(v*h)} ${c.cls==='shd'?'감소합니다':'증가합니다'}.`)}
- if(c.cls==='hea')out.push({light:`주위 2칸 내 아군이 있을 시, 적에게 주는 피해가 ${pct2(0.2*h)} 증가합니다.`,dark:`주위 2칸 내 아군이 없을 시, 적에게 주는 피해가 ${pct2(0.3*h)} 증가합니다.`,fire:`주위 3칸 내 적군의 수에 따라, 적에게 주는 피해가 ${pct2(0.15*h)}씩 증가합니다.`,water:`주위 5칸 내 (적군의 수 - 아군의 수)에 따라 적에게 주는 피해가 ${pct2(0.2*h)}씩 증가합니다.`,grass:`주위 5칸 내 (아군의 수 - 적군의 수)에 따라 적에게 주는 피해가 ${pct2(0.2*h)}씩 증가합니다.`}[c.el]);
- const sx=spOf(c);if(sx)out.push(SPX[sx]);
+ const x=cmdX(c);if(x)out.push(x.t);
  return out}
 // 전투 중: 진영의 지휘관
 const cmdOf=side=>B&&B.cmd&&hasCmd(B.cmd[side])?B.cmd[side]:null;
 const shdHP=c=>c.g==='SS'&&c.el==='water'?[r=>r<=0.35,0.4,'체력이 35% 이하일 경우']:CMD_HP[c.el]; // SS급 물 방패병만 35% 이하 · 40%
-function takeMul(t){const c=cmdOf(t.side);if(!c||c.cls!=='shd')return 1;const [f,v]=shdHP(c);return f(t.hp/t.max)?1-v*cmdHalf(c):1}
-function dealMul(a,fx=a.x,fy=a.y){const c=cmdOf(a.side);if(!c)return 1;const h=cmdHalf(c);
- if(c.cls==='inf'){const [f,v]=CMD_HP[c.el];return f(a.hp/a.max)?1+v*h:1}
- if(c.cls!=='hea')return 1;
- const cnt=(side,R)=>B.units.filter(o=>o!==a&&o.hp>0&&(side?o.side===a.side:o.side!==a.side)&&dist(fx,fy,o.x,o.y)<=R).length;
- if(c.el==='light')return cnt(1,2)>0?1+0.2*h:1;
- if(c.el==='dark')return cnt(1,2)===0?1+0.3*h:1;
- if(c.el==='fire')return 1+0.15*h*cnt(0,3);
- if(c.el==='water')return 1+0.2*h*Math.max(0,cnt(0,5)-cnt(1,5));
- return 1+0.2*h*Math.max(0,cnt(1,5)-cnt(0,5))}
-// SS급 특정 종족·병종 지휘관의 추가 초절강화
-const SPX={'dragon-mag':'마법공격으로 인한 피해가 25% 증가합니다.','fox-asn':'은신이 해제된 암살자가 주는 피해가 50% 증가합니다.','griffin-arc':'궁병에게 기선제압(상대의 체력이 100%일 때 80%의 추가 피해) 버프를 부여합니다.','unicorn-cav':'아군이 행동(공격·치료·버프·수비) 직전 이동한 거리(칸) × 4%만큼 주는 피해·치료·버프·반격이 증가합니다.'};
-const spOf=c=>c&&c.g==='SS'?SPX[`${c.race}-${c.cls}`]&&`${c.race}-${c.cls}`:null;
+function takeMul(t){return xOf(t.side)==='dark-bear'?0.875:1}
+function dealMul(a,fx=a.x,fy=a.y){return xOf(a.side)==='fire-tiger'?1.125:1}
+// 초절강화 추가 효과 (SS급 지휘관 전용 · 속성+종족 기준, 속성과 관계없이 모든 아군에 적용)
+const CMDX={'light-dragon':{t:'마법공격으로 인한 피해가 30% 증가합니다.'},'dark-fox':{t:'은신이 해제된 암살자가 주는 피해가 100% 증가합니다.'},'water-griffin':{t:'궁병에게 관통(수비 무시) 효과를 부여합니다.'},'light-unicorn':{t:'행동(공격·치료·버프·수비) 직전 이동한 칸 × 5%만큼 주는 피해·치료·버프·반격이 증가합니다.'},'dark-bear':{t:'아군이 받는 피해가 12.5% 감소합니다.'},'fire-tiger':{t:'아군이 적에게 주는 피해가 12.5% 증가합니다.'},'grass-rabbit':{t:'치료와 버프 효과가 40% 증가합니다.'}};
+const cmdXKey=c=>c&&c.g==='SS'&&CMDX[`${c.el}-${c.race}`]?`${c.el}-${c.race}`:null;
+const cmdX=c=>{const k=cmdXKey(c);return k?CMDX[k]:null};
+const xOf=side=>cmdXKey(cmdOf(side));
 const MELEE={inf:1,cav:1,shd:1,asn:1};
-const mvMul=(u,mv)=>{const c=cmdOf(u.side);return spOf(c)==='unicorn-cav'?1+0.04*(mv||u.lm||0):1};
-function spMul(a,t,mv){const c=cmdOf(a.side),k=spOf(c);if(!k)return 1;let x=mvMul(a,mv);
- if(k==='dragon-mag'&&a.c.cls==='mag')x*=1.25;
- if(k==='fox-asn'&&a.c.cls==='asn'&&!a.stealth)x*=1.5;
- if(k==='griffin-arc'&&a.c.cls==='arc'&&t.hp>=t.max)x*=1.8;
+const mvMul=(u,mv)=>xOf(u.side)==='light-unicorn'?1+0.05*(mv||u.lm||0):1;
+const supMul=u=>mvMul(u)*(xOf(u.side)==='grass-rabbit'?1.4:1); // 치료·버프
+function spMul(a,t,mv){const k=xOf(a.side);if(!k)return 1;let x=mvMul(a,mv);
+ if(k==='light-dragon'&&a.c.cls==='mag')x*=1.3;
+ if(k==='dark-fox'&&a.c.cls==='asn'&&!a.stealth)x*=2;
  return x}
-function spCnt(s){const c=cmdOf(s.side),k=spOf(c);if(!k)return 1;return k==='unicorn-cav'?1+0.04*(s.defMv||0):1}
+function spCnt(s){return xOf(s.side)==='light-unicorn'?1+0.05*(s.defMv||0):1}
 function deckPower(ids,f=c=>pw(c)){const cs=ids.map(id=>C_[id]),cmd=cs[0];return Math.round(cs.reduce((a,c)=>a+f(c)*cmdElMul(cmd,c),0))}
 function teamPower(team,m){const cs=team.map(t=>C_[t.id]),syn=deckSynergy(cs);return Math.round(cs.reduce((a,c)=>a+1000*GM[c.g]*m(c)*syn.mul(c.el),0))}
 function powerCmp(rec,mine){const ok=mine>=rec;return `<div class="pwcmp"><div><span class="muted">권장 전투력</span><b>${fmt(rec)}</b></div><div><span class="muted">내 전투력</span><b class="${ok?'ok':'ng'}">${fmt(mine)}</b></div></div>${S.deck.length<5?'<p class="muted" style="margin:4px 0 0">덱 5명을 채워야 도전할 수 있어요</p>':''}`}
@@ -971,14 +965,14 @@ const SICO={
  atk:'<svg viewBox="0 0 24 24"><path d="M21.5 2.5l-1.2 5-10 10-3.8-3.8 10-10z" fill="#b9c0e8" stroke="#2b2f3a" stroke-width="1.3" stroke-linejoin="round"/><path d="M21.5 2.5l-1.2 5-10 10-1.9-1.9z" fill="#8e97cf"/><path d="M5.2 13.3l5.5 5.5" stroke="#2b2f3a" stroke-width="4.2" stroke-linecap="round"/><path d="M5.2 13.3l5.5 5.5" stroke="#f5b335" stroke-width="2.4" stroke-linecap="round"/><path d="M8 16l-4.2 4.2" stroke="#2b2f3a" stroke-width="3.6" stroke-linecap="round"/><path d="M8 16l-4.2 4.2" stroke="#e0601f" stroke-width="2" stroke-linecap="round"/><circle cx="3.3" cy="20.7" r="1.7" fill="#f5b335" stroke="#2b2f3a" stroke-width="1.1"/></svg>',
  mob:'<svg viewBox="0 0 24 24"><path d="M2.5 9.5c0-1.4 1-2.3 2.3-2.3h3.4c.8 2 2.3 3 4.3 3.4l6 1.3c2.2.5 3.5 2 3.5 3.8v1.3H2.5z" fill="#ef4c3c" stroke="#2b2f3a" stroke-width="1.4" stroke-linejoin="round"/><path d="M2.5 17h19v1.4c0 .9-.7 1.6-1.6 1.6H4.1c-.9 0-1.6-.7-1.6-1.6z" fill="#f4f1ec" stroke="#2b2f3a" stroke-width="1.4" stroke-linejoin="round"/><path d="M9.6 10.3l1-1.6M12 11.1l1-1.6M14.4 11.7l.9-1.5" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><path d="M3 12.5h3" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".7"/></svg>',
  rng:'<svg viewBox="0 0 24 24"><path d="M4.5 6.5C9 1.8 17.5 2.4 19 5s2.2 10-2.5 14.5" fill="none" stroke="#2b2f3a" stroke-width="3.6" stroke-linecap="round"/><path d="M4.5 6.5C9 1.8 17.5 2.4 19 5s2.2 10-2.5 14.5" fill="none" stroke="#a8692c" stroke-width="2" stroke-linecap="round"/><path d="M4.5 6.5l12 13" stroke="#e6dccb" stroke-width=".9"/><path d="M4 20 20.5 3.5" stroke="#2b2f3a" stroke-width="2.8" stroke-linecap="round"/><path d="M4 20 20.5 3.5" stroke="#e6dccb" stroke-width="1.2" stroke-linecap="round"/><path d="M22 2l-1.2 4.8-3.6-3.6z" fill="#cfd6e6" stroke="#2b2f3a" stroke-width="1" stroke-linejoin="round"/><path d="M6.2 17.8 3 18.6l-1 3.4 3.4-1 .8-3.2z" fill="#e2473a" stroke="#2b2f3a" stroke-width="1" stroke-linejoin="round"/></svg>'};
-function detail(id){
- const c=C_[id],o=S.owned[id],inDeck=VD().includes(id),p=parts(id),P=pw(c),P0=pw(c,0),hp=curHp(c),atk=curAtk(c),art=ART[`${c.g}-${c.race}-${c.el}`];
+function detail(id,pick=false){ // pick: SS 선택권에서 미리보기
+ const c=C_[id],o=S.owned[id]||{n:0,g:0,aw:0,tr:0,tc:0},inDeck=VD().includes(id),p=parts(id),P=pw(c),P0=pw(c,0),hp=curHp(c),atk=curAtk(c),art=ART[`${c.g}-${c.race}-${c.el}`];
  const aw=o.aw||0,st=[0,1,2,3,4].map(k=>`<i class="${k<aw?'on':''}">★</i>`).join('');
  modal(`<div class="dlg"><div class="dlg-top"><div class="ccard g-${c.g}" style="--elc:${EL[c.el].c};--eld:${EL[c.el].d}">
   <div class="cc-top">${icon(ELICON[c.el],'el')}<div class="cc-nm"><b>${c.n}</b><div class="cc-st">${st}</div></div>${gb(c.g)}<span class="cc-pw"><small>전투력</small><b>${fmt(P)}</b><em>(+${fmt(P-P0)})</em></span>${icon(CLSICON[c.cls],'cls')}</div>
   <div class="cc-art${art?' holo':''}" style="background-image:${art?svgURL(art):`url(${portrait(c)})`}">${art&&c.g==='SS'?'<i class="hl"></i><i class="sp"><b></b><b></b><b></b><b></b><b></b></i>':''}</div>
   <div class="cc-line"><span>${SICO.hp}<b>${fmt(hp)}</b><em>(+${fmt(hp-c.hp)})</em></span><span>${SICO.atk}<b>${fmt(atk)}</b><em>(+${fmt(atk-c.atk)})</em></span><span>${SICO.mob}<b>${c.mob}</b></span><span>${SICO.rng}<b>${c.rng}</b></span></div>
-  <div class="cc-sub">${EL[c.el].n} · ${CLS[c.cls].n} · 종족 ${RACEN[c.race]} · 보유 ${o.n}장 · 여분 ${o.n-1}장</div>
+  <div class="cc-sub">${EL[c.el].n} · ${CLS[c.cls].n} · 종족 ${RACEN[c.race]} · 보유 ${o.n}장${o.n?` · 여분 ${o.n-1}장`:''}</div>
  </div></div>
  <div class="dlg-mid"><div class="cc-box">${skills(c,atk).map(([t,v,d])=>`<div class="sk"><div class="skh"><b>${t}</b><b>${v}</b></div><p>${d}</p></div>`).join('')}</div>
  <div class="cc-box"><div class="sk"><div class="skh"><b>초절강화</b><b style="font-size:11px;opacity:.8">${hasCmd(c)?'지휘관일 때 적용':''}</b></div><p>${hasCmd(c)?cmdText(c).join('<br>'):'초절강화가 없어요. (S·SS급만 보유)'}</p></div></div>
@@ -988,7 +982,7 @@ function detail(id){
   <div class="up"><span>각성</span><span>${aw}성 <em>(max 5성)</em></span><span>+${pct(p.aw)}</span></div>
   ${c.g==='SS'?`<div class="up"><span>초월</span><span>${aw?'가능':'<em>각성 1회 이상 필요</em>'}</span><span>+${pct(p.tc)}</span></div>`:''}
   <p class="muted" style="margin:6px 0 0;font-size:12px">강화는 '강화' 메뉴에서 할 수 있어요.</p></div></div>
- <div class="row dlg-foot">${inDeck&&VD()[0]!==id?`<button class="gold-btn" data-act="setcmd" data-v="${id}">지휘관 지정</button>`:''}<button class="${inDeck?'':'hot-btn'}" data-act="deck" data-v="${id}">${inDeck?'덱에서 빼기':'덱에 넣기'}</button><button data-act="close">닫기</button></div></div>`);
+ <div class="row dlg-foot">${pick?`<button class="hot-btn" data-act="selgo" data-v="${id}">선택</button><button data-act="selpick">뒤로</button>`:`${inDeck&&VD()[0]!==id?`<button class="gold-btn" data-act="setcmd" data-v="${id}">지휘관 지정</button>`:''}<button class="${inDeck?'':'hot-btn'}" data-act="deck" data-v="${id}">${inDeck?'덱에서 빼기':'덱에 넣기'}</button><button data-act="close">닫기</button>`}</div></div>`);
 }
 function matchup(el){return({water:'불에게 1.5배 · 어둠에게 1.25배',fire:'풀에게 1.5배 · 어둠에게 1.25배',grass:'물에게 1.5배 · 어둠에게 1.25배',light:'물·불·풀에게 1.25배 · 어둠에게 1.95배 받음',dark:'빛에게 1.95배 · 물·불·풀에게 1.25배 받음'})[el]}
 
@@ -1280,11 +1274,8 @@ function vSet(){
 const HELP=[
  ['지휘관 · 초절강화',`<p>속성 사이의 상성은 없어요. 대신 덱 맨 앞(깃발) 자리가 <b>지휘관</b> 자리이고, S·SS급 지휘관의 <b>초절강화</b>가 덱 전체에 적용돼요. 지휘관과 같은 속성이거나 같은 종족인 아군이 강화돼요(둘 다 같아도 한 번만). 캐릭터 창의 [지휘관 지정]으로 바꿀 수 있어요.</p>
   <table class="mt"><tr><th>지휘관</th><th>같은 속성·종족 SS급</th><th>같은 속성·종족 S급 이하</th></tr><tr><td>SS급</td><td>체력·공격력 +20%</td><td>+10%</td></tr><tr><td>S급</td><td>+10%</td><td>+5%</td></tr></table>
-  <p><b>추가 효과</b> 방패병·보병·서포터 지휘관은 속성에 따라 추가 효과가 있고, 속성과 상관없이 모든 아군에게 적용돼요(S급 지휘관은 절반).</p>
-  <table class="mt"><tr><th>속성</th><th>방패병 (받는 피해)</th><th>보병 (주는 피해)</th></tr>
-  <tr><td>${ed('light')} 빛</td><td colspan="2">아군 체력 50% 이상일 때 25%</td></tr><tr><td>${ed('dark')} 어둠</td><td colspan="2">아군 체력 50% 이하일 때 25%</td></tr><tr><td>${ed('fire')} 불</td><td colspan="2">항상 12.5%</td></tr><tr><td>${ed('water')} 물</td><td colspan="2">아군 체력 25% 이하일 때 50%</td></tr><tr><td>${ed('grass')} 풀</td><td colspan="2">아군 체력 75% 이상일 때 50%</td></tr></table>
-  <table class="mt"><tr><th>속성</th><th>서포터 (주는 피해 증가)</th></tr>
-  <tr><td>${ed('light')} 빛</td><td>주위 2칸 내 아군이 있으면 20%</td></tr><tr><td>${ed('dark')} 어둠</td><td>주위 2칸 내 아군이 없으면 30%</td></tr><tr><td>${ed('fire')} 불</td><td>주위 3칸 내 적 1명당 15%</td></tr><tr><td>${ed('water')} 물</td><td>주위 5칸 내 (적 수 - 아군 수) × 20%</td></tr><tr><td>${ed('grass')} 풀</td><td>주위 5칸 내 (아군 수 - 적 수) × 20%</td></tr></table>`],
+  <p><b>추가 효과</b> 아래 SS급 지휘관만 추가 효과가 있고, 속성과 상관없이 모든 아군에게 적용돼요. S급 지휘관은 추가 효과가 없어요.</p>
+  <table class="mt"><tr><th>지휘관</th><th>추가 효과</th></tr>${Object.keys(CMDX).map(k=>{const [e,r]=k.split('-');return `<tr><td>${ed(e)} ${EL[e].n} ${RACEN[r]}</td><td>${CMDX[k].t}</td></tr>`}).join('')}</table>`],
  ['등급 · 병종',`<p>등급은 C → B → A → S → SS 순이고, 한 등급 오를 때마다 기본 체력·공격력이 1.18배가 돼요(C 1 · B 1.18 · A 1.39 · S 1.64 · SS 1.94). 각성을 끝까지 한 A급(1.39×1.5=2.09)이 각성 안 한 SS급(1.94)보다 조금 강해요.</p>
   <table class="mt"><tr><th>병종</th><th>체력/공격 (C급)</th><th>이동/사거리</th></tr>${CLSK.map(k=>`<tr><td>${CLS[k].n}</td><td>${CLS[k].hp} / ${CLS[k].atk}</td><td>${CLS[k].mob} / ${CLS[k].rng}</td></tr>`).join('')}</table>
   ${CLSK.map(k=>`<p><b>${CLS[k].n}</b> ${CLS[k].d}</p>`).join('')}
@@ -1579,12 +1570,12 @@ const splashDm=(a,t)=>splashOf(a,t).reduce((s,o)=>s+Math.min(o.hp,Math.max(1,Mat
 // 반격: 수비 중인 대상이 근접 공격(보병·기병·방패병 선제공격·은신 풀린 암살자)을 받으면, 방패병이 사거리와 상관없이 공격력 100%(기병 150%)
 // 수비받는 대상(방패병이 고른 아군)을 치면, 은신한 암살자의 공격이 아니면 방패병이 대신 맞음(피해는 방패병 기준으로 계산, 거리는 원래 노린 대상까지)
 // 반격은 근접 공격(보병·기병·방패병·은신 풀린 암살자)일 때만, 방패병이 살아 있으면
-function predict(a,t,fx=a.x,fy=a.y,mv=0){const s=defOf(t),cover=s&&s!==t&&!(a.c.cls==='asn'&&a.stealth)&&a.c.cls!=='mag',v=cover?s:t;
+function predict(a,t,fx=a.x,fy=a.y,mv=0){const s=defOf(t),cover=s&&s!==t&&!(a.c.cls==='asn'&&a.stealth)&&a.c.cls!=='mag'&&!(a.c.cls==='arc'&&xOf(a.side)==='water-griffin'),v=cover?s:t;
  const dm=rawDmg(a,v,dist(fx,fy,t.x,t.y),mv,fx,fy),ok=s&&isMeleeAtk(a)&&!(v===s&&s.hp<=dm);return{def:v,cover,dm,cnt:ok?cntDmg(s,a):0,sh:ok?s:null}}
 function flash(t){const el=document.getElementById('u-'+t.id);if(!el)return;el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit')}
 function popAt(t,text,cls){const e=document.createElement('div');e.className='pop '+(cls||'');e.textContent=text;e.style.left=(t.x+.5)*100/BW+'%';e.style.top=t.y*100/BH+'%';document.querySelector('.units')?.appendChild(e);setTimeout(()=>e.remove(),1100)}
 function doAttack(a,t,mv=0){
- const r=predict(a,t,a.x,a.y,mv),v=r.def,sup=mult(a.c.el,v.c.el,boostOf(a))>1,amb=a.c.cls==='asn'&&a.stealth&&defOf(t),bf=a.buff;
+ const r=predict(a,t,a.x,a.y,mv),v=r.def,sup=mult(a.c.el,v.c.el,boostOf(a))>1,amb=((a.c.cls==='asn'&&a.stealth)||(a.c.cls==='arc'&&xOf(a.side)==='water-griffin'))&&defOf(t),bf=a.buff;
  v.hp=Math.max(0,v.hp-r.dm);sfx(sup?'crit':'atk');
  popAt(v,(r.cover?'수비 ':'')+(sup?'상성 ':'')+'-'+r.dm,sup?'sup':'');flash(v);
  let log=`${a.c.n} → ${t.c.n}`+(r.cover?` · ${v.c.n}이(가) 대신 맞음`:'')+` -${r.dm}`+(amb?' (수비 무시)':'')+(bf?' (버프)':'')+(v.hp<=0?` · ${v.c.n} 쓰러짐`:'');
@@ -1596,8 +1587,8 @@ function doAttack(a,t,mv=0){
 // 궁병 후퇴사격: 공격 후 뒤쪽(아군은 아래, 적은 위)으로 최대 2칸, 막히면 그 앞에서 멈춤
 function retreat(u){const dy=u.side==='p'?1:-1;let n=0;while(n<2){const ny=u.y+dy;if(!inB(u.x,ny)||at(u.x,ny))break;u.y=ny;n++}return n}
 // 서포터
-const healAmt=h=>Math.floor((h.atk+(h.buff||0))*0.8*mvMul(h)+1e-9);
-const buffAmt=h=>Math.floor((h.atk+(h.buff||0))*0.7*mvMul(h)+1e-9); // 서포터 자신의 버프도 버프량에 반영(그 뒤 서포터 버프는 해제)
+const healAmt=h=>Math.floor((h.atk+(h.buff||0))*0.8*supMul(h)+1e-9);
+const buffAmt=h=>Math.floor((h.atk+(h.buff||0))*0.7*supMul(h)+1e-9); // 서포터 자신의 버프도 버프량에 반영(그 뒤 서포터 버프는 해제)
 function doHeal(h,t){const v=Math.min(healAmt(h),t.max-t.hp);t.hp+=v;h.buff=0;popAt(t,'+'+v,'heal');sfx('gacha');return `${h.c.n} → ${t.c.n} 치료 +${v}`}
 function doBuff(h,t){const v=buffAmt(h);h.buff=0;t.buff=v;popAt(t,'공격 +'+t.buff,'sup');sfx('gacha');return `${h.c.n} → ${t===h?'자신':t.c.n} 버프 (공격력 +${t.buff})`}
 function doDefend(s,t){s.def=t.id;s.defMv=s.lm||0;popAt(t,'수비','sup');sfx('move');return `${s.c.n} 수비 → ${t===s?'자신':t.c.n+' · 자신'}`}
@@ -1946,10 +1937,13 @@ const ACT={
  doreroll:()=>{const code=S.code;S=clean({...fresh(),code});S.code=code;save();doPush();closeModal();tab='farm';render();intro()},
  patch:()=>showPatch(false),
  patchhide:()=>{S.patchHide=PATCH_V;save();pendingPatch=false;closeModal();toast('이 버전의 패치노트는 다시 띄우지 않아요')},
- coupon:()=>modal(`<h2>쿠폰</h2><p class="muted" style="margin-top:-4px">쿠폰 코드를 입력하세요.</p><input id="cpin" maxlength="20" placeholder="쿠폰 코드" autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="row" style="margin-top:10px"><button class="hot-btn" data-act="usecoupon">사용하기</button><button data-act="close">닫기</button></div>`),
+ coupon:()=>modal(`<h2>쿠폰</h2><p class="muted" style="margin-top:-4px">쿠폰 코드를 입력하세요.</p><input id="cpin" maxlength="20" placeholder="쿠폰 코드" autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="row" style="margin-top:10px"><button class="hot-btn" data-act="usecoupon">사용하기</button><button data-act="close">닫기</button></div>${S.sel?`<button class="gold-btn" style="width:100%;margin-top:8px" data-act="selpick">SS 선택권 사용 (${S.sel}장)</button>`:''}`),
+ selpick:()=>selPick(),
+ selview:v=>{if(S.sel&&SEL_IDS().includes(C_[v]))detail(v,true)},
+ selgo:v=>{const c=C_[v];if(!S.sel||!c||!SEL_IDS().includes(c))return closeModal();S.sel--;const nw=addCard(v);fillDeck();save();render();sfx('fanfare');toast(`${c.n}을(를) 받았어요${nw?'':' (여분 +1)'}`);if(S.sel)selPick();else closeModal()},
  usecoupon:()=>{const v=($('#cpin')?.value||'').trim().toUpperCase();if(!v)return toast('쿠폰 코드를 입력해주세요');if(!Object.hasOwn(COUPONS,v))return toast('없는 쿠폰 코드예요');if(S.coupons.includes(v))return toast('이미 사용한 쿠폰이에요');S.coupons.push(v);
   if(v===MASTER){let k=0;CH.forEach(c=>{if(!S.owned[c.id]){S.owned[c.id]={n:1,g:0,aw:0,tr:0,tc:0};k++}});S.gold+=10000000;S.unlockAll=true;fillDeck();save();closeModal();render();sfx('fanfare');return toast(`마스터 코드! 캐릭터 ${k}명 추가 · 1,000만G · 보스전·시련의 탑 전부 개방`)}
-  const R=COUPONS[v];S.tickets+=R.t;S.gold+=R.g;save();closeModal();render();toast(`쿠폰 사용! ${[R.t?`뽑기권 ${fmt(R.t)}장`:'',R.g?`${fmt(R.g)}G`:''].filter(Boolean).join(' · ')}을 받았어요`)},
+  const R=COUPONS[v];if(R.sel){S.sel+=R.sel;save();render();return selPick()}S.tickets+=R.t;S.gold+=R.g;save();closeModal();render();toast(`쿠폰 사용! ${[R.t?`뽑기권 ${fmt(R.t)}장`:'',R.g?`${fmt(R.g)}G`:''].filter(Boolean).join(' · ')}을 받았어요`)},
  snd:v=>{S.snd[v]=!S.snd[v];save();applyVol();render()},
  backup:()=>backupModal(),
  gstat:()=>{const g=S.gst,pc=k=>g.n?(g[k]/g.n*100).toFixed(1)+'%':'0%';
@@ -1998,6 +1992,11 @@ function codeCloud(){return `<h2>접속 코드</h2><p class="muted" style="margi
 function codeLocal(){return `<h2>저장 안내</h2><div class="warn"><b>이 기기에만 저장돼요</b><p style="margin:6px 0 0;color:#ffd5dc;font-size:13px">${WARN}</p></div>
   ${DB?`<h3>접속 코드가 있다면</h3><p class="muted" style="margin-top:-4px">게임 관리자가 클라우드 저장용 코드를 받은 경우에만 쓸 수 있어요.</p>${loadBox()}`:''}
   <button style="width:100%;margin-top:10px" data-act="close">확인</button>`}
+// SS 선택권: 초절강화 추가 효과가 있는 SS급 7명 중 1명 선택
+const SEL_IDS=()=>Object.keys(CMDX).map(k=>{const [e,r]=k.split('-');return CH.find(c=>c.g==='SS'&&c.el===e&&c.race===r)}).filter(Boolean);
+function selPick(){if(!S.sel)return closeModal();modal(`<h2>SS 선택권${S.sel>1?` ×${S.sel}`:''}</h2><p class="muted" style="margin-top:-4px">캐릭터를 눌러 상세 정보를 확인하고 1명을 선택하세요. 이미 가진 캐릭터는 여분 1장으로 들어가요.</p>
+ <div style="display:flex;flex-direction:column;gap:6px">${SEL_IDS().map(c=>`<button class="selrow" data-act="selview" data-v="${c.id}" style="display:flex;align-items:center;gap:8px;text-align:left;padding:6px 8px">${sp(c)}<span style="flex:1;min-width:0"><b>${gb(c.g)} ${ed(c.el)} ${c.n}</b> <span class="muted">${CLS[c.cls].n}${S.owned[c.id]?` · 보유 ${S.owned[c.id].n}`:''}</span><br><span style="font-size:12px">${CMDX[cmdXKey(c)].t}</span></span></button>`).join('')}</div>
+ <button style="width:100%;margin-top:10px" data-act="close">나중에 고르기</button><p class="muted" style="font-size:12px;margin:6px 0 0">나중에 고르면 쿠폰 메뉴에서 다시 열 수 있어요.</p>`)}
 function intro(){modal(`<h2>환영합니다!</h2><p>자동사냥으로 금화를 모으고, 캐릭터를 뽑고 합성하고 강화해서 보스를 물리치세요.</p><div class="card"><b style="color:var(--hot)">시작 선물: 뽑기권 20장</b><p class="muted" style="margin:4px 0 0">뽑은 캐릭터 5명으로 덱을 채우면 자동사냥이 시작돼요.</p></div><p class="muted" style="font-size:12px">${WARN}</p><button class="hot-btn" style="width:100%" data-act="start">새로 시작하기</button><button style="width:100%;margin-top:8px" data-act="code">접속 코드로 이어하기</button><button style="width:100%;margin-top:8px" data-act="backup">백업 코드로 복구하기</button>`)}
 window.claude?.hot?.snapshot?.(()=>S);
 try{navigator.storage?.persist?.()}catch(e){}
