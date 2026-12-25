@@ -201,7 +201,7 @@ h3{font-size:15px;margin:16px 0 8px;color:var(--dim)}
 #battle[hidden]{display:none}
 .bt-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:6px}
 .bt-top button{white-space:nowrap}
-.turn{padding:4px 10px;border-radius:12px;font-weight:700;background:#2a5bd7}
+.turn{padding:4px 10px;border-radius:12px;font-weight:700;background:#2a5bd7;white-space:nowrap;font-size:12px}
 .turn.e{background:#c7334c}
 .bwrap{flex:1;min-height:0;display:grid;place-items:center}
 .board{position:relative;width:300px;height:600px;outline:3px solid #000;border-radius:4px;overflow:hidden;background:linear-gradient(#3a1c2c 0,transparent 20%,transparent 80%,#1c2c4a 100%)}
@@ -245,7 +245,8 @@ h3{font-size:15px;margin:16px 0 8px;color:var(--dim)}
 .info>.row:last-child{flex:none;margin-top:auto!important;padding-top:6px;flex-wrap:nowrap}
 .info .row:last-child button{min-height:40px;padding:8px 10px}
 .info .muted{font-size:12px;line-height:1.35}
-.info{flex:none;height:136px;display:flex;flex-direction:column;padding:8px 10px!important;background:var(--panel);border:2px solid #000;border-radius:10px;overflow:hidden;font-size:13px}
+.info{flex:none;height:136px;display:flex;flex-direction:column;justify-content:flex-start;padding:8px 10px!important;background:var(--panel);border:2px solid #000;border-radius:10px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;font-size:13px}
+.info>*{flex:none}
 .bt-log{font-size:12px;color:var(--dim);height:1.5em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 </style>
 
@@ -731,7 +732,7 @@ function openDeckPop(){const bx=$('#modal .box'),keep=dpShown?bx.scrollTop:0,D=V
 // ---------- 패치노트 (최신이 위) ----------
 // 패치할 때마다 맨 위에 한 항목을 추가하면, 다음 접속 때 패치노트 창이 자동으로 떠요
 const PATCHES=[
- {v:'1.31',t:'2026-12-25 19:20',items:['밸런스 패치: 암살자 은신 공격 225% → 150%, 은신 해제 후 공격 50% → 60%, 이동 5칸 → 4칸','자동전투 개선: 불탈 줄에서 행동을 끝내지 않음 (불길로 쓰러지는 일 없음)']},
+ {v:'1.31',t:'2026-12-25 19:20',items:['편의성 개선: 전투 상단에는 현재 차례만 표시, 자동전투 중에는 아래 정보 칸을 숨기고 설명 문구 정리','밸런스 패치: 암살자 은신 공격 225% → 150%, 은신 해제 후 공격 50% → 60%, 이동 5칸 → 4칸','자동전투 개선: 불탈 줄에서 행동을 끝내지 않음 (불길로 쓰러지는 일 없음)']},
  {v:'1.30',t:'2026-12-25 16:00',items:['편의성 개선: 행동이 끝난 캐릭터는 캐릭터만 회색으로 표시하고 체력바 색(아군 초록 · 적군 빨강)은 그대로 유지','기능 추가: 전투 규칙 변경 — 한 차례에 3명 → 살아 있는 캐릭터 전원이 한 번씩 행동','기능 추가: 불타는 전장 — 각 진영의 4번째 차례부터 차례가 끝날 때마다 그 진영의 뒷줄이 1줄씩 불타 사라짐 (진영마다 최대 3줄, 그 줄에 있던 캐릭터는 즉사). 기존 50차례 이후 축소 규칙은 삭제','자동전투 개선: 병종별 고정 행동을 없애고, 매 차례 전원의 행동과 순서를 미리 시뮬레이션해 적의 반격까지 고려한 가장 유리한 수를 선택 (적도 같은 방식)']},
  {v:'1.29',t:'2026-12-25 01:20',items:['자동전투 개선: 공격할 딜러는 적 딜러에게 가장 큰 피해를 줄 수 있는 캐릭터를 우선 선택 (적 딜러에게 닿지 않으면 방패병에게 가장 큰 피해를 주는 캐릭터)','자동전투 개선: 원거리 유닛이 있으면 보병은 가장 앞선 원거리의 대각선 1칸 앞 길목을 지키며 진형 전체가 함께 전진 (보병은 진형 밖으로 뛰쳐나가 공격하지 않음)','자동전투 개선: 서포터는 이번 차례에 공격할 수 있는 아군에게만 버프','자동전투 개선: 약점이 생긴 적을 보병이 가장 먼저 공격','버그 수정: 도발에 걸린 기병·암살자가 공격 후 이동으로 빠져나가던 문제 수정','밸런스 패치: SS급 풀 용 초절강화 추가 효과 추가 — 아군 궁병에게 분쇄 (방패병에게 주는 피해 50% 증가)','밸런스 패치: SS급 물 곰 초절강화 추가 효과 추가 — 아군 기병에게 평정심 (도발 무시) · 기병이 주는 피해 10% 증가','밸런스 패치: SS급 불 구미호 초절강화 추가 효과 추가 — 아군 마법사의 범위마법 주변 피해 50% → 100%']},
  {v:'1.28',t:'2026-12-24 15:10',items:['밸런스 패치: 불 호랑이 초절강화 추가 효과 변경 — 아군이 주는 피해 12.5% 증가 → 아군 근접 공격(보병 · 기병 · 방패병 · 암살자) 피해 15% 증가','밸런스 패치: 어둠 곰 초절강화 추가 효과 조정 — 아군이 받는 피해 12.5% → 10% 감소','편의성 개선: 보스전 미리보기에서 적과 내 덱을 얼굴 도트 + 무기 아이콘 카드로 표시, 적 정보는 속성 · 병종 아이콘과 체력 · 공격력만 표시','편의성 개선: 덱 화면 캐릭터 카드 변경 — 세로형 카드, 등급 옆 각성 별, 무기 아이콘(병종)과 얼굴 도트로 표시 (이름 · 전투력 · 개수 표시 삭제)','편의성 개선: 미보유 캐릭터도 눌러서 정보 확인 가능 (일러스트와 이름은 숨김)','편의성 개선: 덱 · 강화 화면 분류 버튼을 ALL · 등급 / ALL · 무기 아이콘 / ALL · 속성 아이콘 / ALL · 종족 아이콘으로 변경','기능 추가: 캐릭터 도트 초상을 종족별 모습으로 변경 (곰 · 토끼 · 구미호 · 호랑이 · 용 · 유니콘 · 그리핀, 속성별 색상) · 전투에서는 무기를 왼손에 든 모습으로 표시','기능 추가: 뽑기에 픽업강화 추가 (SS 전용, 무료, 천장 포함) — 속성만 고르면 그 속성 7명이 50%, 종족만 고르면 그 종족 5명이 40%, 둘 다 고르면 속성·종족이 모두 같은 1명 10% · 속성 또는 종족만 같은 10명 40% · 나머지 24명 50% · 변경은 12시간마다 가능']},
@@ -1760,7 +1761,7 @@ function drawB(){
  const cells=document.querySelectorAll('.cell');cells.forEach(c=>c.className=c.classList.contains('alt')?'cell alt':'cell');
  const wn=(sd)=>B.phase==='battle'&&B.burn[sd]<3&&B.bot-B.top>1&&(B.no>=4||B.no===3&&(B.turn==='e'||sd==='p'));
  for(let y=0;y<BH;y++)for(let x=0;x<BW;x++){const c=cells[y*BW+x];if(y<B.top||y>B.bot){c.classList.add('void','fire');c.style.animationDelay=((x*37+y*53)%9)/10+'s'}else{c.style.animationDelay='';if((y===B.bot&&wn('p'))||(y===B.top&&wn('e')))c.classList.add('warn')}}
- const tb=$('#bturn');const left=B.units.filter(x=>x.side==='p'&&x.hp>0&&!B.acted.has(x.id)).length+B.acted.size;tb.textContent=B.phase==='deploy'?'배치':B.turn==='p'?`내 차례 ${B.no} · ${B.acted.size}/${left}`+(B.burn.p<3&&B.bot-B.top>1?(B.no<4?` · 뒷줄 불길 ${4-B.no}차례 후`:' · 차례가 끝나면 뒷줄이 불타요'):''):'적 차례';tb.className='turn'+(B.turn==='e'?' e':'');
+ const tb=$('#bturn');tb.textContent=B.phase==='deploy'?'배치':B.turn==='p'?`내 차례 ${B.no}`:`적 차례 ${B.no}`;tb.className='turn'+(B.turn==='e'?' e':'');
  $('#blog').textContent=B.log;
  if(B.phase==='battle')for(const o of B.units)if(o.hp>0&&o.c.cls==='inf')for(const [dx,dy] of [[-1,0],[1,0],[0,-1],[0,1]]){const x=o.x+dx,y=o.y+dy;if(x>=0&&x<BW&&y>=B.top&&y<=B.bot)cells[y*BW+x].classList.add('zoc')}
  const u=B.sel;
@@ -1804,11 +1805,11 @@ const stInfo=u=>u.c.cls!=='asn'?'':u.stealth?' · 은신 중':' · 은신 풀림
 const unitLine=u=>`<div class="row">${gb(u.c.g)} ${ed(u.c.el)} <b>${u.c.n}</b> <span class="muted">${CLS[u.c.cls].n} · ${u.side==='p'?'아군':'적군'}${stInfo(u)}${u.buff?` · 버프 +${u.buff}`:''}${defOf(u)?' · 수비받는 중':''}${u.weak?' · 약점(보병에게 받는 피해 1.3배)':''}</span></div>
  <div class="muted" style="margin-top:2px">체력 ${u.hp}/${u.max} · 공격 ${u.atk}${u.buff?`(+${u.buff})`:''} · 이동 ${u.c.mob} · 사거리 ${u.c.rng}</div>`;
 function info(u){
- const box=$('#binfo');
+ const box=$('#binfo');box.style.display=B.auto&&B.phase==='battle'?'none':''; // 자동전투 중엔 정보 칸을 숨김
  // 내 캐릭터를 고른 채 다른 캐릭터를 눌러 보면: 그 캐릭터 정보를 위에 보여주고, 고른 캐릭터의 버튼은 그대로
  if(u&&B.sel&&u!==B.sel&&B.phase==='battle'&&B.turn==='p'&&!B.auto){info(B.sel);box.innerHTML=unitLine(u)+'<hr style="border:0;border-top:1px dashed #fff3;margin:6px 0">'+box.innerHTML;return}
- if(B.phase==='deploy'){box.innerHTML=(u?unitLine(u)+`<div class="muted">${CLS[u.c.cls].d}</div>`:'<span class="muted">아군은 아래 두 줄(노란 칸) 어디에든 둘 수 있어요. 아군끼리 탭하면 자리가 바뀌어요.</span>')+'<div class="row" style="margin-top:8px"><button class="hot-btn" data-act="deployed">전투 시작</button></div>';return}
- if(B.auto&&B.phase==='battle'){box.innerHTML='<span class="muted">자동전투 중이에요. 매 차례 아군 전원의 행동과 순서를 미리 계산해서, 적의 반격까지 고려해 가장 유리한 수를 둬요. 상단 버튼으로 언제든 수동으로 바꿀 수 있어요.</span>';return}
+ if(B.phase==='deploy'){box.innerHTML=(u?unitLine(u):'<span class="muted">아군은 아래 두 줄(노란 칸) 어디에든 둘 수 있어요. 아군끼리 탭하면 자리가 바뀌어요.</span>')+'<div class="row" style="margin-top:8px"><button class="hot-btn" data-act="deployed">전투 시작</button></div>';return}
+ if(B.auto&&B.phase==='battle'){box.innerHTML='';return}
  const mine=u&&u.side==='p'&&B.sel===u;
  let extra='',mb='';
  if(mine&&B.post){extra=`파란 칸을 탭해 최대 ${POSTMV[u.c.cls]}칸 추가 이동할 자리를 고르세요(다시 탭해 바꿀 수 있어요). 추가 이동을 하든 안 하든 [턴 종료]를 눌러야 턴이 끝나요.`}
@@ -1817,8 +1818,8 @@ function info(u){
  else if(mine&&u.c.cls==='cav')extra=`공격 후 ${POSTMV.cav}칸 추가 이동할 수 있어요.`;
  else if(mine&&u.c.cls==='arc')extra='공격하면 자동으로 뒤로 2칸 후퇴해요.';
  const left=Math.min(ACTS,B.units.filter(x=>x.side==='p'&&x.hp>0&&!B.acted.has(x.id)).length+B.acted.size);
- const btns=`<div class="row" style="margin-top:6px">${mb}${B.moved&&!B.post?'<button data-act="undo">이동 취소</button>':''}${mine&&B.turn==='p'?`<button class="hot-btn" data-act="endturn">턴 종료</button>`:''}</div><p class="muted" style="margin:6px 0 0">이번 차례 ${B.acted.size}/${left}턴 · 턴을 모두 쓰면 자동으로 적 차례로 넘어가요</p>`;
- if(!u){box.innerHTML=`<span class="muted">아군을 탭하면 이동 칸(파랑)과 공격 범위가 보여요. 한 차례에 아군 전원이 한 턴씩 써요(캐릭터마다 이동 후 행동). 이동만 하고 끝내려면 [턴 종료]를 누르세요. 이동만 한 상태에서 다른 아군을 고르면 이동이 취소돼요.</span>${btns}`;return}
+ const btns=`<div class="row" style="margin-top:6px">${mb}${B.moved&&!B.post?'<button data-act="undo">이동 취소</button>':''}${mine&&B.turn==='p'?`<button class="hot-btn" data-act="endturn">턴 종료</button>`:''}</div>`;
+ if(!u){box.innerHTML=btns;return}
  box.innerHTML=unitLine(u)+(extra?`<div class="muted">${extra}</div>`:'')+btns;
 }
 const defMode=u=>'';
