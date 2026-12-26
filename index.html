@@ -236,6 +236,7 @@ table.gst{width:100%;border-collapse:collapse;font-size:12px}table.gst th,table.
 .units{position:absolute;inset:0;pointer-events:none}
 .u{position:absolute;width:20%;height:calc(100% / 12);transition:left .25s,top .25s}
 .u i{position:absolute;inset:0 0 17%}
+.u .shb{position:absolute;left:8%;right:8%;bottom:17%;height:5%;min-height:2px;overflow:hidden;background:#0008;border-radius:2px;display:none}.u .shb em{display:block;height:100%;background:#7fdcff}
 .u .hp{position:absolute;left:8%;right:8%;bottom:6%;height:10%;min-height:3px;overflow:hidden;background:#000;border-radius:2px}
 .u .hp em{display:block;height:100%;background:var(--ok);border-radius:2px}
 .u.e .hp em{background:var(--hot)}
@@ -427,7 +428,7 @@ const CLS={
  shd:{n:'방패병',s:'방',hp:1300,atk:290,mob:3,rng:1,d:'이동 후 공격(공격력 60% 선제공격) 또는 수비를 골라요. 수비는 자신과 2칸 안의 아군 한 명을 상대의 다음 차례 동안 지켜요. 지켜 주는 아군이 공격받으면 대신 맞고, 근접 공격이면 반격해요(기병 150% · 보병 70% · 그 외 100%). 은신한 암살자의 암살과 마법사의 범위 공격은 막지 못해요.'},
  arc:{n:'궁병',s:'궁',hp:670,atk:290,mob:3,rng:3,d:'사거리 3칸의 원거리 딜러예요. 한 명에게 공격력 100%의 피해를 주고, 원거리라 방패병의 반격을 받지 않아요. 대신 체력이 약해요.'},
  mag:{n:'마법사',s:'마',hp:650,atk:200,mob:3,rng:3,d:'사거리 3칸의 범위 딜러예요. 대상에게 공격력 100%, 그 주변 1칸(대각선 포함)의 모든 적에게 50%의 피해를 줘요. 범위 공격은 방패병의 수비와 반격을 받지 않아요.'},
- asn:{n:'암살자',s:'암',hp:748,atk:390,mob:4,rng:1,d:'은신한 채 시작해요. 은신 중 첫 공격은 150%이고 방패병의 수비를 무시해요. 은신은 전투당 한 번뿐이고, 풀린 뒤에는 공격이 60%로 약해져요. 공격 후 2칸 더 이동할 수 있어요.'},
+ asn:{n:'암살자',s:'암',hp:748,atk:390,mob:4,rng:1,d:'은신한 채 시작해요. 은신 중 첫 공격은 150%이고 방패병의 수비를 무시해요(상대 지휘관이 물 호랑이면 예외). 은신은 전투당 한 번뿐이고, 풀린 뒤에는 공격이 60%로 약해져요. 공격 후 2칸 더 이동할 수 있어요.'},
  hea:{n:'서포터',s:'서',hp:850,atk:280,mob:3,rng:3,d:'이동 후 세 가지 중 하나: 치료(사거리 안 아군을 공격력 80%만큼, 자신 제외) · 버프(사거리 안 아군이나 자신의 공격력을 서포터 공격력의 70%만큼 올림, 다음 공격까지 유지, 중첩 안 됨) · 공격(공격력 50%).'}};
 const CLSK=['inf','cav','shd','arc','mag','asn','hea'];
 const DEAL=['inf','cav','arc','mag','asn'];
@@ -660,9 +661,9 @@ const stageOpen=(li,i)=>leagueOpen(li)&&(S.unlockAll||(i<35?(i===0||S.clr[li].in
 
 // ---------- 상태 ----------
 const KEY='idle-collect-v2';
-const COUPONS={WELCOME:{t:300,g:50000},WJDDJS57:{t:0,g:0},SSSSS:{t:0,g:0,sel:1}}; // 쿠폰 코드 → 지급 뽑기권 t · 금화 g (계정당 1회, 리세마라 시 다시 사용 가능)
+const COUPONS={WJDDJS57:{t:0,g:0},XMAS:{t:0,g:0,sel:1}}; // 쿠폰 코드 → 지급 뽑기권 t · 금화 g (계정당 1회, 리세마라 시 다시 사용 가능)
 const MASTER='WJDDJS57'; // 마스터 코드: 모든 캐릭터 + 1,000만G + 보스전·시련의 탑 전부 개방
-const fresh=()=>({rv:2,gold:0,tickets:20,owned:{},deck:[],decks:[[],[],[],[],[]],main:0,stage:1,lastTick:Date.now(),clr:[[],[],[],[],[],[]],unlockAll:false,started:false,log:[],code:'',savedAt:0,pS:0,pSS:0,form:{},coupons:[],snd:{bgm:true,sfx:true},lastBackup:0,gym:null,tw:[0,0],bet:100});
+const fresh=()=>({rv:2,gold:0,tickets:300,sel:1,owned:{},deck:[],decks:[[],[],[],[],[]],main:0,stage:1,lastTick:Date.now(),clr:[[],[],[],[],[],[]],unlockAll:false,started:false,log:[],code:'',savedAt:0,pS:0,pSS:0,form:{},coupons:[],snd:{bgm:true,sfx:true},lastBackup:0,gym:null,tw:[0,0],bet:100});
 const CODECH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const newCode=()=>[...Array(6)].map(()=>CODECH[Math.floor(Math.random()*CODECH.length)]).join('');
 // 저장 데이터는 다른 기기에서 올 수 있으므로 형식을 다시 검증
@@ -749,6 +750,7 @@ function openDeckPop(){const bx=$('#modal .box'),keep=dpShown?bx.scrollTop:0,D=V
 // ---------- 패치노트 (최신이 위) ----------
 // 패치할 때마다 맨 위에 한 항목을 추가하면, 다음 접속 때 패치노트 창이 자동으로 떠요
 const PATCHES=[
+ {v:'1.36',t:'2026-12-26 22:00',items:['기능 추가: SS급 빛 그리핀 초절강화 추가 효과 — 집중 공략 (아군 보병이 약점 상태인 적에게 주는 피해 130% → 170%)','기능 추가: SS급 불 토끼 초절강화 추가 효과 — 잔불 (아군 암살자가 은신 공격으로 처치하면 다시 은신, 캐릭터마다 전투당 1회)','기능 추가: SS급 물 호랑이 초절강화 추가 효과 — 철벽 (아군 방패병의 수비가 마법사·은신한 암살자의 공격도 대신 맞음, 암살자의 수비 무시보다 우선)','기능 추가: SS급 어둠 그리핀 초절강화 추가 효과 — 광역 치료 (치료 대상 주변 8칸(대각선 포함) 아군도 치료량의 50% 회복, 넘친 치료량은 보호막으로 전환 · 보호막은 대상 최대 체력의 10%까지)','기능 추가: SS급 풀 유니콘 초절강화 추가 효과 — 아군 방패병의 수비 범위 2칸 → 3칸, 반격 피해 +30%','기능 추가: 처음 시작할 때 뽑기권 300장과 SS 선택권(초절강화 추가 효과가 있는 SS 중 1명) 1장 지급','편의성 개선: 방패병이 마법사 공격을 대신 맞으면 그 공격의 주변 피해에서는 제외','자동전투 개선: 새 초절강화 효과 4종을 AI 계산에 반영']},
  {v:'1.35',t:'2026-12-26 21:20',items:['버그 수정: v1.34의 도박장 통계가 뽑기 통계와 같은 저장 칸을 써서 뽑기 통계가 사라지던 문제 수정 (이제 따로 저장)','기능 추가: 설정 → 백업 · 복구에서 예전 백업 코드로 [뽑기 통계만 복구] (진행 상황은 그대로 두고 통계만 되살림)']},
  {v:'1.34',t:'2026-12-26 17:45',items:['기능 추가: 도박장 누적 수익(마이너스면 손해) 표시와 게임별 통계(판 수 · 건 돈 · 받은 돈 · 수익) 추가 — 이번 업데이트부터 기록']},
  {v:'1.33',t:'2026-12-26 10:20',items:['편의성 개선: 불길 예고(붉은 줄)는 불타는 차례인 2번째 차례부터 표시','기능 추가: 전장 크기 세로 12줄 → 10줄 (위·아래 1줄씩 줄이고 화면에 맞게 확대), 불타는 줄은 진영마다 3줄 → 2줄','버그 수정: 전장 칸 사이·아래쪽에 파란 띠가 보이던 문제 수정','편의성 개선: 전투 화면 위쪽에 가이드 ON/OFF 버튼 추가 — OFF면 미리보기 팝업 없이 바로 공격·치료·수비·버프','밸런스 패치: 마법사 공격력 5% 상향 (190 → 200)','밸런스 패치: 암살자 체력 15% 하향 (880 → 748)']},
@@ -947,7 +949,7 @@ const shdHP=c=>c.g==='SS'&&c.el==='water'?[r=>r<=0.35,0.4,'체력이 35% 이하�
 function takeMul(t){return xOf(t.side)==='dark-bear'?0.9:1}
 function dealMul(a,fx=a.x,fy=a.y){return xOf(a.side)==='fire-tiger'&&{inf:1,cav:1,shd:1,asn:1}[a.c.cls]?1.15:1} // 불 호랑이: 근접 병종(보병·기병·방패병·암살자)의 공격·반격
 // 초절강화 추가 효과 (SS급 지휘관 전용 · 속성+종족 기준, 속성과 관계없이 모든 아군에 적용)
-const CMDX={'light-dragon':{t:'마법공격으로 인한 피해가 30% 증가합니다.'},'dark-fox':{t:'은신이 해제된 암살자가 주는 피해가 100% 증가합니다.'},'water-griffin':{t:'궁병에게 관통(수비 무시) 효과를 부여합니다.'},'light-unicorn':{t:'행동(공격·치료·버프·수비) 직전 이동한 칸 × 5%만큼 주는 피해·치료·버프·반격이 증가합니다.'},'dark-bear':{t:'아군이 받는 피해가 10% 감소합니다.'},'fire-tiger':{t:'아군의 근접 공격(보병 · 기병 · 방패병 · 암살자)으로 인한 피해가 15% 증가합니다.'},'grass-rabbit':{t:'치료와 버프 효과가 40% 증가합니다.'},'fire-fox':{t:'아군 마법사의 범위마법이 주변 적에게도 공격력의 100%만큼 피해를 줍니다.'},'grass-dragon':{t:'아군 궁병에게 분쇄를 부여합니다. (방패병에게 주는 피해 50% 증가)'},'water-bear':{t:'아군 기병에게 평정심(도발 무시)을 부여하고, 기병이 주는 피해가 10% 증가합니다.'}};
+const CMDX={'light-dragon':{t:'마법공격으로 인한 피해가 30% 증가합니다.'},'dark-fox':{t:'은신이 해제된 암살자가 주는 피해가 100% 증가합니다.'},'water-griffin':{t:'궁병에게 관통(수비 무시) 효과를 부여합니다.'},'light-unicorn':{t:'행동(공격·치료·버프·수비) 직전 이동한 칸 × 5%만큼 주는 피해·치료·버프·반격이 증가합니다.'},'dark-bear':{t:'아군이 받는 피해가 10% 감소합니다.'},'fire-tiger':{t:'아군의 근접 공격(보병 · 기병 · 방패병 · 암살자)으로 인한 피해가 15% 증가합니다.'},'grass-rabbit':{t:'치료와 버프 효과가 40% 증가합니다.'},'fire-fox':{t:'아군 마법사의 범위마법이 주변 적에게도 공격력의 100%만큼 피해를 줍니다.'},'grass-dragon':{t:'아군 궁병에게 분쇄를 부여합니다. (방패병에게 주는 피해 50% 증가)'},'water-bear':{t:'아군 기병에게 평정심(도발 무시)을 부여하고, 기병이 주는 피해가 10% 증가합니다.'},'light-griffin':{t:'집중 공략: 아군 보병이 약점 상태인 적에게 주는 피해가 130%에서 170%로 증가합니다.'},'fire-rabbit':{t:'잔불: 아군 암살자가 은신 공격으로 적을 처치하면 다시 은신합니다. (캐릭터마다 전투당 1회)'},'water-tiger':{t:'철벽: 아군 방패병의 수비가 마법사와 은신한 암살자의 공격도 대신 맞아줍니다.'},'dark-griffin':{t:'광역 치료: 아군 서포터가 치료하면 대상 주변 8칸(대각선 포함)의 아군도 치료량의 50%만큼 회복합니다. 최대 체력을 넘는 치료량은 보호막이 되어 다음 피해를 먼저 막아줍니다. (보호막은 대상 최대 체력의 10%까지)'},'grass-unicorn':{t:'아군 방패병의 수비 범위가 2칸에서 3칸으로 넓어지고, 반격 피해가 30% 증가합니다.'}};
 const cmdXKey=c=>c&&c.g==='SS'&&CMDX[`${c.el}-${c.race}`]?`${c.el}-${c.race}`:null;
 const cmdX=c=>{const k=cmdXKey(c);return k?CMDX[k]:null};
 const xOf=side=>cmdXKey(cmdOf(side));
@@ -1065,7 +1067,7 @@ function skills(c,atk){const r=x=>Math.floor(atk*x+1e-9);return({
  cav:[['돌진',`${atk}/${r(1.2)}`,'상대에게 공격력의 100%만큼 피해를 입힙니다. 단, 보병에게는 120%만큼 피해를 입힙니다.<br>방패병의 반격을 150% 받습니다.'],['기동전술','2칸','돌진 후, 2칸 더 이동할 수 있습니다.']],
  arc:[['사격',atk,'3칸 이내의 상대 한 명에게 공격력의 100%만큼 피해를 입힙니다.<br>원거리 공격이라 방패병의 반격을 받지 않습니다.']],
  mag:[['범위마법',`${atk}/${Math.floor(atk*.5+1e-9)}`,'상대 한 명에게 공격력의 100%, 그 주변 1칸(대각선 포함)에 있는 모든 적에게 50%만큼 피해를 입힙니다.<br>범위 공격은 방패병의 수비와 반격을 받지 않습니다.']],
- asn:[['습격',r(.6),'상대에게 공격력의 60%만큼 피해를 입힙니다.'],['암살',r(1.5),'은신 중 공격 시, 수비를 무시하고 상대에게 공격력의 150%만큼 피해를 입힙니다.'],['위장','2칸','습격 또는 암살 후, 2칸 더 이동할 수 있습니다.'],['은신','','전투가 시작되면 은신합니다. 은신은 암살 후 해제되며, 다시 은신하지 않습니다.']],
+ asn:[['습격',r(.6),'상대에게 공격력의 60%만큼 피해를 입힙니다.'],['암살',r(1.5),'은신 중 공격 시, 수비를 무시하고(상대 지휘관 물 호랑이의 철벽 제외) 상대에게 공격력의 150%만큼 피해를 입힙니다.'],['위장','2칸','습격 또는 암살 후, 2칸 더 이동할 수 있습니다.'],['은신','','전투가 시작되면 은신합니다. 은신은 암살 후 해제되며, 다시 은신하지 않습니다.']],
  hea:[['신성공격',r(.5),'상대에게 공격력의 50%만큼 피해를 입힙니다.'],['치유',r(.8),'아군 한명(자신 제외)을 공격력의 80%만큼 치료합니다.'],['버프',r(.7),'아군 한명(자신 포함)에게 공격력의 70%만큼 추가 공격력을 부여합니다. 버프를 받은 대상이 다음 공격(치료 또는 버프)을 하기 전까지 지속되고 중첩은 되지 않습니다.']]
 })[c.cls]}
 const SICO={
@@ -1096,7 +1098,7 @@ function detail(id,pick=false){ // pick: SS 선택권에서 미리보기
 function matchup(el){return({water:'불에게 1.5배 · 어둠에게 1.25배',fire:'풀에게 1.5배 · 어둠에게 1.25배',grass:'물에게 1.5배 · 어둠에게 1.25배',light:'물·불·풀에게 1.25배 · 어둠에게 1.95배 받음',dark:'빛에게 1.95배 · 물·불·풀에게 1.25배 받음'})[el]}
 
 function vGacha(){
- return `<h2>뽑기</h2>
+ return `<h2>뽑기</h2>${S.sel?`<button class="gold-btn" style="width:100%;margin-bottom:10px" data-act="selpick">SS 선택권 사용 (${S.sel}장)</button>`:''}
  <div class="card machine"><div class="muted">보유 뽑기권</div><div class="big">${S.tickets}</div>
  <div class="row" style="margin-top:10px"><button class="hot-btn" data-act="draw" data-v="1" ${S.tickets<1?'disabled':''}>1회 뽑기</button><button class="hot-btn" data-act="draw" data-v="10" ${S.tickets<10?'disabled':''}>10회 뽑기<small class="sub">A급 이상 1장 보장</small></button></div>
  <div class="pitybox">
@@ -1707,37 +1709,41 @@ const BAL={
 };
 const POSTMV={cav:2,asn:2}; // 공격 후 추가 이동
 // t를 수비 중인 방패병(t가 방패병 자신이거나 방패병이 고른 아군이고, 아직 2칸 안에 있을 때)
-function defOf(t){for(const s of B.units)if(s.hp>0&&s.side===t.side&&s.c.cls==='shd'&&s.def&&(s===t||s.def===t.id&&dist(s.x,s.y,t.x,t.y)<=2))return s;return null}
+const defR=s=>xOf(s.side)==='grass-unicorn'?3:2; // 수비 범위 (풀 유니콘 지휘관: 3칸)
+function defOf(t){for(const s of B.units)if(s.hp>0&&s.side===t.side&&s.c.cls==='shd'&&s.def&&(s===t||s.def===t.id&&dist(s.x,s.y,t.x,t.y)<=defR(s)))return s;return null}
 // a가 거리 d에서(이번 턴 이동 mv칸) t를 칠 때의 피해
 const berMul=()=>BAL.berFrom&&typeof B!=='undefined'&&B&&B.no>=BAL.berFrom?1+BAL.berStep*(Math.floor((B.no-BAL.berFrom)/(BAL.berEvery||1))+1):1;
 const JUDGE_AT=30; // 30차례가 끝나면 남은 체력 비율로 판정
-function rawDmg(a,t,d,mv=0,fx=a.x,fy=a.y){const k=a.c.cls;let m=berMul()*(k==='inf'&&t.weak?1.3:1)*mult(a.c.el,t.c.el,boostOf(a))*((BAL.adv[k]||{})[t.c.cls]||1)*dealMul(a,fx,fy)*takeMul(t)*spMul(a,t,mv);
+function rawDmg(a,t,d,mv=0,fx=a.x,fy=a.y){const k=a.c.cls;let m=berMul()*(k==='inf'&&t.weak?(xOf(a.side)==='light-griffin'?1.7:1.3):1)*mult(a.c.el,t.c.el,boostOf(a))*((BAL.adv[k]||{})[t.c.cls]||1)*dealMul(a,fx,fy)*takeMul(t)*spMul(a,t,mv);
  if(k==='shd')m*=BAL.shdAtk;
  else if(k==='asn')m*=a.stealth?BAL.asnSt*(t.c.cls==='arc'||t.c.cls==='mag'?BAL.asnRanged:1):BAL.asnOff;
  else if(k==='hea')m*=BAL.heaAtk;
  return Math.max(1,Math.floor((a.atk+(a.buff||0))*m+1e-9))} // 소수점 버림
-const cntDmg=(s,a)=>Math.max(1,Math.floor((s.atk+(s.buff||0))*berMul()*mult(s.c.el,a.c.el,boostOf(s))*(BAL.cnt[a.c.cls]??1)*dealMul(s)*takeMul(a)*spCnt(s)+1e-9));
+const cntDmg=(s,a)=>Math.max(1,Math.floor((s.atk+(s.buff||0))*berMul()*mult(s.c.el,a.c.el,boostOf(s))*(BAL.cnt[a.c.cls]??1)*dealMul(s)*takeMul(a)*spCnt(s)*(xOf(s.side)==='grass-unicorn'?1.3:1)+1e-9)); // 풀 유니콘 지휘관: 반격 +30%
 // 마법사 범위: 대상 주변 1칸(대각선 포함)에 있는 다른 적
-const splashOf=(a,t)=>a.c.cls!=='mag'?[]:B.units.filter(o=>o!==t&&o.hp>0&&o.side===t.side&&Math.abs(o.x-t.x)<=1&&Math.abs(o.y-t.y)<=1);
+const splashOf=(a,t)=>{if(a.c.cls!=='mag')return [];const s=defOf(t),cv=coverOk(a,t,s)?s:null;return B.units.filter(o=>o!==t&&o!==cv&&o.hp>0&&o.side===t.side&&Math.abs(o.x-t.x)<=1&&Math.abs(o.y-t.y)<=1)}; // 대신 맞은 방패병은 주변 피해 제외
 const splashMul=a=>xOf(a.side)==='fire-fox'?1:BAL.magSplash; // 불 구미호 지휘관: 범위마법 주변 피해 100%
 const splashDm=(a,t)=>splashOf(a,t).reduce((s,o)=>s+Math.min(o.hp,Math.max(1,Math.floor(rawDmg(a,o,1)*splashMul(a)+1e-9))),0);
 // 반격: 수비 중인 대상이 근접 공격(보병·기병·방패병 선제공격·은신 풀린 암살자)을 받으면, 방패병이 사거리와 상관없이 공격력 100%(기병 150%)
 // 수비받는 대상(방패병이 고른 아군)을 치면, 은신한 암살자의 공격이 아니면 방패병이 대신 맞음(피해는 방패병 기준으로 계산, 거리는 원래 노린 대상까지)
 // 반격은 근접 공격(보병·기병·방패병·은신 풀린 암살자)일 때만, 방패병이 살아 있으면
-function predict(a,t,fx=a.x,fy=a.y,mv=0){const s=defOf(t),cover=s&&s!==t&&!(a.c.cls==='asn'&&a.stealth)&&a.c.cls!=='mag'&&!(a.c.cls==='arc'&&xOf(a.side)==='water-griffin'),v=cover?s:t;
- const dm=rawDmg(a,v,dist(fx,fy,t.x,t.y),mv,fx,fy),ok=s&&isMeleeAtk(a)&&!(v===s&&s.hp<=dm);return{def:v,cover,dm,cnt:ok?cntDmg(s,a):0,sh:ok?s:null}}
+// 수비 중인 방패병이 대신 맞는지: 관통(물 그리핀 궁병)은 무시 / 마법·은신 공격은 원래 못 막지만 철벽(물 호랑이 지휘관)이면 막음 — 지휘관 효과가 병종 기본 규칙보다 우선
+const coverOk=(a,t,s)=>!!s&&s!==t&&!(a.c.cls==='arc'&&xOf(a.side)==='water-griffin')&&(xOf(t.side)==='water-tiger'||(!(a.c.cls==='asn'&&a.stealth)&&a.c.cls!=='mag'));
+function predict(a,t,fx=a.x,fy=a.y,mv=0){const s=defOf(t),cover=coverOk(a,t,s),v=cover?s:t;
+ const dm=rawDmg(a,v,dist(fx,fy,t.x,t.y),mv,fx,fy),ok=s&&isMeleeAtk(a)&&!(v===s&&s.hp+(s.shield||0)<=dm);return{def:v,cover,dm,cnt:ok?cntDmg(s,a):0,sh:ok?s:null}}
 function flash(t){if(SIM)return;const el=document.getElementById('u-'+t.id);if(!el)return;el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit')}
 function popAt(t,text,cls){if(SIM)return;const e=document.createElement('div');e.className='pop '+(cls||'');e.textContent=text;e.style.left=(t.x+.5)*100/BW+'%';e.style.top=t.y*100/BH+'%';document.querySelector('.units')?.appendChild(e);setTimeout(()=>e.remove(),1100)}
 function doAttack(a,t,mv=0){
  const tn=t.c.cls==='inf'&&zocAt(a,a.x,a.y,a.px??a.x,a.py??a.y)&&dist(a.x,a.y,t.x,t.y)===1; // 도발에 걸려 보병을 공격 → 약점
- const r=predict(a,t,a.x,a.y,mv),v=r.def,sup=mult(a.c.el,v.c.el,boostOf(a))>1,amb=((a.c.cls==='asn'&&a.stealth)||(a.c.cls==='arc'&&xOf(a.side)==='water-griffin'))&&defOf(t),bf=a.buff;
- v.hp=Math.max(0,v.hp-r.dm);sfx(sup?'crit':'atk');
- popAt(v,(r.cover?'수비 ':'')+(sup?'상성 ':'')+'-'+r.dm,sup?'sup':'');flash(v);
+ const r=predict(a,t,a.x,a.y,mv),v=r.def,sup=mult(a.c.el,v.c.el,boostOf(a))>1,amb=((a.c.cls==='asn'&&a.stealth&&xOf(t.side)!=='water-tiger')||(a.c.cls==='arc'&&xOf(a.side)==='water-griffin'))&&defOf(t)&&!r.cover,bf=a.buff,ws=a.c.cls==='asn'&&a.stealth;
+ const absb=hurt(v,r.dm);sfx(sup?'crit':'atk');
+ popAt(v,(r.cover?'수비 ':'')+(sup?'상성 ':'')+'-'+r.dm+(absb?` (보호막 ${absb})`:''),sup?'sup':'');flash(v);
  let log=`${a.c.n} → ${t.c.n}`+(r.cover?` · ${v.c.n}이(가) 대신 맞음`:'')+` -${r.dm}`+(amb?' (수비 무시)':'')+(bf?' (버프)':'')+(v.hp<=0?` · ${v.c.n} 쓰러짐`:'');
  a.buff=0;
- if(r.cnt){const s=r.sh;a.hp=Math.max(0,a.hp-r.cnt);s.buff=0;if(!SIM)setTimeout(()=>{popAt(a,'반격 -'+r.cnt,'cnt');flash(a)},280);log+=` · ${s.c.n} 반격 -${r.cnt}`+(a.hp<=0?` · ${a.c.n} 쓰러짐`:'')}
- if(a.c.cls==='mag'){for(const o of splashOf(a,t)){const dm=Math.max(1,Math.floor(rawDmg(a,o,1)*splashMul(a)+1e-9));o.hp=Math.max(0,o.hp-dm);popAt(o,'범위 -'+dm,'');flash(o);log+=` · ${o.c.n} -${dm}`+(o.hp<=0?' 쓰러짐':'')}}
+ if(r.cnt){const s=r.sh;hurt(a,r.cnt);s.buff=0;if(!SIM)setTimeout(()=>{popAt(a,'반격 -'+r.cnt,'cnt');flash(a)},280);log+=` · ${s.c.n} 반격 -${r.cnt}`+(a.hp<=0?` · ${a.c.n} 쓰러짐`:'')}
+ if(a.c.cls==='mag'){for(const o of splashOf(a,t)){const dm=Math.max(1,Math.floor(rawDmg(a,o,1)*splashMul(a)+1e-9));hurt(o,dm);popAt(o,'범위 -'+dm,'');flash(o);log+=` · ${o.c.n} -${dm}`+(o.hp<=0?' 쓰러짐':'')}}
  if(a.c.cls==='asn'&&a.stealth){a.stealth=false;a.stOff=B.no;log+=' · 은신 풀림'}
+ if(ws&&v.hp<=0&&a.hp>0&&!a.rst&&xOf(a.side)==='fire-rabbit'){a.stealth=true;a.rst=true;if(!SIM)setTimeout(()=>popAt(a,'다시 은신','heal'),420);log+=' · 잔불: 다시 은신'} // 불 토끼 지휘관: 은신 공격으로 처치하면 다시 은신 (캐릭터마다 1회)
  if(tn&&a.hp>0&&!a.weak){a.weak=true;if(!SIM)setTimeout(()=>popAt(a,'약점','cnt'),420);log+=` · ${a.c.n} 약점`}
  return log}
 // 궁병 후퇴사격: 공격 후 뒤쪽(아군은 아래, 적은 위)으로 최대 2칸, 막히면 그 앞에서 멈춤
@@ -1745,7 +1751,17 @@ function retreat(u){const dy=u.side==='p'?1:-1;let n=0;while(n<2){const ny=u.y+d
 // 서포터
 const healAmt=h=>Math.floor((h.atk+(h.buff||0))*0.8*supMul(h)+1e-9);
 const buffAmt=h=>Math.floor((h.atk+(h.buff||0))*0.7*supMul(h)+1e-9); // 서포터 자신의 버프도 버프량에 반영(그 뒤 서포터 버프는 해제)
-function doHeal(h,t){const v=Math.min(healAmt(h),t.max-t.hp);t.hp+=v;h.buff=0;popAt(t,'+'+v,'heal');sfx('gacha');return `${h.c.n} → ${t.c.n} 치료 +${v}`}
+// 어둠 그리핀 지휘관: 치료가 대상 주변 8칸(대각선 포함) 아군에게도 50% / 넘친 치료량은 보호막 (대상 최대 체력의 10%까지)
+const DG=h=>xOf(h.side)==='dark-griffin',shCap=o=>Math.floor(o.max*0.1);
+const healRoom=(h,o)=>o.max-o.hp+(DG(h)?Math.max(0,shCap(o)-(o.shield||0)):0); // 받을 수 있는 회복+보호막
+const healSpl=(h,t)=>!DG(h)?[]:B.units.filter(o=>o!==t&&o.hp>0&&o.side===t.side&&healRoom(h,o)>0&&Math.abs(o.x-t.x)<=1&&Math.abs(o.y-t.y)<=1);
+function healGive(h,o,amt){const v=Math.min(amt,o.max-o.hp);o.hp+=v;let sh=0;if(DG(h)){sh=Math.min(amt-v,Math.max(0,shCap(o)-(o.shield||0)));o.shield=(o.shield||0)+sh}return[v,sh]}
+const healTxt=([v,sh])=>`+${v}`+(sh?` (보호막 +${sh})`:'');
+function doHeal(h,t){const H=healAmt(h),r=healGive(h,t,H);popAt(t,healTxt(r),'heal');let log=`${h.c.n} → ${t.c.n} 치료 ${healTxt(r)}`;
+ for(const o of healSpl(h,t)){const q=healGive(h,o,Math.floor(H*0.5));if(q[0]||q[1]){popAt(o,healTxt(q),'heal');log+=` · ${o.c.n} ${healTxt(q)}`}}
+ h.buff=0;sfx('gacha');return log}
+// 피해 적용: 보호막이 먼저 흡수
+function hurt(u,dm){const a=Math.min(u.shield||0,dm);if(a)u.shield-=a;u.hp=Math.max(0,u.hp-(dm-a));return a}
 function doBuff(h,t){const v=buffAmt(h);h.buff=0;t.buff=v;popAt(t,'공격 +'+t.buff,'sup');sfx('gacha');return `${h.c.n} → ${t===h?'자신':t.c.n} 버프 (공격력 +${t.buff})`}
 function doDefend(s,t){s.def=t.id;s.defMv=s.lm||0;popAt(t,'수비','sup');sfx('move');return `${s.c.n} 수비 → ${t===s?'자신':t.c.n+' · 자신'}`}
 function moveUnit(u,p){u.px=u.x;u.py=u.y;u.lm=p.d??(Math.abs(p.x-u.x)+Math.abs(p.y-u.y));u.x=p.x;u.y=p.y;if(zocAt(u,u.x,u.y,u.px,u.py))u.tau=true} // tau: 도발에 걸림 → 이번 턴 추가 이동 불가. lm: 이번 행동 직전 이동 칸 수
@@ -1771,7 +1787,7 @@ function startFight(sp){
  const el=$('#battle');el.hidden=false;el.className=sp.floor||'';
  el.innerHTML=`<div class="bt-top"><b></b><span id="bturn" class="turn"></span><span class="row" style="gap:6px"><button id="autob" data-act="auto" style="min-height:32px;padding:4px 10px;font-size:12px">자동 OFF</button><button id="guideb" data-act="guide" class="${S.guideOff?'':'gold-btn'}" style="min-height:32px;padding:4px 10px;font-size:12px">가이드 ${S.guideOff?'OFF':'ON'}</button><button data-act="surrender" style="min-height:32px;padding:4px 10px;font-size:12px">항복</button></span></div>
  <div class="bwrap"><div class="board"><div class="cells">${[...Array(BW*BH)].map((_,k)=>`<button class="cell${(k%BW+Math.floor(k/BW))%2?' alt':''}" data-act="cell" data-v="${k%BW},${Math.floor(k/BW)}" aria-label="칸 ${k%BW+1},${Math.floor(k/BW)+1}"></button>`).join('')}</div>
- <div class="units">${units.map(u=>`<div class="u ${u.side}" id="u-${u.id}"><i class="px" style="background-image:url(${bsprite(u.c)})"></i><span class="ust"></span><span class="hp"><em></em></span></div>`).join('')}</div></div></div>
+ <div class="units">${units.map(u=>`<div class="u ${u.side}" id="u-${u.id}"><i class="px" style="background-image:url(${bsprite(u.c)})"></i><span class="ust"></span><span class="hp"><em></em></span><span class="shb"><em></em></span></div>`).join('')}</div></div></div>
  <div class="bt-log" id="blog"></div><div class="info" id="binfo"></div>`;
  el.querySelector('.bt-top b').textContent=sp.title;
  if(window.ResizeObserver){B.ro=new ResizeObserver(fitBoard);B.ro.observe($('.bwrap'))}fitBoard();drawB();playTrack('battle');
@@ -1783,7 +1799,7 @@ addEventListener('resize',fitBoard);
 const WEAKICO='<svg class="wk" viewBox="0 0 10 10"><path d="M5 .6L9.2 2.2v2.9c0 2.4-1.8 3.9-4.2 4.6C2.6 9 .8 7.5.8 5.1V2.2z" fill="#a9b1c4" stroke="#111" stroke-width=".9"/><path d="M5.6 1.2L4.2 4.1l1.7 1.3L4.5 8.6" fill="none" stroke="#ff3355" stroke-width="1.1"/></svg>';
 function drawB(){
  let moved=false;
- B.units.forEach(u=>{const e=document.getElementById('u-'+u.id),k=u.x+','+u.y;if(e.dataset.p&&e.dataset.p!==k&&u.hp>0)moved=true;e.dataset.p=k;e.style.left=u.x*100/BW+'%';e.style.top=u.y*100/BH+'%';e.querySelector('em').style.width=Math.max(0,u.hp/u.max*100)+'%';e.classList.toggle('dead',u.hp<=0);e.classList.toggle('sel',B.sel===u);e.classList.remove('danger');e.classList.toggle('stl',!!u.stealth);
+ B.units.forEach(u=>{const e=document.getElementById('u-'+u.id),k=u.x+','+u.y;if(e.dataset.p&&e.dataset.p!==k&&u.hp>0)moved=true;e.dataset.p=k;e.style.left=u.x*100/BW+'%';e.style.top=u.y*100/BH+'%';e.querySelector('.hp em').style.width=Math.max(0,u.hp/u.max*100)+'%';{const sb=e.querySelector('.shb');if(sb){sb.style.display=u.shield>0&&u.hp>0?'':'none';sb.firstChild.style.width=Math.min(100,(u.shield||0)/Math.max(1,Math.floor(u.max*0.1))*100)+'%'}}e.classList.toggle('dead',u.hp<=0);e.classList.toggle('sel',B.sel===u);e.classList.remove('danger');e.classList.toggle('stl',!!u.stealth);
   e.querySelector('.ust').innerHTML=u.hp>0?(defOf(u)?'🛡':'')+(u.buff?'🗡':'')+(u.weak?WEAKICO:''):'';
   e.classList.toggle('done',B.phase==='battle'&&(u.side==='p'?B.turn==='p'&&B.acted.has(u.id):B.turn==='e'&&B.eacted?.has(u.id)))});
  if(moved)sfx('move');
@@ -1805,8 +1821,8 @@ function drawB(){
    // 방패병·서포터는 기본이 지원 모드(초록 테두리), [공격]을 고를 때만 빨간 테두리
    // 방패병·서포터: [공격]이 아니면 지원 범위(초록)를 보여주고, 버튼(수비·치료·버프)을 누른 상태일 때만 대상 아군을 강조
    const sup=(u.c.cls==='shd'&&B.mode!=='atk')||(u.c.cls==='hea'&&B.mode!=='atk'),armed=['def','heal','buff'].includes(B.mode);
-   const R=sup&&u.c.cls==='shd'?2:u.c.rng,minD=sup?0:1,ring=sup?'gr':'ar';
-   const okT=t=>armed&&t&&t.side==='p'&&(u.c.cls==='shd'||B.mode==='buff'||(t!==u&&t.hp<t.max));
+   const R=sup&&u.c.cls==='shd'?defR(u):u.c.rng,minD=sup?0:1,ring=sup?'gr':'ar';
+   const okT=t=>armed&&t&&t.side==='p'&&(u.c.cls==='shd'||B.mode==='buff'||(t!==u&&(healRoom(u,t)>0||healSpl(u,t).length)));
    if(mvs.length){const far=new Set();for(const p of mvs)for(let y=B.top;y<=B.bot;y++)for(let x=0;x<BW;x++){const dd=dist(p.x,p.y,x,y);if(dd>=minD&&dd<=R)far.add(x+','+y)}
     far.forEach(k=>{const [x,y]=k.split(',').map(Number);if(inMv.has(k)||(x===u.x&&y===u.y))return;const t=at(x,y);mark(x,y,sup&&okT(t)&&dist(u.x,u.y,x,y)<=R?'ht':!sup&&t&&t.side==='e'&&dist(u.x,u.y,x,y)<=R?'tg':ring)})}
    for(let y=B.top;y<=B.bot;y++)for(let x=0;x<BW;x++){const d=dist(u.x,u.y,x,y),t=at(x,y);if(d<minD||d>R)continue;
@@ -1874,8 +1890,8 @@ function tapCell(x,y){if(B.atkT&&Date.now()-B.atkT<450)return; // 공격 직후 
   const rq=B.moved&&!u&&moveOpts(s).find(p=>p.x===x&&p.y===y);
   if(rq){if(!rq.d){s.x=B.origin.x;s.y=B.origin.y;s.tau=false;B.moved=false;B.mvd=0;s.lm=0;B.log='원래 자리로 돌아왔어요';return drawB()}
    s.x=B.origin.x;s.y=B.origin.y;s.tau=false;moveUnit(s,rq);B.mvd=rq.d;B.log=`${s.c.n} 이동 ${rq.d}칸`;return drawB()}
-  if(s.c.cls==='shd'&&B.mode==='def'&&u&&u.side==='p'&&d<=2)return actPreview('def',s,u,()=>doDefend(s,u));
-  if(s.c.cls==='hea'&&B.mode==='heal'&&u&&u.side==='p'&&u!==s&&u.hp<u.max&&d<=s.c.rng)return actPreview('heal',s,u,()=>doHeal(s,u));
+  if(s.c.cls==='shd'&&B.mode==='def'&&u&&u.side==='p'&&d<=defR(s))return actPreview('def',s,u,()=>doDefend(s,u));
+  if(s.c.cls==='hea'&&B.mode==='heal'&&u&&u.side==='p'&&u!==s&&(healRoom(s,u)>0||healSpl(s,u).length)&&d<=s.c.rng)return actPreview('heal',s,u,()=>doHeal(s,u));
   if(s.c.cls==='hea'&&B.mode==='buff'&&u&&u.side==='p'&&d<=s.c.rng)return actPreview('buff',s,u,()=>doBuff(s,u));
   if(u&&u.side==='e'&&d>=1&&d<=s.c.rng&&tauntBlock(s,s.x,s.y,u,B.moved?B.origin.x:s.x,B.moved?B.origin.y:s.y)){B.log='도발: 이 자리에서는 옆의 보병만 공격할 수 있어요';return drawB()}
   if(u&&u.side==='e'&&d>=1&&d<=s.c.rng)return actPreview('atk',s,u,()=>doAttack(s,u,B.moved?B.mvd:0),s.c.cls==='cav'||s.c.cls==='asn');
@@ -1902,7 +1918,7 @@ function actPreview(kind,s,t,f,post){
   if(r.cover)h+=`<div class="note">수비 중인 ${v.c.n}이(가) ${t.c.n} 대신 맞아요</div>`;
   if(s.c.cls==='mag'){const sp=splashOf(s,t);if(sp.length)h+=`<div class="note">범위마법 주변 피해</div>`+sp.map(o=>pvUnit(o,o.hp-Math.min(o.hp,Math.max(1,Math.floor(rawDmg(s,o,1)*splashMul(s)+1e-9))),'')).join('')}
   h+=`<div class="note" style="margin-top:4px">공격하는 캐릭터</div>`+pvUnit(s,s.hp-Math.min(s.hp,r.cnt),r.cnt?'방패병 반격':'반격 없음')}
- else if(kind==='heal'){const v=Math.min(healAmt(s),t.max-t.hp);h+=`<h3>치료 미리보기</h3>`+pvUnit(t,t.hp+v,'')}
+ else if(kind==='heal'){const H=healAmt(s),pv=(o,a)=>{const v=Math.min(a,o.max-o.hp),sh=DG(s)?Math.min(a-v,Math.max(0,shCap(o)-(o.shield||0))):0;return pvUnit(o,o.hp+v,sh?`보호막 +${sh}`:'')};h+=`<h3>치료 미리보기</h3>`+pv(t,H);const sp=healSpl(s,t);if(sp.length)h+=`<div class="note">광역 치료 (주변 8칸 · 치료량의 50%)</div>`+sp.map(o=>pv(o,Math.floor(H*0.5))).join('')}
  else if(kind==='def'){h+=`<h3>수비 미리보기</h3>`+(t===s?'':pvUnit(t,t.hp,'수비 대상'))+pvUnit(s,s.hp,'방패병')+`<div class="note">다음 적 차례 동안 ${t===s?'자신이':t.c.n+'이(가)'} 공격받으면 방패병이 ${t===s?'':'대신 맞고 '}근접 공격에는 반격해요 (마법사·은신한 암살자의 공격은 대신 맞지 못해요)</div>`}
  else if(kind==='buff'){const b=buffAmt(s);h+=`<h3>버프 미리보기</h3><div><div class="who"><b>${t.c.n}</b><span class="muted">${CLS[t.c.cls].n}</span></div><div class="num" style="text-align:left;font-size:15px">공격력 ${t.atk+(t.buff||0)} → <b style="color:var(--gold)">${t.atk+b}</b> (+${b})</div><div class="note">다음 공격 한 번에 적용돼요${t.buff?` · 지금 걸린 버프(+${t.buff})는 새 버프로 바뀌어요`:''}</div></div>`}
  const nm={atk:'공격',heal:'치료',def:'수비',buff:'버프'}[kind];
@@ -1928,7 +1944,7 @@ const nearOf=(x,y,list)=>list.length?Math.min(...list.map(f=>dist(x,y,f.x,f.y)))
 //  판세 점수 = 내 전력 − 적 전력 (적이 최선으로 반격한 뒤 기준)
 //  전력 = 캐릭터마다 (차례당 줄 수 있는 피해 × 남은 체력 비율) + 체력 자체의 가치
 let SIM=false;
-const SNAPK=['hp','x','y','buff','def','defMv','stealth','stOff','weak','tau','px','py','lm'];
+const SNAPK=['hp','x','y','buff','def','defMv','stealth','stOff','weak','tau','px','py','lm','rst','shield'];
 const snap=()=>B.units.map(u=>SNAPK.map(k=>u[k]));
 const restore=s=>B.units.forEach((u,i)=>{const a=s[i];for(let j=0;j<SNAPK.length;j++)u[SNAPK[j]]=a[j]});
 const AIW={base:0.45,hpv:0.22,appr:0.04,pot:0.25,beam:9,fin:10,cand:9};
@@ -1958,8 +1974,8 @@ function replyFast(side,C,val){const mine=alive(side),used=new Set();
  for(let k=0;k<C.length;k++){let best=null;
   for(const c of C){const e=c.e;if(e.hp<=0||used.has(e))continue;
    for(const t of mine){if(t.hp<=0)continue;const p=c.m[t.y*BW+t.x];if(!p)continue;
-    const r=predict(e,t,p.x,p.y,p.d),v=r.def,g=val(v)-val(v,v.hp-r.dm)-(r.cnt?val(e)-val(e,e.hp-r.cnt):0);if(!best||g>best.g)best={g,e,r}}}
-  if(!best||best.g<=0)break;used.add(best.e);const v=best.r.def;v.hp=Math.max(0,v.hp-best.r.dm);if(best.r.cnt)best.e.hp=Math.max(0,best.e.hp-best.r.cnt)}}
+    const r=predict(e,t,p.x,p.y,p.d),v=r.def,g=val(v)-val(v,v.hp-Math.max(0,r.dm-(v.shield||0)))-(r.cnt?val(e)-val(e,e.hp-r.cnt):0);if(!best||g>best.g)best={g,e,r}}}
+  if(!best||best.g<=0)break;used.add(best.e);const v=best.r.def;hurt(v,best.r.dm);if(best.r.cnt)hurt(best.e,best.r.cnt)}}
 // 적의 반격(정확): 실제 이동 범위·도발·수비·반격·범위마법까지 그대로 시뮬레이션
 function replyExact(side,val){const O=side==='p'?'e':'p',used=new Set();
  for(const e of alive(O)){e.tau=false;e.px=e.x;e.py=e.y;e.lm=0;if(e.c.cls==='shd')e.def=null}
@@ -2009,9 +2025,9 @@ function candOf(u,side,dz){
  const by=y=>burnPend(side)&&y===burnY(side)?1e9:0,dg=p=>dz[p.y*BW+p.x]+by(p.y);
  const pick=(ps,n)=>ps.sort((a,b)=>dg(a)-dg(b)).slice(0,n);
  if(u.c.cls!=='hea'||true)for(const t of foes){const ps=P.filter(p=>{const d=dist(p.x,p.y,t.x,t.y);return d>=1&&d<=u.c.rng&&!tauntBlock(u,p.x,p.y,t)});for(const p of pick(ps,2))out.push({type:'atk',u,p,t})}
- if(u.c.cls==='hea'){for(const t of allies)if(t!==u&&t.hp<t.max){const ps=P.filter(p=>dist(p.x,p.y,t.x,t.y)<=u.c.rng);for(const p of pick(ps,2))out.push({type:'heal',u,p,t})}
+ if(u.c.cls==='hea'){for(const t of allies)if(t!==u&&(healRoom(u,t)>0||healSpl(u,t).length)){const ps=P.filter(p=>dist(p.x,p.y,t.x,t.y)<=u.c.rng);for(const p of pick(ps,2))out.push({type:'heal',u,p,t})}
   for(const t of allies)if(!t.buff&&t.c.cls!=='hea'){const ps=P.filter(p=>dist(p.x,p.y,t.x,t.y)<=u.c.rng);for(const p of pick(ps,1))out.push({type:'buff',u,p,t})}}
- if(u.c.cls==='shd')for(const t of allies){const ps=P.filter(p=>dist(p.x,p.y,t.x,t.y)<=2);for(const p of pick(ps,2))out.push({type:'def',u,p,t})}
+ if(u.c.cls==='shd')for(const t of allies){const ps=P.filter(p=>dist(p.x,p.y,t.x,t.y)<=defR(u));for(const p of pick(ps,2))out.push({type:'def',u,p,t})}
  // 이동만: 위험이 적은 칸 / 적에게 가까워지는 칸 / 제자리
  const nf=p=>foes.length?nearOf(p.x,p.y,foes):0;
  const mv=P.slice().sort((a,b)=>(dg(a)+nf(a)*30)-(dg(b)+nf(b)*30)).slice(0,3).concat(pick(P.slice(),2),P.slice().sort((a,b)=>nf(a)-nf(b)||dg(a)-dg(b)).slice(0,2),[P[0]]); // 안전한 칸 · 가까운 칸 · 제자리
@@ -2202,7 +2218,7 @@ const SEL_IDS=()=>Object.keys(CMDX).map(k=>{const [e,r]=k.split('-');return CH.f
 function selPick(){if(!S.sel)return closeModal();modal(`<h2>SS 선택권${S.sel>1?` ×${S.sel}`:''}</h2><p class="muted" style="margin-top:-4px">캐릭터를 눌러 상세 정보를 확인하고 1명을 선택하세요. 이미 가진 캐릭터는 여분 1장으로 들어가요.</p>
  <div style="display:flex;flex-direction:column;gap:6px">${SEL_IDS().map(c=>`<button class="selrow" data-act="selview" data-v="${c.id}" style="display:flex;align-items:center;gap:8px;text-align:left;padding:6px 8px">${sp(c)}<span style="flex:1;min-width:0"><b>${gb(c.g)} ${ed(c.el)} ${c.n}</b> <span class="muted">${CLS[c.cls].n}${S.owned[c.id]?` · 보유 ${S.owned[c.id].n}`:''}</span><br><span style="font-size:12px">${CMDX[cmdXKey(c)].t}</span></span></button>`).join('')}</div>
  <button style="width:100%;margin-top:10px" data-act="close">나중에 고르기</button><p class="muted" style="font-size:12px;margin:6px 0 0">나중에 고르면 쿠폰 메뉴에서 다시 열 수 있어요.</p>`)}
-function intro(){modal(`<h2>환영합니다!</h2><p>자동사냥으로 금화를 모으고, 캐릭터를 뽑고 합성하고 강화해서 보스를 물리치세요.</p><div class="card"><b style="color:var(--hot)">시작 선물: 뽑기권 20장</b><p class="muted" style="margin:4px 0 0">뽑은 캐릭터 5명으로 덱을 채우면 자동사냥이 시작돼요.</p></div><p class="muted" style="font-size:12px">${WARN}</p><button class="hot-btn" style="width:100%" data-act="start">새로 시작하기</button><button style="width:100%;margin-top:8px" data-act="code">접속 코드로 이어하기</button><button style="width:100%;margin-top:8px" data-act="backup">백업 코드로 복구하기</button>`)}
+function intro(){modal(`<h2>환영합니다!</h2><p>자동사냥으로 금화를 모으고, 캐릭터를 뽑고 합성하고 강화해서 보스를 물리치세요.</p><div class="card"><b style="color:var(--hot)">시작 선물: 뽑기권 300장 + SS 선택권 1장</b><p class="muted" style="margin:4px 0 0">SS 선택권으로 초절강화 추가 효과가 있는 SS 캐릭터 1명을 골라 가질 수 있어요(뽑기 화면). 뽑은 캐릭터 5명으로 덱을 채우면 자동사냥이 시작돼요.</p></div><p class="muted" style="font-size:12px">${WARN}</p><button class="hot-btn" style="width:100%" data-act="start">새로 시작하기</button><button style="width:100%;margin-top:8px" data-act="code">접속 코드로 이어하기</button><button style="width:100%;margin-top:8px" data-act="backup">백업 코드로 복구하기</button>`)}
 window.claude?.hot?.snapshot?.(()=>S);
 try{navigator.storage?.persist?.()}catch(e){}
 render();
