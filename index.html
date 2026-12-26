@@ -209,6 +209,8 @@ h3{font-size:15px;margin:16px 0 8px;color:var(--dim)}
 .bwrap{flex:1;min-height:0;display:grid;place-items:center}
 .board{position:relative;width:300px;height:600px;outline:3px solid #000;border-radius:4px;overflow:hidden;background:#2e5a35}
 .cells{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(10,1fr)}
+.gnet b{font-size:18px}.gw{color:#4ade80}.gl{color:var(--hot)}
+table.gst{width:100%;border-collapse:collapse;font-size:12px}table.gst th,table.gst td{padding:4px 2px;text-align:right;border-bottom:1px solid #fff1}table.gst th:first-child,table.gst td:first-child{text-align:left}table.gst th{color:var(--dim);font-weight:400}
 .cell{border-radius:0;padding:0;min-height:0;height:100%;width:100%;box-shadow:none;background:#2e5a35;border:0;outline:1px solid #234a2a}
 .cell.alt{background:#33633b}
 .cell.void{background:#05070f!important;outline-color:#05070f!important;box-shadow:none!important}
@@ -696,6 +698,7 @@ function clean0(o){
  const gid=o.gym&&mapId(o.gym.id);f.gym=gid&&f.owned[gid]&&n(o.gym.t)>0?{id:gid,t:Math.min(n(o.gym.t),Date.now())}:null;
  f.tw=[0,1].map(i=>Math.min(100,Math.max(0,Math.floor(n(o.tw?.[i])))));
  f.bet=Math.max(100,Math.floor(n(o.bet)/100)*100||100);
+ f.gst={};if(o.gst&&typeof o.gst==='object')for(const k of ['oe','lad','rps','slot']){const g=o.gst[k];if(g)f.gst[k]={n:Math.max(0,Math.floor(n(g.n))),bet:Math.max(0,n(g.bet)),won:Math.max(0,n(g.won))}} // 도박장 통계 (판 수 · 건 돈 · 받은 돈)
  f.sel=Math.min(9,Math.max(0,Math.floor(n(o.sel)))); // 미사용 SS 선택권
  f.pick={el:o.pick&&ELS.includes(o.pick.el)?o.pick.el:null,race:o.pick&&Object.hasOwn(RACEN,o.pick.race)?o.pick.race:null,t:Math.min(n(o.pick?.t),Date.now())}; // 픽업강화
  f.coupons=(Array.isArray(o.coupons)?o.coupons:[]).filter(c=>typeof c==='string'&&Object.hasOwn(COUPONS,c));
@@ -746,6 +749,7 @@ function openDeckPop(){const bx=$('#modal .box'),keep=dpShown?bx.scrollTop:0,D=V
 // ---------- 패치노트 (최신이 위) ----------
 // 패치할 때마다 맨 위에 한 항목을 추가하면, 다음 접속 때 패치노트 창이 자동으로 떠요
 const PATCHES=[
+ {v:'1.34',t:'2026-12-26 17:45',items:['기능 추가: 도박장 누적 수익(마이너스면 손해) 표시와 게임별 통계(판 수 · 건 돈 · 받은 돈 · 수익) 추가 — 이번 업데이트부터 기록']},
  {v:'1.33',t:'2026-12-26 10:20',items:['편의성 개선: 불길 예고(붉은 줄)는 불타는 차례인 2번째 차례부터 표시','기능 추가: 전장 크기 세로 12줄 → 10줄 (위·아래 1줄씩 줄이고 화면에 맞게 확대), 불타는 줄은 진영마다 3줄 → 2줄','버그 수정: 전장 칸 사이·아래쪽에 파란 띠가 보이던 문제 수정','편의성 개선: 전투 화면 위쪽에 가이드 ON/OFF 버튼 추가 — OFF면 미리보기 팝업 없이 바로 공격·치료·수비·버프','밸런스 패치: 마법사 공격력 5% 상향 (190 → 200)','밸런스 패치: 암살자 체력 15% 하향 (880 → 748)']},
  {v:'1.32',t:'2026-12-26 08:00',items:['편의성 개선: 전투 상단 차례 옆에 광폭화 수치 표시','편의성 개선: 수동 전투에서도 아래 설명을 없애고 버튼만 남겨 자동전투와 같은 전투 화면 크기로 표시','편의성 개선: 전투 아래 버튼 높이 약 10% 키움, 미리보기 체력바는 천천히 깜박임','편의성 개선: 수동 전투에서 공격·치료·수비·버프 전에 미리보기 팝업 (예상 체력 변화 · 반격 피해 · 공격력 변화) 후 확정/취소','기능 추가: 광폭화 — 6번째 차례부터 2차례마다 모든 공격·반격 피해 +20%씩 증가 (6차례 20% · 8차례 40% · 10차례 60% · 12차례 80% · 14차례 100% …, 치료·버프는 그대로)','기능 추가: 판정승 — 30차례가 끝날 때까지 승부가 나지 않으면 남은 체력 비율이 높은 쪽이 승리','자동전투 개선: 4번째 차례부터 매 차례 과감함 10%씩 증가 (최대 60%) — 대치가 길어지면 손해를 일부 감수하고 교환하러 들어감','밸런스 패치: 불타는 전장이 각 진영의 4번째 차례 → 2번째 차례가 끝날 때부터 시작 (2·3·4번째 차례 끝에 1줄씩, 진영마다 최대 3줄은 그대로)']},
  {v:'1.31',t:'2026-12-25 19:20',items:['편의성 개선: 전투 상단에는 현재 차례만 표시, 자동전투 중에는 아래 정보 칸을 숨기고 설명 문구 정리','밸런스 패치: 암살자 은신 공격 225% → 150%, 은신 해제 후 공격 50% → 60%, 이동 5칸 → 4칸','자동전투 개선: 불탈 줄에서 행동을 끝내지 않음 (불길로 쓰러지는 일 없음)']},
@@ -1475,16 +1479,17 @@ function slotImg(k){if(SIMG[k])return SIMG[k];const m=SLOTPIX[k],cv=document.cre
 const betMax=()=>Math.floor(S.gold/100)*100;
 function clampBet(){S.bet=Math.max(100,Math.min(S.bet||100,Math.max(100,betMax())))}
 function readBet(){const e=$('#betin');if(e){const v=Math.floor((+e.value||0)/100)*100;S.bet=v;clampBet();e.value=S.bet}}
-function takeBet(){readBet();clampBet();if(S.gold<S.bet){toast('금화가 부족해요');return false}S.gold-=S.bet;save();renderTop();return true}
-function win(x,msg){S.gold+=x;save();renderTop();G.msg=msg;G.last={x,net:x-G.cost};sfx(x>=G.cost*8?'fanfare':'win')}
+const gstOf=k=>{S.gst=S.gst||{};return S.gst[k]=S.gst[k]||{n:0,bet:0,won:0}};
+function takeBet(){readBet();clampBet();if(S.gold<S.bet){toast('금화가 부족해요');return false}S.gold-=S.bet;if(G){const g=gstOf(G.k);g.n++;g.bet+=S.bet}save();renderTop();return true}
+function win(x,msg){S.gold+=x;if(G)gstOf(G.k).won+=x;save();renderTop();G.msg=msg;G.last={x,net:x-G.cost};sfx(x>=G.cost*8?'fanfare':'win')}
 function lose(msg){G.msg=msg;G.last={x:0,net:-G.cost};sfx('lose')}
 // 화면을 떠날 때 진행 중인 판돈은 공정한 값(=현재 판돈)으로 정산
 function collectPending(){
  if(!G)return;clearInterval(slotTimer);cancelAnimationFrame(ladAnim);
  // 가위바위보 재대결 대기 중이면 남은 한 판을 무작위로 자동 진행(판돈을 그냥 돌려주면 비기고 나가는 꼼수가 생김), 사다리 '한 번 더'는 판돈 그대로가 공정한 값
- if(G.k==='rps'&&G.st==='again'){const w=Math.random()<1/3,p=w?Math.round(G.pot*RPSW):0;S.gold+=p;save();toast(w?`남은 가위바위보를 자동 진행: 승리 +${fmt(p)}G`:'남은 가위바위보를 자동 진행: 패배')}
- else if(G.k==='lad'&&G.st==='again'&&G.pot>0){S.gold+=G.pot;save();toast(`진행 중이던 판돈 ${fmt(G.pot)}G를 정산했어요`)}
- if(G.st==='spin'){const r=G.res.map(v=>v<0?Math.floor(Math.random()*SLOT.length):v);if(r[0]===r[1]&&r[1]===r[2]){S.gold+=S.bet*SLOT[r[0]].x;save()}}
+ if(G.k==='rps'&&G.st==='again'){const w=Math.random()<1/3,p=w?Math.round(G.pot*RPSW):0;S.gold+=p;save();gstOf('rps').won+=p;toast(w?`남은 가위바위보를 자동 진행: 승리 +${fmt(p)}G`:'남은 가위바위보를 자동 진행: 패배')}
+ else if(G.k==='lad'&&G.st==='again'&&G.pot>0){S.gold+=G.pot;gstOf('lad').won+=G.pot;save();toast(`진행 중이던 판돈 ${fmt(G.pot)}G를 정산했어요`)}
+ if(G.st==='spin'){const r=G.res.map(v=>v<0?Math.floor(Math.random()*SLOT.length):v);if(r[0]===r[1]&&r[1]===r[2]){S.gold+=S.bet*SLOT[r[0]].x;gstOf('slot').won+=S.bet*SLOT[r[0]].x;save()}}
  G=null;
 }
 function vDream(){
@@ -1494,12 +1499,16 @@ function vDream(){
  const bet=`<div class="card betbox"><label class="muted" for="betin">베팅 금액 (100G 단위)</label>
   <div class="row betrow"><input id="betin" type="number" inputmode="numeric" min="100" step="100" value="${S.bet}" ${lockB?'disabled':''}><span class="gtxt">G</span><button data-act="bet" data-v="max" ${lockB?'disabled':''}>최대</button></div>
   <p class="muted" style="margin:6px 0 0">보유 ${fmt(S.gold)}G · 100G 단위로 내림 · 모든 게임은 기대값 100%로 공정하게 설계됐어요</p></div>`;
- if(!G)return head+bet+`<div class="dgames">
+ const GN={oe:'홀짝',lad:'사다리',rps:'가위바위보',slot:'슬롯머신'},gs=S.gst||{},tot={n:0,bet:0,won:0};for(const k in gs){tot.n+=gs[k].n;tot.bet+=gs[k].bet;tot.won+=gs[k].won}
+ const sg=v=>`<b class="${v>0?'gw':v<0?'gl':''}">${v>0?'+':''}${fmt(v)}G</b>`;
+ const net=`<div class="card gnet"><div class="row" style="justify-content:space-between"><span>도박장 누적 수익</span>${sg(tot.won-tot.bet)}</div><p class="muted" style="margin:4px 0 0">${tot.n}판 · 건 돈 ${fmt(tot.bet)}G · 받은 돈 ${fmt(tot.won)}G${tot.bet?` · 회수율 ${(tot.won/tot.bet*100).toFixed(1)}%`:''}</p></div>`;
+ const stat=`<div class="card"><h3 style="margin:0 0 6px">게임별 통계</h3><table class="gst"><tr><th>게임</th><th>판 수</th><th>건 돈</th><th>받은 돈</th><th>수익</th></tr>${['oe','lad','rps','slot'].map(k=>{const g=gs[k]||{n:0,bet:0,won:0};return `<tr><td>${GN[k]}</td><td>${g.n}</td><td>${fmt(g.bet)}</td><td>${fmt(g.won)}</td><td>${sg(g.won-g.bet)}</td></tr>`}).join('')}</table><p class="muted" style="margin:6px 0 0">수익이 마이너스면 손해예요. 통계는 이번 업데이트부터 쌓여요.</p></div>`;
+ if(!G)return head+net+bet+`<div class="dgames">
   <button class="dg" data-act="dgame" data-v="oe"><b>홀짝</b><span class="muted">홀인지 짝인지 맞히면 2배</span></button>
   <button class="dg" data-act="dgame" data-v="lad"><b>사다리</b><span class="muted">4줄 중 당첨 1(2배) · ×2 한 번 더 1 · 꽝 2</span></button>
   <button class="dg" data-act="dgame" data-v="rps"><b>가위바위보</b><span class="muted">이기면 1.8배 · 첫 무승부는 판돈 2배로 한 판 더 · 또 비기면 패배</span></button>
-  <button class="dg" data-act="dgame" data-v="slot"><b>슬롯머신</b><span class="muted">3칸이 모두 같은 그림이면 당첨 · 그림마다 배당이 달라요</span></button></div>`;
- return head+bet+`<div class="card dplay">${gameHTML()}</div>`;
+  <button class="dg" data-act="dgame" data-v="slot"><b>슬롯머신</b><span class="muted">3칸이 모두 같은 그림이면 당첨 · 그림마다 배당이 달라요</span></button></div>`+stat;
+ return head+net+bet+`<div class="card dplay">${gameHTML()}</div>`;
 }
 const potLine=()=>G.pot>0&&G.st!=='idle'?`<div class="pot">현재 판돈 <b>${fmt(G.pot)}G</b></div>`:'';
 const msgLine=()=>G.msg?`<div class="dmsg ${G.last?.net>0?'w':G.last?.net<0?'l':''}">${G.msg}</div>`:'';
