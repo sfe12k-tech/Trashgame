@@ -200,7 +200,10 @@ h3{font-size:15px;margin:16px 0 8px;color:var(--dim)}
 #battle{position:absolute;inset:0;background:#0b0f20;z-index:5;display:flex;flex-direction:column;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
 #battle[hidden]{display:none}
 .bt-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:6px}
-.bt-top button{white-space:nowrap}
+.bt-top button{white-space:nowrap;padding:4px 7px!important;font-size:11px!important;flex:0 0 auto!important;width:auto!important}
+.bt-top>b{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.bt-top .turn{flex:0 0 auto;font-size:11px;padding:4px 8px}
+.bt-top>.row{flex:0 0 auto;gap:4px!important;flex-wrap:nowrap}
 .turn{padding:4px 10px;border-radius:12px;font-weight:700;background:#2a5bd7;white-space:nowrap;font-size:12px}
 .turn.e{background:#c7334c}
 .bwrap{flex:1;min-height:0;display:grid;place-items:center}
@@ -684,6 +687,7 @@ function clean0(o){
  f.code=typeof o.code==='string'&&/^[A-Z0-9]{6}$/.test(o.code)?o.code:'';
  f.savedAt=n(o.savedAt);
  f.autoB=!!o.autoB;
+ f.guideOff=!!o.guideOff; // 행동 미리보기 팝업 끄기
  f.unlockAll=!!o.unlockAll;
  f.patchHide=typeof o.patchHide==='string'?o.patchHide:'';
  const gs0=o.gst&&typeof o.gst==='object'?o.gst:{};f.gst={n:0,SS:0,S:0,A:0,B:0,C:0};for(const k in f.gst){const v=gs0[k];if(Number.isInteger(v)&&v>=0)f.gst[k]=v}
@@ -742,7 +746,7 @@ function openDeckPop(){const bx=$('#modal .box'),keep=dpShown?bx.scrollTop:0,D=V
 // ---------- 패치노트 (최신이 위) ----------
 // 패치할 때마다 맨 위에 한 항목을 추가하면, 다음 접속 때 패치노트 창이 자동으로 떠요
 const PATCHES=[
- {v:'1.33',t:'2026-12-26 10:20',items:['밸런스 패치: 마법사 공격력 5% 상향 (190 → 200)','밸런스 패치: 암살자 체력 15% 하향 (880 → 748)']},
+ {v:'1.33',t:'2026-12-26 10:20',items:['편의성 개선: 전투 화면 위쪽에 가이드 ON/OFF 버튼 추가 — OFF면 미리보기 팝업 없이 바로 공격·치료·수비·버프','밸런스 패치: 마법사 공격력 5% 상향 (190 → 200)','밸런스 패치: 암살자 체력 15% 하향 (880 → 748)']},
  {v:'1.32',t:'2026-12-26 08:00',items:['편의성 개선: 전투 상단 차례 옆에 광폭화 수치 표시','편의성 개선: 수동 전투에서도 아래 설명을 없애고 버튼만 남겨 자동전투와 같은 전투 화면 크기로 표시','편의성 개선: 전투 아래 버튼 높이 약 10% 키움, 미리보기 체력바는 천천히 깜박임','편의성 개선: 수동 전투에서 공격·치료·수비·버프 전에 미리보기 팝업 (예상 체력 변화 · 반격 피해 · 공격력 변화) 후 확정/취소','기능 추가: 광폭화 — 6번째 차례부터 2차례마다 모든 공격·반격 피해 +20%씩 증가 (6차례 20% · 8차례 40% · 10차례 60% · 12차례 80% · 14차례 100% …, 치료·버프는 그대로)','기능 추가: 판정승 — 30차례가 끝날 때까지 승부가 나지 않으면 남은 체력 비율이 높은 쪽이 승리','자동전투 개선: 4번째 차례부터 매 차례 과감함 10%씩 증가 (최대 60%) — 대치가 길어지면 손해를 일부 감수하고 교환하러 들어감','밸런스 패치: 불타는 전장이 각 진영의 4번째 차례 → 2번째 차례가 끝날 때부터 시작 (2·3·4번째 차례 끝에 1줄씩, 진영마다 최대 3줄은 그대로)']},
  {v:'1.31',t:'2026-12-25 19:20',items:['편의성 개선: 전투 상단에는 현재 차례만 표시, 자동전투 중에는 아래 정보 칸을 숨기고 설명 문구 정리','밸런스 패치: 암살자 은신 공격 225% → 150%, 은신 해제 후 공격 50% → 60%, 이동 5칸 → 4칸','자동전투 개선: 불탈 줄에서 행동을 끝내지 않음 (불길로 쓰러지는 일 없음)']},
  {v:'1.30',t:'2026-12-25 16:00',items:['편의성 개선: 행동이 끝난 캐릭터는 캐릭터만 회색으로 표시하고 체력바 색(아군 초록 · 적군 빨강)은 그대로 유지','기능 추가: 전투 규칙 변경 — 한 차례에 3명 → 살아 있는 캐릭터 전원이 한 번씩 행동','기능 추가: 불타는 전장 — 각 진영의 4번째 차례부터 차례가 끝날 때마다 그 진영의 뒷줄이 1줄씩 불타 사라짐 (진영마다 최대 3줄, 그 줄에 있던 캐릭터는 즉사). 기존 50차례 이후 축소 규칙은 삭제','자동전투 개선: 병종별 고정 행동을 없애고, 매 차례 전원의 행동과 순서를 미리 시뮬레이션해 적의 반격까지 고려한 가장 유리한 수를 선택 (적도 같은 방식)']},
@@ -1755,7 +1759,7 @@ function startFight(sp){
  if(xs.every(ok)&&new Set(xs).size===xs.length)pu.forEach((u,k)=>{u.x=xs[k]%10;u.y=BH-1-Math.floor(xs[k]/10)});
  B={sp,units,boost,cmd:{p:cmdP,e:null},top:0,bot:BH-1,burn:{p:0,e:0},phase:'deploy',turn:'p',acted:new Set(),sel:null,moved:false,mvd:0,post:false,mode:'',origin:null,no:1,busy:false,log:'배치 단계: 아군을 탭한 뒤 아래 두 줄의 칸을 탭해 자리를 옮기세요.'};
  const el=$('#battle');el.hidden=false;el.className=sp.floor||'';
- el.innerHTML=`<div class="bt-top"><b></b><span id="bturn" class="turn"></span><span class="row" style="gap:6px"><button id="autob" data-act="auto" style="min-height:32px;padding:4px 10px;font-size:12px">자동 OFF</button><button data-act="surrender" style="min-height:32px;padding:4px 10px;font-size:12px">항복</button></span></div>
+ el.innerHTML=`<div class="bt-top"><b></b><span id="bturn" class="turn"></span><span class="row" style="gap:6px"><button id="autob" data-act="auto" style="min-height:32px;padding:4px 10px;font-size:12px">자동 OFF</button><button id="guideb" data-act="guide" class="${S.guideOff?'':'gold-btn'}" style="min-height:32px;padding:4px 10px;font-size:12px">가이드 ${S.guideOff?'OFF':'ON'}</button><button data-act="surrender" style="min-height:32px;padding:4px 10px;font-size:12px">항복</button></span></div>
  <div class="bwrap"><div class="board"><div class="cells">${[...Array(BW*BH)].map((_,k)=>`<button class="cell${(k%BW+Math.floor(k/BW))%2?' alt':''}" data-act="cell" data-v="${k%BW},${Math.floor(k/BW)}" aria-label="칸 ${k%BW+1},${Math.floor(k/BW)+1}"></button>`).join('')}</div>
  <div class="units">${units.map(u=>`<div class="u ${u.side}" id="u-${u.id}"><i class="px" style="background-image:url(${bsprite(u.c)})"></i><span class="ust"></span><span class="hp"><em></em></span></div>`).join('')}</div></div></div>
  <div class="bt-log" id="blog"></div><div class="info" id="binfo"></div>`;
@@ -1881,6 +1885,7 @@ const pvBar=(u,from,to)=>{const c=u.side==='p'?'#4ade80':'#ff5a5a',a=Math.max(0,
   :`<div class="pvb"><i style="width:${a}%;background:${c}"></i><s style="left:${a}%;width:${b-a}%;background:#b8ffcc"></s></div>`};
 const pvUnit=(u,to,label)=>`<div><div class="who"><b>${u.c.n}</b><span class="muted">${CLS[u.c.cls].n} · ${u.side==='p'?'아군':'적군'}</span></div>${pvBar(u,u.hp,to)}<div class="num">${to===u.hp?`체력 ${u.hp}/${u.max}`:`체력 ${u.hp} → <b>${Math.max(0,to)}</b> (${to<u.hp?'−'+(u.hp-Math.max(0,to)):'+'+(to-u.hp)})${to<=0?' · <b style="color:var(--hot)">쓰러짐</b>':''}`}${label?' · '+label:''}</div></div>`;
 function actPreview(kind,s,t,f,post){
+ if(S.guideOff)return act(f,post); // 가이드 OFF: 미리보기 없이 바로 실행
  let h='';
  if(kind==='atk'){const mv=B.moved?B.mvd:0,r=predict(s,t,s.x,s.y,mv),v=r.def,dm=Math.min(v.hp,r.dm);
   h+=`<h3>공격 미리보기</h3>`+pvUnit(v,v.hp-dm,'');
@@ -2113,6 +2118,7 @@ const ACT={
  preview:v=>preview(+v),
  fight:v=>startBattle(+v),
  cell:v=>{const [x,y]=v.split(',').map(Number);tapCell(x,y)},
+ guide:()=>{S.guideOff=!S.guideOff;save();const g=$('#guideb');if(g){g.textContent=S.guideOff?'가이드 OFF':'가이드 ON';g.classList.toggle('gold-btn',!S.guideOff)}toast(S.guideOff?'가이드 OFF: 누르면 바로 행동해요':'가이드 ON: 행동 전에 예상 결과를 보여줘요')},
  auto:()=>{if(!B)return;B.auto=!B.auto;S.autoB=B.auto;save();const a=$('#autob');a.textContent=B.auto?'자동 ON':'자동 OFF';a.classList.toggle('gold-btn',B.auto);if(B.auto){toast('자동전투: 수를 계산해 싸워요');setTimeout(autoTurn,300)}},
  reroll:()=>modal(`<h2>리세마라</h2><p>캐릭터, 금화, 뽑기권, 보스전 기록이 모두 지워지고 처음부터 다시 시작해요. 되돌릴 수 없어요.</p><p class="muted">접속 코드(${S.code})는 그대로 유지되고, 이 코드의 저장 내용도 새 상태로 바뀌어요.</p><div class="row"><button class="hot-btn" data-act="doreroll">초기화하고 다시 시작</button><button data-act="close">취소</button></div>`),
  doreroll:()=>{const code=S.code;S=clean({...fresh(),code});S.code=code;save();doPush();closeModal();tab='farm';render();intro()},
