@@ -698,7 +698,7 @@ function clean0(o){
  const gid=o.gym&&mapId(o.gym.id);f.gym=gid&&f.owned[gid]&&n(o.gym.t)>0?{id:gid,t:Math.min(n(o.gym.t),Date.now())}:null;
  f.tw=[0,1].map(i=>Math.min(100,Math.max(0,Math.floor(n(o.tw?.[i])))));
  f.bet=Math.max(100,Math.floor(n(o.bet)/100)*100||100);
- f.gst={};if(o.gst&&typeof o.gst==='object')for(const k of ['oe','lad','rps','slot']){const g=o.gst[k];if(g)f.gst[k]={n:Math.max(0,Math.floor(n(g.n))),bet:Math.max(0,n(g.bet)),won:Math.max(0,n(g.won))}} // 도박장 통계 (판 수 · 건 돈 · 받은 돈)
+ f.cas={};for(const src of [o.cas,o.gst])if(src&&typeof src==='object')for(const k of ['oe','lad','rps','slot']){const g=src[k];if(g&&!f.cas[k])f.cas[k]={n:Math.max(0,Math.floor(n(g.n))),bet:Math.max(0,n(g.bet)),won:Math.max(0,n(g.won))}} // 도박장 통계 (판 수 · 건 돈 · 받은 돈) — 뽑기 통계(gst)와 다른 칸
  f.sel=Math.min(9,Math.max(0,Math.floor(n(o.sel)))); // 미사용 SS 선택권
  f.pick={el:o.pick&&ELS.includes(o.pick.el)?o.pick.el:null,race:o.pick&&Object.hasOwn(RACEN,o.pick.race)?o.pick.race:null,t:Math.min(n(o.pick?.t),Date.now())}; // 픽업강화
  f.coupons=(Array.isArray(o.coupons)?o.coupons:[]).filter(c=>typeof c==='string'&&Object.hasOwn(COUPONS,c));
@@ -749,6 +749,7 @@ function openDeckPop(){const bx=$('#modal .box'),keep=dpShown?bx.scrollTop:0,D=V
 // ---------- 패치노트 (최신이 위) ----------
 // 패치할 때마다 맨 위에 한 항목을 추가하면, 다음 접속 때 패치노트 창이 자동으로 떠요
 const PATCHES=[
+ {v:'1.35',t:'2026-12-26 21:20',items:['버그 수정: v1.34의 도박장 통계가 뽑기 통계와 같은 저장 칸을 써서 뽑기 통계가 사라지던 문제 수정 (이제 따로 저장)','기능 추가: 설정 → 백업 · 복구에서 예전 백업 코드로 [뽑기 통계만 복구] (진행 상황은 그대로 두고 통계만 되살림)']},
  {v:'1.34',t:'2026-12-26 17:45',items:['기능 추가: 도박장 누적 수익(마이너스면 손해) 표시와 게임별 통계(판 수 · 건 돈 · 받은 돈 · 수익) 추가 — 이번 업데이트부터 기록']},
  {v:'1.33',t:'2026-12-26 10:20',items:['편의성 개선: 불길 예고(붉은 줄)는 불타는 차례인 2번째 차례부터 표시','기능 추가: 전장 크기 세로 12줄 → 10줄 (위·아래 1줄씩 줄이고 화면에 맞게 확대), 불타는 줄은 진영마다 3줄 → 2줄','버그 수정: 전장 칸 사이·아래쪽에 파란 띠가 보이던 문제 수정','편의성 개선: 전투 화면 위쪽에 가이드 ON/OFF 버튼 추가 — OFF면 미리보기 팝업 없이 바로 공격·치료·수비·버프','밸런스 패치: 마법사 공격력 5% 상향 (190 → 200)','밸런스 패치: 암살자 체력 15% 하향 (880 → 748)']},
  {v:'1.32',t:'2026-12-26 08:00',items:['편의성 개선: 전투 상단 차례 옆에 광폭화 수치 표시','편의성 개선: 수동 전투에서도 아래 설명을 없애고 버튼만 남겨 자동전투와 같은 전투 화면 크기로 표시','편의성 개선: 전투 아래 버튼 높이 약 10% 키움, 미리보기 체력바는 천천히 깜박임','편의성 개선: 수동 전투에서 공격·치료·수비·버프 전에 미리보기 팝업 (예상 체력 변화 · 반격 피해 · 공격력 변화) 후 확정/취소','기능 추가: 광폭화 — 6번째 차례부터 2차례마다 모든 공격·반격 피해 +20%씩 증가 (6차례 20% · 8차례 40% · 10차례 60% · 12차례 80% · 14차례 100% …, 치료·버프는 그대로)','기능 추가: 판정승 — 30차례가 끝날 때까지 승부가 나지 않으면 남은 체력 비율이 높은 쪽이 승리','자동전투 개선: 4번째 차례부터 매 차례 과감함 10%씩 증가 (최대 60%) — 대치가 길어지면 손해를 일부 감수하고 교환하러 들어감','밸런스 패치: 불타는 전장이 각 진영의 4번째 차례 → 2번째 차례가 끝날 때부터 시작 (2·3·4번째 차례 끝에 1줄씩, 진영마다 최대 3줄은 그대로)']},
@@ -1166,7 +1167,7 @@ function draw(n){
  const gs=[...Array(n)].map(pullOne);
  // 10연차: A급 이상이 하나도 없을 때만, 가장 높은 등급(B, 없으면 C) 한 장을 A급으로
  if(n===10&&gs.every(x=>x.g==='B'||x.g==='C')){const k=gs.findIndex(x=>x.g==='B');const t=gs[k>=0?k:0];t.g='A';t.why='A 보장'}
- gs.forEach(x=>{S.gst.n++;S.gst[x.g]++}); // 뽑기 통계
+ gs.forEach(x=>{for(const k of ['n',x.g])if(!Number.isFinite(S.gst[k]))S.gst[k]=0;S.gst.n++;S.gst[x.g]++}); // 뽑기 통계
  const res=gs.map(x=>{const c=randChar(x.g);return{c,why:x.why,isNew:addCard(c.id)}});
  res.sort((a,b)=>GR.indexOf(b.c.g)-GR.indexOf(a.c.g));
  const filled=fillDeck();
@@ -1390,7 +1391,7 @@ function backupModal(){
  <div class="row" style="margin-top:8px"><button class="gold-btn" data-act="bkcopy">백업 코드 복사</button>${canFile?'<button data-act="bkfile">파일로 저장</button>':''}</div>
  <h3>복구하기</h3>
  <textarea id="bkin" class="bk" placeholder="저장해 둔 백업 코드를 붙여넣으세요" autocomplete="off" spellcheck="false"></textarea>
- <div class="row" style="margin-top:8px"><button class="hot-btn" data-act="bkrestore">복구하기</button>${canFile?'<label class="filebtn">파일 불러오기<input id="bkload" type="file" accept=".txt,text/plain" hidden></label>':''}</div>
+ <div class="row" style="margin-top:8px"><button class="hot-btn" data-act="bkrestore">복구하기</button><button data-act="bkgst">뽑기 통계만 복구</button>${canFile?'<label class="filebtn">파일 불러오기<input id="bkload" type="file" accept=".txt,text/plain" hidden></label>':''}</div>
  <p class="muted">복구하면 지금 이 기기의 진행 상황이 백업 시점으로 바뀌어요. 같은 백업 코드로 다른 기기에서도 이어서 할 수 있어요.</p>
  <button style="width:100%" data-act="close">닫기</button>`);
  $('#bkload')?.addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;f.text().then(t=>{$('#bkin').value=t;ACT.bkrestore()})});
@@ -1479,7 +1480,7 @@ function slotImg(k){if(SIMG[k])return SIMG[k];const m=SLOTPIX[k],cv=document.cre
 const betMax=()=>Math.floor(S.gold/100)*100;
 function clampBet(){S.bet=Math.max(100,Math.min(S.bet||100,Math.max(100,betMax())))}
 function readBet(){const e=$('#betin');if(e){const v=Math.floor((+e.value||0)/100)*100;S.bet=v;clampBet();e.value=S.bet}}
-const gstOf=k=>{S.gst=S.gst||{};return S.gst[k]=S.gst[k]||{n:0,bet:0,won:0}};
+const gstOf=k=>{S.cas=S.cas||{};return S.cas[k]=S.cas[k]||{n:0,bet:0,won:0}};
 function takeBet(){readBet();clampBet();if(S.gold<S.bet){toast('금화가 부족해요');return false}S.gold-=S.bet;if(G){const g=gstOf(G.k);g.n++;g.bet+=S.bet}save();renderTop();return true}
 function win(x,msg){S.gold+=x;if(G)gstOf(G.k).won+=x;save();renderTop();G.msg=msg;G.last={x,net:x-G.cost};sfx(x>=G.cost*8?'fanfare':'win')}
 function lose(msg){G.msg=msg;G.last={x:0,net:-G.cost};sfx('lose')}
@@ -1499,7 +1500,7 @@ function vDream(){
  const bet=`<div class="card betbox"><label class="muted" for="betin">베팅 금액 (100G 단위)</label>
   <div class="row betrow"><input id="betin" type="number" inputmode="numeric" min="100" step="100" value="${S.bet}" ${lockB?'disabled':''}><span class="gtxt">G</span><button data-act="bet" data-v="max" ${lockB?'disabled':''}>최대</button></div>
   <p class="muted" style="margin:6px 0 0">보유 ${fmt(S.gold)}G · 100G 단위로 내림 · 모든 게임은 기대값 100%로 공정하게 설계됐어요</p></div>`;
- const GN={oe:'홀짝',lad:'사다리',rps:'가위바위보',slot:'슬롯머신'},gs=S.gst||{},tot={n:0,bet:0,won:0};for(const k in gs){tot.n+=gs[k].n;tot.bet+=gs[k].bet;tot.won+=gs[k].won}
+ const GN={oe:'홀짝',lad:'사다리',rps:'가위바위보',slot:'슬롯머신'},gs=S.cas||{},tot={n:0,bet:0,won:0};for(const k in gs){tot.n+=gs[k].n;tot.bet+=gs[k].bet;tot.won+=gs[k].won}
  const sg=v=>`<b class="${v>0?'gw':v<0?'gl':''}">${v>0?'+':''}${fmt(v)}G</b>`;
  const net=`<div class="card gnet"><div class="row" style="justify-content:space-between"><span>도박장 누적 수익</span>${sg(tot.won-tot.bet)}</div><p class="muted" style="margin:4px 0 0">${tot.n}판 · 건 돈 ${fmt(tot.bet)}G · 받은 돈 ${fmt(tot.won)}G${tot.bet?` · 회수율 ${(tot.won/tot.bet*100).toFixed(1)}%`:''}</p></div>`;
  const stat=`<div class="card"><h3 style="margin:0 0 6px">게임별 통계</h3><table class="gst"><tr><th>게임</th><th>판 수</th><th>건 돈</th><th>받은 돈</th><th>수익</th></tr>${['oe','lad','rps','slot'].map(k=>{const g=gs[k]||{n:0,bet:0,won:0};return `<tr><td>${GN[k]}</td><td>${g.n}</td><td>${fmt(g.bet)}</td><td>${fmt(g.won)}</td><td>${sg(g.won-g.bet)}</td></tr>`}).join('')}</table><p class="muted" style="margin:6px 0 0">수익이 마이너스면 손해예요. 통계는 이번 업데이트부터 쌓여요.</p></div>`;
@@ -2155,6 +2156,8 @@ const ACT={
  bkcopy:()=>{const ta=$('#bkout'),v=ta.value;const ok=()=>{markBackup();toast('백업 코드를 복사했어요. 카톡이나 메모장에 붙여넣어 두세요')};
   if(navigator.clipboard?.writeText)navigator.clipboard.writeText(v).then(ok,()=>{ta.select();toast('복사가 막혀 있어요. 길게 눌러 전체 선택 후 복사해 주세요')});else{ta.select();try{document.execCommand('copy');ok()}catch(e){toast('길게 눌러 전체 선택 후 복사해 주세요')}}},
  bkfile:()=>{try{const a=document.createElement('a'),d=new Date();a.href=URL.createObjectURL(new Blob([$('#bkout').value],{type:'text/plain'}));a.download=`도트수집_백업_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.txt`;document.body.appendChild(a);a.click();a.remove();markBackup();toast('백업 파일을 저장했어요 (다운로드 폴더)')}catch(e){toast('파일 저장이 막혀 있어요. 코드 복사를 써주세요')}},
+ bkgst:()=>{const r=readBackup($('#bkin')?.value);if(!r)return toast('올바른 백업 코드가 아니에요. 전체를 빠짐없이 붙여넣어 주세요');const g=r.gst;if(!g||!Number.isInteger(g.n)||g.n<=0)return toast('이 백업에는 뽑기 통계가 없어요');
+  for(const k of ['n','SS','S','A','B','C']){const a=Number.isInteger(g[k])&&g[k]>=0?g[k]:0,b=Number.isFinite(S.gst[k])?S.gst[k]:0;S.gst[k]=a+b}save();closeModal();toast(`뽑기 통계를 복구했어요 (백업 ${fmt(g.n)}장 + 이후 기록)`)},
  bkrestore:()=>{const r=readBackup($('#bkin')?.value);if(!r)return toast('올바른 백업 코드가 아니에요. 전체를 빠짐없이 붙여넣어 주세요');if(!r.started)return toast('비어 있는 백업이에요');pendingRestore=r;
   modal(`<h2>이 백업으로 복구할까요?</h2><div class="card" style="font-size:13px">금화 ${fmt(r.gold)} · 뽑기권 ${r.tickets} · 캐릭터 ${Object.keys(r.owned).length}종 · 보스 클리어 ${r.clr.reduce((a,c)=>a+c.length,0)}개${r.savedAt?`<br><span class="muted">백업 시점: ${new Date(r.savedAt).toLocaleString('ko-KR')}</span>`:''}</div><p class="muted">지금 이 기기의 진행 상황은 이 백업으로 바뀌어요.</p><div class="row"><button class="hot-btn" data-act="bkdo">복구</button><button data-act="backup">취소</button></div>`)},
  bkdo:()=>{if(!pendingRestore)return;const code=S.code;S=pendingRestore;pendingRestore=null;S.code=code;S.started=true;S.lastTick=Math.min(S.lastTick,Date.now());save();closeModal();tab='farm';render();offline();renderTop();toast('복구했어요!')},
