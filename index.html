@@ -217,6 +217,35 @@ h3{font-size:15px;margin:16px 0 8px;color:var(--dim)}
 .exp .bar{height:10px;background:#0006;border:2px solid #000;border-radius:5px;overflow:hidden}.exp .bar i{display:block;height:100%;background:var(--gold)}
 .expp{position:relative;padding:0;background:none;border:none;min-height:0}.expp.on{outline:3px solid var(--gold);outline-offset:1px;border-radius:8px}.expp .expg{position:absolute;top:2px;left:2px;transform:scale(.75);transform-origin:top left}.expp .expok{position:absolute;bottom:2px;right:4px;color:#4ade80;font-weight:900;text-shadow:0 0 3px #000}
 .frm{display:flex;gap:3px}.frm .cc.mini{width:34px}.frl{display:flex;flex-direction:column;gap:6px;margin:8px 0}.frr{display:flex;gap:8px;align-items:center;font-size:13px}.frr .cc.mini{width:44px;flex:0 0 auto}
+.fx{position:absolute;pointer-events:none;translate:-50% -50%;z-index:30}
+.fx.ber{filter:hue-rotate(-25deg) saturate(1.8) drop-shadow(0 0 3px #ff3b2e)}
+.fx.slash{width:17%;height:5px;background:linear-gradient(90deg,transparent,#fff 40%,#fff 60%,transparent);rotate:-40deg;animation:fxslash .42s ease-out forwards;box-shadow:0 0 6px #fff}
+@keyframes fxslash{0%{scale:.2 1;opacity:1}50%{scale:1.2 1;opacity:1}100%{scale:1.3 .4;opacity:0}}
+.fx.xslash{width:16%;aspect-ratio:1}.fx.xslash::before,.fx.xslash::after{content:'';position:absolute;left:0;right:0;top:48%;height:5px;background:linear-gradient(90deg,transparent,#e9d5ff,#a855f7,transparent);box-shadow:0 0 6px #a855f7;animation:fxslash .46s ease-out forwards}
+.fx.xslash::before{rotate:45deg}.fx.xslash::after{rotate:-45deg;animation-delay:.08s}
+.fx.ring{width:13%;aspect-ratio:1;border:4px solid #ffe9a8;border-radius:50%;animation:fxring .52s ease-out forwards}
+@keyframes fxring{0%{scale:.2;opacity:1}100%{scale:2.2;opacity:0}}
+.fx.spark{width:9%;aspect-ratio:1;background:radial-gradient(#fff,#ffd54a 40%,transparent 70%);animation:fxpop .32s steps(3) forwards}.fx.spark.cnt{background:radial-gradient(#fff,#ff9d2e 40%,transparent 70%)}
+@keyframes fxpop{0%{scale:.4;opacity:1}100%{scale:2;opacity:0}}
+.fx.arrow{width:11%;height:4px;background:linear-gradient(90deg,transparent,#c8a46a 30%,#e7d3a8);translate:none;transform-origin:0 50%}
+.fx.arrow::after{content:'';position:absolute;right:-3px;top:50%;translate:0 -50%;border:6px solid transparent;border-left:9px solid #eee}
+.fx.arrow.pierce{background:linear-gradient(90deg,transparent,#7fdcff 20%,#e6f8ff);box-shadow:0 0 8px #7fdcff}
+.fx.orb{width:10%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--c) 55%,transparent 72%);box-shadow:0 0 10px var(--c);animation:fxorb .3s ease-in forwards}
+@keyframes fxorb{0%{translate:-50% -260%;opacity:.3;scale:.6}100%{translate:-50% -50%;opacity:1;scale:1.2}}
+.fx.wave{width:18%;aspect-ratio:1;border-radius:50%;border:4px solid var(--c);box-shadow:0 0 10px var(--c),inset 0 0 8px var(--c);animation:fxring .52s ease-out forwards}.fx.wave.sm{width:13%}
+.fx.smoke{width:7%;aspect-ratio:1;border-radius:50%;background:#555a;animation:fxsmoke .7s ease-out forwards}
+@keyframes fxsmoke{0%{scale:.5;opacity:.9}100%{translate:calc(-50% + var(--dx)) calc(-50% + var(--dy));scale:2.2;opacity:0}}
+.fx.dust{width:4.5%;aspect-ratio:1;background:#b08a5a;animation:fxdust .6s ease-out both}
+@keyframes fxdust{0%{opacity:0;scale:.4}20%{opacity:.85}100%{opacity:0;scale:1.8;translate:-50% -120%}}
+.fx.bang{font:900 26px/1 sans-serif;color:#ff4d4d;text-shadow:1px 1px 0 #000;animation:fxbang .7s ease-out forwards}.fx.bang::before{content:'!'}
+@keyframes fxbang{0%{translate:-50% -40%;scale:.5}30%{translate:-50% -140%;scale:1.3}100%{translate:-50% -150%;opacity:0}}
+.fx.crack{width:10%;aspect-ratio:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1l6 2v5c0 4-3 6-6 7-3-1-6-3-6-7V3z' fill='%23999' stroke='%23000'/%3E%3Cpath d='M8 3l-1 4 2 2-1 4' stroke='%23ff4d4d' stroke-width='1.4' fill='none'/%3E%3C/svg%3E") center/contain no-repeat;animation:fxbang .65s ease-out forwards}
+.fx.cross{width:5.5%;aspect-ratio:1;background:linear-gradient(#4ade80,#4ade80) center/35% 100% no-repeat,linear-gradient(#4ade80,#4ade80) center/100% 35% no-repeat;filter:drop-shadow(0 0 3px #4ade80);animation:fxrise .8s ease-out both}
+@keyframes fxrise{0%{opacity:0;translate:calc(-50% + var(--dx,0px)) -20%}25%{opacity:1}100%{opacity:0;translate:calc(-50% + var(--dx,0px)) -260%}}
+.fx.upar{width:0;height:0;border:9px solid transparent;border-bottom:13px solid #facc15;filter:drop-shadow(0 0 3px #facc15);animation:fxrise .8s ease-out both}
+.fx.shring,.fx.guard{width:16%;aspect-ratio:1;border-radius:50%;border:4px solid #7fdcff;box-shadow:0 0 10px #7fdcff;animation:fxguard .6s ease-out forwards}
+.fx.guard{border-radius:40% 40% 50% 50%;background:#7fdcff22}
+@keyframes fxguard{0%{scale:.6;opacity:0}30%{scale:1.1;opacity:1}100%{scale:1.2;opacity:0}}
 .gnet b{font-size:18px}.gw{color:#4ade80}.gl{color:var(--hot)}
 table.gst{width:100%;border-collapse:collapse;font-size:12px}table.gst th,table.gst td{padding:4px 2px;text-align:right;border-bottom:1px solid #fff1}table.gst th:first-child,table.gst td:first-child{text-align:left}table.gst th{color:var(--dim);font-weight:400}
 .cell{border-radius:0;padding:0;min-height:0;height:100%;width:100%;box-shadow:none;background:#2e5a35;border:0;outline:1px solid #234a2a}
@@ -250,7 +279,7 @@ table.gst{width:100%;border-collapse:collapse;font-size:12px}table.gst th,table.
 .u.e .hp em{background:var(--hot)}
 .u.sel{box-shadow:inset 0 0 0 3px var(--gold);border-radius:4px}
 .u.sel.danger{box-shadow:inset 0 0 0 3px #ff4d6a}
-.u.dead{opacity:0;transition:opacity .4s}
+.u.dead{animation:udie .7s steps(1) forwards}@keyframes udie{0%,30%,60%{opacity:1}15%,45%,75%{opacity:.15}100%{opacity:0}}
 .u.hit i{animation:hit .3s steps(2) 2}
 @keyframes hit{50%{filter:brightness(4)}}
 .pop{position:absolute;font-weight:700;font-size:13px;text-shadow:1px 1px 0 #000,-1px -1px 0 #000;pointer-events:none;translate:-50% 0;animation:up 1s forwards;white-space:nowrap}
@@ -698,6 +727,7 @@ function clean0(o){
  f.code=typeof o.code==='string'&&/^[A-Z0-9]{6}$/.test(o.code)?o.code:'';
  f.savedAt=n(o.savedAt);
  f.autoB=!!o.autoB;
+ f.fx=o.fx!==false; // 전투 이펙트
  f.guideOff=!!o.guideOff; // 행동 미리보기 팝업 끄기
  f.unlockAll=!!o.unlockAll;
  f.patchHide=typeof o.patchHide==='string'?o.patchHide:'';
@@ -763,6 +793,7 @@ function openDeckPop(){const bx=$('#modal .box'),keep=dpShown?bx.scrollTop:0,D=V
 // ---------- 패치노트 (최신이 위) ----------
 // 패치할 때마다 맨 위에 한 항목을 추가하면, 다음 접속 때 패치노트 창이 자동으로 떠요
 const PATCHES=[
+ {v:'1.41',t:'2026-12-27 19:10',items:['기능 추가: 전투 이펙트 — 보병 베기 · 기병 돌격 충격파와 흙먼지 · 방패병 밀치기 · 궁병 화살 · 마법사 속성 마법구와 범위 파동 · 암살자 X자 베기와 은신 연기 · 서포터 치료 십자·버프 화살표·보호막, 도발·약점·수비·쓰러짐 표시, 광폭화 중 붉은 이펙트','편의성 개선: 설정에서 전투 이펙트 켜기/끄기']},
  {v:'1.40',t:'2026-12-27 18:40',items:['기능 추가: 친구대전 (전투 → 친구대전) — 내 주력덱을 대전 코드로 만들어 친구에게 보내고, 받은 코드를 등록해 친구 덱과 자동전투. 같은 친구의 새 코드는 덱만 최신으로 바뀌고 전적은 유지 (최대 20명)']},
  {v:'1.39',t:'2026-12-27 18:10',items:['밸런스 패치: 헬창의 탑에서는 지휘관 초절강화(기본 효과·추가 효과)도 적용되지 않음 — 체단실 훈련 효과만 적용']},
  {v:'1.38',t:'2026-12-27 02:00',items:['기능 추가: 세트 도감 — S·SS급에서 한 종족(7종) 또는 한 속성(5종)을 모두 모으면 모든 캐릭터의 체력·공격력 증가 (S급 세트마다 +0.5%, SS급 세트마다 +1%, 최대 +18%). 덱 화면 도감 옆 [세트 도감] 버튼','기능 추가: 원정 — 캐릭터 3명을 1·4·8시간 원정에 보내 금화·뽑기권 획득. 조건은 속성·종족·병종, 평균 등급이 높을수록 보상 증가 (파밍 → 원정)','편의성 개선: 원정이 끝나면 원정 버튼에, 체단실이 비었거나 50시간을 다 채우면 체단실 버튼에 빨간 점 표시']},
@@ -1474,6 +1505,7 @@ function vSet(){
   <button data-act="reroll"><b>리세마라</b><span class="muted">모든 진행을 지우고 처음부터 다시 시작</span></button>
   <button data-act="patch"><b>패치노트</b><span class="muted">버전별 업데이트 내역 (현재 v${PATCH_V})</span></button>
   <button data-act="coupon"><b>쿠폰</b><span class="muted">쿠폰 코드를 입력하고 보상 받기</span></button>
+  <button data-act="fxtog"><b>전투 이펙트 ${S.fx!==false?'켜짐':'꺼짐'}</b><span class="muted">병종별 공격·치료·이동 효과 (끄면 숫자와 번쩍임만 보여요)</span></button>
   <div class="row"><button data-act="snd" data-v="bgm">배경음 ${S.snd.bgm?'켜짐':'꺼짐'}</button><button data-act="snd" data-v="sfx">효과음 ${S.snd.sfx?'켜짐':'꺼짐'}</button></div>
   <button data-act="gstat"><b>뽑기 통계</b><span class="muted">지금까지 뽑은 카드 ${fmt(S.gst.n)}장 · 등급별 개수와 비율</span></button>
   <button data-act="backup"><b>백업 · 복구</b><span class="muted">인터넷 기록을 지워도 진행을 되살릴 수 있게 저장 · 마지막 백업: ${S.lastBackup?new Date(S.lastBackup).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'없음'}</span></button>
@@ -1624,6 +1656,7 @@ function drawLadder(p){
 const DACT={
  dream:()=>{farmSub='dream';render()},
  setcol:()=>setModal(),
+ fxtog:()=>{S.fx=S.fx===false;save();render();toast(S.fx?'전투 이펙트를 켰어요':'전투 이펙트를 껐어요')},
  frnick:()=>{const v=($('#frnick')?.value||'').trim().slice(0,12);S.nick=v;save();toast(v?`닉네임: ${v}`:'닉네임을 지웠어요')},
  frmake:()=>{const nk=($('#frnick')?.value||'').trim().slice(0,12);if(nk!==S.nick){S.nick=nk;save()}if(!S.nick)return toast('닉네임을 먼저 정해주세요');const code=makeVsCode();if(!code)return toast('주력덱 5명이 필요해요');
   const done=()=>toast('대전 코드를 복사했어요. 친구에게 붙여넣어 보내세요');
@@ -1856,18 +1889,46 @@ function predict(a,t,fx=a.x,fy=a.y,mv=0){const s=defOf(t),cover=coverOk(a,t,s),v
  const dm=rawDmg(a,v,dist(fx,fy,t.x,t.y),mv,fx,fy),ok=s&&isMeleeAtk(a)&&!(v===s&&s.hp+(s.shield||0)<=dm);return{def:v,cover,dm,cnt:ok?cntDmg(s,a):0,sh:ok?s:null}}
 function flash(t){if(SIM)return;const el=document.getElementById('u-'+t.id);if(!el)return;el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit')}
 function popAt(t,text,cls){if(SIM)return;const e=document.createElement('div');e.className='pop '+(cls||'');e.textContent=text;e.style.left=(t.x+.5)*100/BW+'%';e.style.top=t.y*100/BH+'%';document.querySelector('.units')?.appendChild(e);setTimeout(()=>e.remove(),1100)}
+// ===== 전투 이펙트 (병종별) — 설정에서 끌 수 있음. 계산(SIM) 중에는 그리지 않음 =====
+const fxOn=()=>!SIM&&S.fx!==false&&!!document.querySelector('.units');
+function fxEl(cls,x,y,ms,css){const L=document.querySelector('.units');if(!L)return null;const e=document.createElement('div');e.className='fx '+cls+(berMul()>1?' ber':'');e.style.left=(x+.5)*100/BW+'%';e.style.top=(y+.5)*100/BH+'%';if(css)for(const k in css)k.startsWith('--')?e.style.setProperty(k,css[k]):e.style[k]=css[k];L.appendChild(e);setTimeout(()=>e.remove(),ms);return e}
+const fxCell=()=>{const L=document.querySelector('.units');return L?L.clientWidth/BW:40};
+function fxFly(cls,a,b,ms,css){const e=fxEl(cls,a.x,a.y,ms+60,css);if(!e)return;const L=document.querySelector('.units'),dx=(b.x-a.x)*L.clientWidth/BW,dy=(b.y-a.y)*L.clientHeight/BH,ang=Math.atan2(dy,dx)*180/Math.PI;
+ e.animate([{transform:`translate(-50%,-50%) rotate(${ang}deg)`},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) rotate(${ang}deg)`}],{duration:ms,easing:'linear',fill:'forwards'})}
+function fxKnock(u,from){const el=document.getElementById('u-'+u.id);if(!el)return;const c=fxCell(),dx=Math.sign(u.x-from.x)*c*0.18,dy=Math.sign(u.y-from.y)*c*0.18;el.animate([{translate:'0 0'},{translate:`${dx}px ${dy}px`},{translate:'0 0'}],{duration:260,easing:'ease-out'})}
+function fxSmoke(x,y){for(let k=0;k<4;k++)fxEl('smoke',x,y,700,{'--dx':(k%2?1:-1)*(8+k*5)+'px','--dy':-(6+k*4)+'px',animationDelay:k*60+'ms'})}
+function fxDust(fx,fy,tx,ty){const n=Math.max(1,Math.abs(tx-fx)+Math.abs(ty-fy));for(let k=0;k<=n;k++){const x=fx+(tx-fx)*k/n,y=fy+(ty-fy)*k/n;fxEl('dust',x,y,600,{animationDelay:k*40+'ms'})}}
+const FX={
+ atk(a,t,v,r,ws){if(!fxOn())return;const k=a.c.cls;
+  if(k==='inf'){fxEl('slash',v.x,v.y,420);if(a.c.cls==='inf'&&t.weak)fxEl('crack',v.x,v.y,600)}
+  else if(k==='cav'){fxEl('ring',v.x,v.y,520);fxEl('spark',v.x,v.y,320)}
+  else if(k==='shd'){fxKnock(v,a);fxEl('spark',v.x,v.y,320)}
+  else if(k==='arc'){fxFly('arrow'+(xOf(a.side)==='water-griffin'?' pierce':''),a,v,220);setTimeout(()=>fxOn()&&fxEl('spark',v.x,v.y,300),210)}
+  else if(k==='mag'){const col=EL[a.c.el].c;fxEl('orb',v.x,v.y,420,{'--c':col});setTimeout(()=>{if(!fxOn())return;fxEl('wave',v.x,v.y,520,{'--c':col});for(const o of r.spl||[])fxEl('wave sm',o.x,o.y,480,{'--c':col})},260)}
+  else if(k==='asn'){fxEl('xslash',v.x,v.y,460);if(ws){fxSmoke(a.x,a.y)}}
+  else fxEl('spark',v.x,v.y,300);
+  if(r.cover)fxEl('guard',v.x,v.y,500);
+  if(r.cnt)setTimeout(()=>fxOn()&&fxEl('spark cnt',a.x,a.y,320),280)},
+ move(u,fx,fy){if(!fxOn()||!B||B.phase!=='battle')return;if(u.c.cls==='cav')fxDust(fx,fy,u.x,u.y);if(u.tau)fxEl('bang',u.x,u.y,700)},
+ heal(t,sh){if(!fxOn())return;for(let k=0;k<3;k++)fxEl('cross',t.x,t.y,800,{'--dx':(k-1)*10+'px',animationDelay:k*90+'ms'});if(sh)fxEl('shring',t.x,t.y,700)},
+ buff(t){if(!fxOn())return;fxEl('upar',t.x,t.y,800);fxEl('upar',t.x,t.y,800,{'--dx':'10px',animationDelay:'120ms'})},
+ def(t){if(!fxOn())return;fxEl('guard',t.x,t.y,600)},
+ weak(u){if(fxOn())fxEl('crack',u.x,u.y,650)},
+ stealth(u){if(fxOn())fxSmoke(u.x,u.y)}};
+
 function doAttack(a,t,mv=0){
  const tn=t.c.cls==='inf'&&zocAt(a,a.x,a.y,a.px??a.x,a.py??a.y)&&dist(a.x,a.y,t.x,t.y)===1; // 도발에 걸려 보병을 공격 → 약점
  const r=predict(a,t,a.x,a.y,mv),v=r.def,sup=mult(a.c.el,v.c.el,boostOf(a))>1,amb=((a.c.cls==='asn'&&a.stealth&&xOf(t.side)!=='water-tiger')||(a.c.cls==='arc'&&xOf(a.side)==='water-griffin'))&&defOf(t)&&!r.cover,bf=a.buff,ws=a.c.cls==='asn'&&a.stealth;
+ if(fxOn())FX.atk(a,t,v,{...r,spl:a.c.cls==='mag'?splashOf(a,t):[]},ws);
  const absb=hurt(v,r.dm);sfx(sup?'crit':'atk');
  popAt(v,(r.cover?'수비 ':'')+(sup?'상성 ':'')+'-'+r.dm+(absb?` (보호막 ${absb})`:''),sup?'sup':'');flash(v);
  let log=`${a.c.n} → ${t.c.n}`+(r.cover?` · ${v.c.n}이(가) 대신 맞음`:'')+` -${r.dm}`+(amb?' (수비 무시)':'')+(bf?' (버프)':'')+(v.hp<=0?` · ${v.c.n} 쓰러짐`:'');
  a.buff=0;
  if(r.cnt){const s=r.sh;hurt(a,r.cnt);s.buff=0;if(!SIM)setTimeout(()=>{popAt(a,'반격 -'+r.cnt,'cnt');flash(a)},280);log+=` · ${s.c.n} 반격 -${r.cnt}`+(a.hp<=0?` · ${a.c.n} 쓰러짐`:'')}
  if(a.c.cls==='mag'){for(const o of splashOf(a,t)){const dm=Math.max(1,Math.floor(rawDmg(a,o,1)*splashMul(a)+1e-9));hurt(o,dm);popAt(o,'범위 -'+dm,'');flash(o);log+=` · ${o.c.n} -${dm}`+(o.hp<=0?' 쓰러짐':'')}}
- if(a.c.cls==='asn'&&a.stealth){a.stealth=false;a.stOff=B.no;log+=' · 은신 풀림'}
- if(ws&&v.hp<=0&&a.hp>0&&!a.rst&&xOf(a.side)==='fire-rabbit'){a.stealth=true;a.rst=true;if(!SIM)setTimeout(()=>popAt(a,'다시 은신','heal'),420);log+=' · 잔불: 다시 은신'} // 불 토끼 지휘관: 은신 공격으로 처치하면 다시 은신 (캐릭터마다 1회)
- if(tn&&a.hp>0&&!a.weak){a.weak=true;if(!SIM)setTimeout(()=>popAt(a,'약점','cnt'),420);log+=` · ${a.c.n} 약점`}
+ if(a.c.cls==='asn'&&a.stealth){a.stealth=false;a.stOff=B.no;log+=' · 은신 풀림';if(!SIM)FX.stealth(a)}
+ if(ws&&v.hp<=0&&a.hp>0&&!a.rst&&xOf(a.side)==='fire-rabbit'){a.stealth=true;a.rst=true;if(!SIM){setTimeout(()=>popAt(a,'다시 은신','heal'),420);FX.stealth(a)}log+=' · 잔불: 다시 은신'} // 불 토끼 지휘관: 은신 공격으로 처치하면 다시 은신 (캐릭터마다 1회)
+ if(tn&&a.hp>0&&!a.weak){a.weak=true;if(!SIM){setTimeout(()=>popAt(a,'약점','cnt'),420);FX.weak(a)}log+=` · ${a.c.n} 약점`}
  return log}
 // 궁병 후퇴사격: 공격 후 뒤쪽(아군은 아래, 적은 위)으로 최대 2칸, 막히면 그 앞에서 멈춤
 function retreat(u){const dy=u.side==='p'?1:-1;let n=0;while(n<2){const ny=u.y+dy;if(!inB(u.x,ny)||at(u.x,ny))break;u.y=ny;n++}return n}
@@ -1880,14 +1941,14 @@ const healRoom=(h,o)=>o.max-o.hp+(DG(h)?Math.max(0,shCap(o)-(o.shield||0)):0); /
 const healSpl=(h,t)=>!DG(h)?[]:B.units.filter(o=>o!==t&&o.hp>0&&o.side===t.side&&healRoom(h,o)>0&&Math.abs(o.x-t.x)<=1&&Math.abs(o.y-t.y)<=1);
 function healGive(h,o,amt){const v=Math.min(amt,o.max-o.hp);o.hp+=v;let sh=0;if(DG(h)){sh=Math.min(amt-v,Math.max(0,shCap(o)-(o.shield||0)));o.shield=(o.shield||0)+sh}return[v,sh]}
 const healTxt=([v,sh])=>`+${v}`+(sh?` (보호막 +${sh})`:'');
-function doHeal(h,t){const H=healAmt(h),r=healGive(h,t,H);popAt(t,healTxt(r),'heal');let log=`${h.c.n} → ${t.c.n} 치료 ${healTxt(r)}`;
- for(const o of healSpl(h,t)){const q=healGive(h,o,Math.floor(H*0.5));if(q[0]||q[1]){popAt(o,healTxt(q),'heal');log+=` · ${o.c.n} ${healTxt(q)}`}}
+function doHeal(h,t){const H=healAmt(h),r=healGive(h,t,H);popAt(t,healTxt(r),'heal');if(!SIM)FX.heal(t,r[1]);let log=`${h.c.n} → ${t.c.n} 치료 ${healTxt(r)}`;
+ for(const o of healSpl(h,t)){const q=healGive(h,o,Math.floor(H*0.5));if(q[0]||q[1]){popAt(o,healTxt(q),'heal');if(!SIM)FX.heal(o,q[1]);log+=` · ${o.c.n} ${healTxt(q)}`}}
  h.buff=0;sfx('gacha');return log}
 // 피해 적용: 보호막이 먼저 흡수
 function hurt(u,dm){const a=Math.min(u.shield||0,dm);if(a)u.shield-=a;u.hp=Math.max(0,u.hp-(dm-a));return a}
-function doBuff(h,t){const v=buffAmt(h);h.buff=0;t.buff=v;popAt(t,'공격 +'+t.buff,'sup');sfx('gacha');return `${h.c.n} → ${t===h?'자신':t.c.n} 버프 (공격력 +${t.buff})`}
-function doDefend(s,t){s.def=t.id;s.defMv=s.lm||0;popAt(t,'수비','sup');sfx('move');return `${s.c.n} 수비 → ${t===s?'자신':t.c.n+' · 자신'}`}
-function moveUnit(u,p){u.px=u.x;u.py=u.y;u.lm=p.d??(Math.abs(p.x-u.x)+Math.abs(p.y-u.y));u.x=p.x;u.y=p.y;if(zocAt(u,u.x,u.y,u.px,u.py))u.tau=true} // tau: 도발에 걸림 → 이번 턴 추가 이동 불가. lm: 이번 행동 직전 이동 칸 수
+function doBuff(h,t){const v=buffAmt(h);h.buff=0;t.buff=v;popAt(t,'공격 +'+t.buff,'sup');if(!SIM)FX.buff(t);sfx('gacha');return `${h.c.n} → ${t===h?'자신':t.c.n} 버프 (공격력 +${t.buff})`}
+function doDefend(s,t){s.def=t.id;s.defMv=s.lm||0;popAt(t,'수비','sup');if(!SIM)FX.def(t);sfx('move');return `${s.c.n} 수비 → ${t===s?'자신':t.c.n+' · 자신'}`}
+function moveUnit(u,p){u.px=u.x;u.py=u.y;u.lm=p.d??(Math.abs(p.x-u.x)+Math.abs(p.y-u.y));u.x=p.x;u.y=p.y;if(zocAt(u,u.x,u.y,u.px,u.py))u.tau=true;if(!SIM)FX.move(u,u.px,u.py)} // tau: 도발에 걸림 → 이번 턴 추가 이동 불가. lm: 이번 행동 직전 이동 칸 수
 // 진영의 차례가 시작될 때: 그 진영 방패병의 수비 해제, 은신이 풀린 뒤 세 차례를 보낸 암살자는 다시 은신
 function sideStart(side){B.units.forEach(u=>{if(u.side!==side||u.hp<=0)return;u.lm=0;u.weak=false;u.tau=false;u.px=u.x;u.py=u.y;if(u.c.cls==='shd')u.def=null;})}
 
