@@ -885,11 +885,8 @@ function openDeckPop(){const bx=$('#modal .box'),keep=dpShown?bx.scrollTop:0,D=V
 // ---------- 패치노트 (최신이 위) ----------
 // 패치할 때마다 맨 위에 한 항목을 추가하면, 다음 접속 때 패치노트 창이 자동으로 떠요
 const PATCHES=[
- {v:'1.46',t:'2026-12-28 01:15',items:['편의성 개선: 무한의 탑 덱은 시작 전에만 바꿀 수 있고, 시작하면 끝날 때까지 고정 (층 미리보기의 [덱 변경] 제거)']},
- {v:'1.45',t:'2026-12-28 01:30',items:['밸런스 패치: 무한의 탑 보상 2배 — 층마다 2,000G + 층×400G, 5층마다 뽑기권(5층 6장 · 10층 8장 …), 10층 수문장마다 뽑기권 +10','기능 추가: 무한의 탑 시작 유물 — 시작할 때 일반 유물 3개 중 1개를 골라요','편의성 개선: 무한의 탑 시작 화면과 층 미리보기에 [덱 변경] 추가 (도전 중에 바꾸면 적 전투력도 바뀐 덱 기준으로 맞춰짐)','버그 수정: 보스전 · 시련의 탑 [덱 변경] 창에서 [이 덱으로 도전] 버튼이 사라진 문제']},
- {v:'1.44',t:'2026-12-27 23:00',items:['기능 추가: 무한의 탑 — 전투 탭 시련의 탑과 친구대전 사이. 강화·각성·초월·체단실·세트 도감 없이 기본 능력치와 지휘관 초절강화만으로 도전','기능 추가: 1층 적은 내 덱과 같은 전투력, 층마다 2%씩 강해짐 (10층마다 수문장 +10%, 11층부터 적 지휘관 추가 효과) · 적 조합과 필드 타일은 매번 무작위 (층이 높을수록 타일 증가)','기능 추가: 3층마다 유물 3개 중 1개 선택 — 일반·희귀·전설 등급, 50종 이상, 내 덱에 없는 병종·속성·종족 유물은 나오지 않음','기능 추가: 지면 쌓인 보상을 한 번에 정산 (층마다 골드, 5층마다 뽑기권, 10층마다 뽑기권 추가) · 자동전투 불가','기능 추가: 도전 중 게임을 끄면 다음에 그 층에서 이어서 도전 (전투 도중 끄면 패배로 정산)']},
- {v:'1.43',t:'2026-12-27 21:05',items:['편의성 개선: 보스전 스테이지 칸의 필드 타일 개수 표시 제거 (타일 종류는 미리보기에서 확인)']},
- {v:'1.42',t:'2026-12-27 21:30',items:['기능 추가: 다이아·챌린저 리그 스테이지 5배 — 스테이지마다 같은 전투력의 5칸 (n-1은 기존 스테이지, n-2~n-5는 다른 적 조합 + 필드 타일, 칸마다 첫 클리어 보상)','기능 추가: 필드 타일 14종 — 암벽 · 늪 · 순풍 · 안개 · 성역 · 저주받은 땅 · 용암 · 그림자 · 폭풍 · 전장의 북 · 속성 제단 · 종족 성지 · 병종 훈련장 · 병종 함정 (그 칸에 선 캐릭터에게만 적용, 빈 칸을 누르면 설명)','기능 추가: 방패병 2명 · 서포터 2명 · 딜러 4명 등 다양한 적 조합','자동전투 개선: 필드 타일을 AI 계산에 반영','편의성 개선: 예전 다이아·챌린저 클리어 기록은 각 스테이지 첫 칸(n-1) 클리어로 옮김']},
+ {v:'1.46',t:'2026-12-28 01:30',items:['기능 추가: 무한의 탑 (전투 → 시련의 탑 아래) — 강화·각성·초월·체단실·세트 도감 없이 기본 능력치와 지휘관 초절강화만으로 도전. 덱은 시작 전에만 고르고, 자동전투는 불가','기능 추가: 1층 적은 내 덱과 같은 전투력, 층마다 2%씩 강해짐 (10층마다 수문장, 11층부터 적 지휘관 효과) · 적 조합과 필드 타일은 매번 무작위','기능 추가: 유물 — 시작할 때 일반 유물 1개, 이후 3층마다 3개 중 1개 선택 (내 덱과 관련 있는 것만 등장)','기능 추가: 보상은 지면 한 번에 정산 — 층마다 1,500G + 층×300G, 5층마다 뽑기권, 10층 수문장마다 뽑기권 +7','버그 수정: 보스전 · 시련의 탑 [덱 변경] 창의 [이 덱으로 도전] 버튼이 사라진 문제']},
+ {v:'1.43',t:'2026-12-27 21:30',items:['기능 추가: 다이아·챌린저 리그 스테이지 5배 — 스테이지마다 같은 전투력의 5칸 (n-1은 기존 스테이지, n-2~n-5는 새 적 조합 + 필드 타일), 칸마다 첫 클리어 보상','기능 추가: 필드 타일 14종 — 암벽 · 늪 · 순풍 · 안개 · 성역 · 저주받은 땅 · 용암 · 그림자 · 폭풍 · 전장의 북 · 속성 제단 · 종족 성지 · 병종 훈련장 · 병종 함정 (그 칸에 선 캐릭터에게만 적용, 빈 칸을 누르면 설명)']},
  {v:'1.41',t:'2026-12-27 19:10',items:['기능 추가: 전투 이펙트 — 보병 베기 · 기병 돌격 충격파와 흙먼지 · 방패병 밀치기 · 궁병 화살 · 마법사 속성 마법구와 범위 파동 · 암살자 X자 베기와 은신 연기 · 서포터 치료 십자·버프 화살표·보호막, 도발·약점·수비·쓰러짐 표시, 광폭화 중 붉은 이펙트','편의성 개선: 설정에서 전투 이펙트 켜기/끄기']},
  {v:'1.40',t:'2026-12-27 18:40',items:['기능 추가: 친구대전 (전투 → 친구대전) — 내 주력덱을 대전 코드로 만들어 친구에게 보내고, 받은 코드를 등록해 친구 덱과 자동전투. 같은 친구의 새 코드는 덱만 최신으로 바뀌고 전적은 유지 (최대 20명)']},
  {v:'1.39',t:'2026-12-27 18:10',items:['밸런스 패치: 헬창의 탑에서는 지휘관 초절강화(기본 효과·추가 효과)도 적용되지 않음 — 체단실 훈련 효과만 적용']},
@@ -1963,7 +1960,7 @@ function infFloor(run,f){const r=rng(run.seed+f*7919+1),pool=shuffle(CH.filter(c
  const base=team.reduce((a,c)=>a+1000*GM[c.g],0),target=infTarget(run,f),all=genTiles(r,team),nt=Math.min(8,2+Math.floor(f/3)),tiles={};
  Object.keys(all).slice(0,nt).forEach(k=>tiles[k]=all[k]); // 높이 올라갈수록 필드 타일이 늘어나요 (1층 2칸 → 18층부터 최대 8칸)
  return{team:formation2(team,r),m:target/base,eCmd:lead?lead.id:null,tiles,boss,target}}
-const infReward=f=>({g:2000+400*f,t:(f%5===0?(2+f/5)*2:0)+(f%10===0?10:0)}); // v1.45 보상 2배 // 층마다 골드, 5층마다 뽑기권, 10층(수문장)마다 뽑기권 +5
+const infReward=f=>({g:1500+300*f,t:(f%5===0?Math.round(1.5*(2+f/5)):0)+(f%10===0?7:0)}); // 층마다 골드, 5층마다 뽑기권(5층 5장 · 10층 6장 · 15층 8장 …), 10층 수문장마다 +7 // 층마다 골드, 5층마다 뽑기권, 10층(수문장)마다 뽑기권 +5
 const infSum=F=>{let g=0,t=0;for(let f=1;f<=F;f++){const r=infReward(f);g+=r.g;t+=r.t}return{g,t}};
 function infDeck(){const run=S.inf.run;if(true||!run||S.deck.length<5||S.deck.join()===run.deck.join())return;run.deck=[...S.deck];run.p0=deckPower(run.deck,c=>1000*GM[c.g]);save();toast('무한의 탑 덱을 바꿨어요 (적 전투력도 이 덱 기준)')}
 function infSettle(){const I=S.inf,run=I.run;if(!run)return null;const k=1+(relAgg(run.rel).gold||0),g=Math.round(run.acc.g*k),t=Math.round(run.acc.t*k),nb=run.fl>I.best;
@@ -1976,7 +1973,7 @@ function vInf(){const I=S.inf;let run=I.run;
  if(!run){const ex=[10,20,30].map(F=>{const r=infSum(F);return `${F}층 ${fmt(r.g)}G · 뽑기권 ${r.t}장`}).join('<br>');
   return `${back()}<h2>무한의 탑</h2>${rules}
   <div class="card"><div class="row" style="justify-content:space-between"><span>최고 기록 <b>${I.best}층</b></span><span class="muted">도전 ${I.runs}회${I.last?` · 지난번 ${I.last.fl}층`:''}</span></div>
-  <p class="muted" style="margin:8px 0 0">보상: 층마다 2,000G + 층×400G · 5층마다 뽑기권(5층 6장, 10층 8장 …) · 10층 수문장마다 뽑기권 +10</p><p class="muted" style="margin:6px 0 0">누적 예시<br>${ex}</p></div>
+  <p class="muted" style="margin:8px 0 0">보상: 층마다 1,500G + 층×300G · 5층마다 뽑기권(5층 5장, 10층 6장, 15층 8장 …) · 10층 수문장마다 뽑기권 +7</p><p class="muted" style="margin:6px 0 0">누적 예시<br>${ex}</p></div>
   <div class="card"><b>도전할 덱</b> <span class="muted">(시작하면 끝날 때까지 바꿀 수 없어요)</span>${S.deck.length===5?`<div class="res-grid" style="margin-top:8px">${S.deck.map(id=>mcard(C_[id])).join('')}</div><p class="muted" style="margin:6px 0 0">기본 전투력 ${fmt(deckPower(S.deck,c=>1000*GM[c.g]))} (강화 제외 · 지휘관 효과 포함)</p>`:'<p class="muted">덱 5명을 먼저 채워주세요.</p>'}</div>
   <div class="row"><button class="hot-btn" data-act="infstart" ${S.deck.length<5?'disabled':''}>무한의 탑 도전 시작</button><button data-act="dpopen" data-v="inf|0">덱 변경</button></div>`}
  if(run.pick)run.pick=run.pick.filter(k=>RELK[k]);if(run.pick&&!run.pick.length)run.pick=null;
