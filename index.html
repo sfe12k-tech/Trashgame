@@ -246,6 +246,25 @@ h3{font-size:15px;margin:16px 0 8px;color:var(--dim)}
 .fx.shring,.fx.guard{width:16%;aspect-ratio:1;border-radius:50%;border:4px solid #7fdcff;box-shadow:0 0 10px #7fdcff;animation:fxguard .6s ease-out forwards}
 .fx.guard{border-radius:40% 40% 50% 50%;background:#7fdcff22}
 @keyframes fxguard{0%{scale:.6;opacity:0}30%{scale:1.1;opacity:1}100%{scale:1.2;opacity:0}}
+.cell[data-i]::after{content:attr(data-i);position:absolute;left:3px;top:2px;font:700 11px/1 sans-serif;color:#fffc;text-shadow:1px 1px 0 #000;pointer-events:none}.cell{position:relative}
+.tl-rock{background:repeating-linear-gradient(45deg,#5b5560 0 6px,#4a4450 6px 12px)!important;box-shadow:inset 0 0 0 3px #2c2830}
+.tl-swamp{background:radial-gradient(circle at 30% 60%,#4a6b3a 0 18%,transparent 19%),radial-gradient(circle at 70% 35%,#4a6b3a 0 14%,transparent 15%),#3a5230!important}
+.tl-wind{background:linear-gradient(90deg,#2e5a35,#3f7a52,#2e5a35)!important}
+.tl-fog{background:linear-gradient(#cfd8e2aa,#9aa6b3aa),#2e5a35!important}
+.tl-sanct{box-shadow:inset 0 0 0 3px #facc15aa,inset 0 0 14px #facc1566!important}
+.tl-curse{background:linear-gradient(#3b0a3faa,#24062aaa),#2e5a35!important;box-shadow:inset 0 0 10px #a855f7}
+.tl-lava{background:radial-gradient(circle at 40% 40%,#ffb020,#ff5a12 45%,#7a1405)!important;animation:fireB 1.2s ease-in-out infinite alternate}
+.tl-shadow{background:linear-gradient(#0a0f1fcc,#111a33cc),#2e5a35!important}
+.tl-storm{background:linear-gradient(135deg,#3b4a6b,#1f2a44)!important;box-shadow:inset 0 0 10px #7fdcff88}
+.tl-drum{box-shadow:inset 0 0 0 3px #ff7a45aa!important}
+.tl-altar{box-shadow:inset 0 0 0 3px #e9d5ffaa,inset 0 0 12px #e9d5ff55!important}
+.tl-shrine{box-shadow:inset 0 0 0 3px #86efacaa!important}
+.tl-camp{box-shadow:inset 0 0 0 3px #93c5fdaa!important}
+.tl-trap{box-shadow:inset 0 0 0 3px #ff4d4daa,inset 0 0 12px #ff4d4d55!important}
+.st.sub b{font-size:12px}.st.sub{opacity:.95}
+.tchip{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:4px;margin-right:6px;font-size:13px;vertical-align:middle;overflow:hidden}.tchip .wchip{width:18px;height:18px}.tchip .rchip,.tchip .ic{width:20px;height:20px}
+.tsum .tline{display:flex;align-items:center;gap:2px;margin:6px 0;font-size:12px;flex-wrap:wrap}
+.tmap{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;width:120px;margin:8px auto 0}.tmap i{aspect-ratio:1;background:#2e5a35;border-radius:2px;font:700 9px/1 sans-serif;display:flex;align-items:center;justify-content:center;font-style:normal;overflow:hidden}.tmap i.en{background:#5a2e35}.tmap i.me{background:#2e3f5a}.tmap i .wchip,.tmap i .rchip,.tmap i .ic{width:12px;height:12px}
 .gnet b{font-size:18px}.gw{color:#4ade80}.gl{color:var(--hot)}
 table.gst{width:100%;border-collapse:collapse;font-size:12px}table.gst th,table.gst td{padding:4px 2px;text-align:right;border-bottom:1px solid #fff1}table.gst th:first-child,table.gst td:first-child{text-align:left}table.gst th{color:var(--dim);font-weight:400}
 .cell{border-radius:0;padding:0;min-height:0;height:100%;width:100%;box-shadow:none;background:#2e5a35;border:0;outline:1px solid #234a2a}
@@ -683,18 +702,81 @@ const DCOMBO=[];for(let a=0;a<5;a++)for(let b=a;b<5;b++)for(let c=b;c<5;c++)DCOM
 const BOSS_P0=5500,BOSS_P1=19446,BOSS_STEPS=6*7-1;
 const bossPower=(li,i)=>BOSS_P0*(BOSS_P1/BOSS_P0)**((li*7+(i-2)/5)/BOSS_STEPS);
 const bossBonus=(li,i)=>bossPower(li,i)/(5000*GM[LEAGUES[li].g])-1; // 적 5명 체력·공격력에 곱할 보정
+const pick=(r,a)=>a[Math.floor(r()*a.length)];
+// ===== 필드 타일 (다이아·챌린저 보스전): 전장 곳곳에 놓이는 칸. 그 칸에 선 캐릭터에게만 적용 =====
+const TILE={
+ rock:{n:'암벽',d:'지나갈 수도, 설 수도 없어요.',i:''},
+ swamp:{n:'늪',d:'들어갈 때 이동 2칸을 써요.',i:'≈'},
+ wind:{n:'순풍',d:'이 칸에서 출발하면 이동 +1.',i:'»'},
+ fog:{n:'안개',d:'이 칸에 선 캐릭터는 2칸 이상 떨어진 공격을 30% 덜 받아요.',i:'░'},
+ sanct:{n:'성역',d:'자기 차례가 시작될 때 최대 체력의 5% 회복, 받는 치료 +50%.',i:'✚'},
+ curse:{n:'저주받은 땅',d:'이 칸에 선 캐릭터는 치료·보호막을 받지 못해요.',i:'☠'},
+ lava:{n:'용암',d:'자기 차례가 끝날 때 이 칸에 있으면 최대 체력의 10% 피해.',i:''},
+ shadow:{n:'그림자',d:'암살자가 이 칸에서 공격하면 피해 +30%.',i:'☾'},
+ storm:{n:'폭풍',d:'마법사가 이 칸에서 공격하면 범위마법 주변 피해 100%.',i:'ϟ'},
+ drum:{n:'전장의 북',d:'이 칸에서 공격하면 피해 +20%.',i:'♪'},
+ altar:{n:'속성 제단',d:v=>`${EL[v].n} 속성 캐릭터가 이 칸에서 공격하면 피해 +25%.`,i:'◆'},
+ shrine:{n:'종족 성지',d:v=>`${RACEN[v]}족 캐릭터가 이 칸에 서 있으면 받는 피해 −25%.`,i:'⌂'},
+ camp:{n:'훈련장',d:v=>v==='hea'?'서포터가 이 칸에서 치료·버프하면 효과 +25%.':v==='shd'?'방패병이 이 칸에 서 있으면 받는 피해 −25%.':`${ig(CLS[v].n)} 이 칸에서 공격하면 피해 +25%.`,i:''},
+ trap:{n:'함정',d:v=>`${ig(CLS[v].n)} 이 칸에 서 있으면 받는 피해 +25%.`,i:'✕'}};
+function ig(w){const c=w.charCodeAt(w.length-1)-0xAC00;return w+(c>=0&&c%28?'이':'가')}
+const tchipIcon=(t,txt)=>t.k==='altar'?(txt?EL[t.v].n[0]:icon(ELICON[t.v],'elchip')):t.k==='shrine'?(txt?RACEN[t.v][0]:rchip(t.v)):t.k==='camp'||t.k==='trap'?(txt?(t.k==='trap'?'✕':'')+CLS[t.v].n[0]:`<span class="wchip" style="background-image:url(${wicon(t.v)})"></span>${t.k==='trap'?'✕':''}`):TILE[t.k].i;
+const tileName=t=>t.k==='altar'?`${EL[t.v].n}의 제단`:t.k==='shrine'?`${RACEN[t.v]}족 성지`:t.k==='camp'?`${CLS[t.v].n} 훈련장`:t.k==='trap'?`${CLS[t.v].n} 함정`:TILE[t.k].n;
+const tileDesc=t=>{const d=TILE[t.k].d;return typeof d==='function'?d(t.v):d};
+const tileAt=(x,y)=>B&&B.tiles?B.tiles[y*BW+x]||null:null;
+const isRock=(x,y)=>tileAt(x,y)?.k==='rock';
+function tileMul(a,t,fx,fy,d){if(!B||!B.tiles)return 1;let m=1;const ta=tileAt(fx,fy),tt=tileAt(t.x,t.y);
+ if(ta){if(ta.k==='drum')m*=1.2;else if(ta.k==='shadow'&&a.c.cls==='asn')m*=1.3;else if(ta.k==='altar'&&a.c.el===ta.v)m*=1.25;else if(ta.k==='camp'&&a.c.cls===ta.v)m*=1.25}
+ if(tt){if(tt.k==='fog'&&d>=2)m*=0.7;else if(tt.k==='shrine'&&t.c.race===tt.v)m*=0.75;else if(tt.k==='trap'&&t.c.cls===tt.v)m*=1.25;else if(tt.k==='camp'&&tt.v==='shd'&&t.c.cls==='shd')m*=0.75}
+ return m}
+function lavaTick(side){if(!B.tiles)return;for(const u of B.units)if(u.hp>0&&u.side===side&&tileAt(u.x,u.y)?.k==='lava'){const dm=Math.max(1,Math.floor(u.max*0.1));hurt(u,dm);if(!SIM){popAt(u,'용암 -'+dm,'');flash(u)}}}
+function sanctTick(side){if(!B||!B.tiles)return;for(const u of B.units)if(u.hp>0&&u.side===side&&tileAt(u.x,u.y)?.k==='sanct'){const v=Math.min(Math.floor(u.max*0.05),u.max-u.hp);if(v>0){u.hp+=v;if(!SIM)popAt(u,'+'+v,'heal')}}}
+// 타일 배치: 가운데 6줄(배치 줄·불타는 줄 제외)에 4~8칸, 스테이지마다 테마 2~3종
+const TILE_POOL=['rock','swamp','wind','fog','sanct','curse','lava','shadow','storm','drum','altar','shrine','camp','trap'];
+function genTiles(r,team){
+ for(let at=0;at<60;at++){const kinds=shuffle(TILE_POOL,r).slice(0,2+Math.floor(r()*2)),n=4+Math.floor(r()*5),out={};
+  let g=0;while(Object.keys(out).length<n&&g++<200){const x=Math.floor(r()*BW),y=2+Math.floor(r()*6),key=y*BW+x;if(out[key])continue;const k=kinds[Math.floor(r()*kinds.length)];
+   const t={k};if(k==='altar')t.v=pick(r,[...team.map(p=>C_[p.id].el),...ELS]);if(k==='shrine')t.v=pick(r,[...team.map(p=>C_[p.id].race),...Object.keys(RACEN)]);if(k==='camp'||k==='trap')t.v=pick(r,Object.keys(CLS));out[key]=t}
+  // 암벽은 3칸까지, 위아래가 막히지 않아야 함
+  const rocks=Object.keys(out).filter(k=>out[k].k==='rock');if(rocks.length>3)continue;
+  const seen=new Set(),q=[];for(let x=0;x<BW;x++){q.push([x,BH-1]);seen.add(x+','+(BH-1))}let ok=false;
+  while(q.length){const [x,y]=q.shift();if(y===0){ok=true;break}for(const [dx,dy] of DIRS){const nx=x+dx,ny=y+dy,k=nx+','+ny;if(nx<0||ny<0||nx>=BW||ny>=BH||seen.has(k)||out[ny*BW+nx]?.k==='rock')continue;seen.add(k);q.push([nx,ny])}}
+  if(ok)return out}
+ return {}}
+// 다양한 적 조합: 방패병·서포터 수가 다른 틀 (속성 결전은 같은 속성 5명이라 병종이 모두 달라야 함)
+const TEAM_T=[['shd','hea','d','d','d'],['shd','hea','d','d','d'],['shd','shd','d','d','d'],['hea','hea','d','d','d'],['shd','d','d','d','d'],['hea','d','d','d','d'],['shd','shd','hea','d','d']];
+function varTeam(pool,r,mono){
+ for(let at=0;at<80;at++){const tp=mono?['shd','hea','d','d','d']:pick(r,TEAM_T),ks=tp.map(k=>k==='d'?pick(r,DEAL):k);
+  const team=ks.map(k=>pool.find(c=>c.cls===k&&c.el===(mono||pick(r,ELS))));if(team.some(c=>!c)||new Set(team.map(c=>c.id)).size<5)continue;return team}
+ return roleTeam(pool,r,mono)}
+function formation2(team,r){const B_=['hea','arc','mag','asn'],back=shuffle(team.filter(c=>B_.includes(c.cls)),r),front=shuffle(team.filter(c=>!B_.includes(c.cls)),r);
+ while(back.length>5)front.push(back.pop());while(front.length>5)back.push(front.pop());
+ const bx=shuffle([0,1,2,3,4],r),pos=back.map((c,j)=>({id:c.id,x:bx[j],y:0})),used=new Set();
+ // 방패병은 원거리 바로 앞에 먼저
+ const sh=front.filter(c=>c.cls==='shd'),oth=front.filter(c=>c.cls!=='shd');
+ for(const c of sh){const tg=pos.find(p=>['mag','arc','hea'].includes(C_[p.id].cls)&&!used.has(p.x));const x=tg?tg.x:[0,1,2,3,4].find(v=>!used.has(v));used.add(x);pos.push({id:c.id,x,y:1})}
+ const free=shuffle([0,1,2,3,4].filter(v=>!used.has(v)),r);oth.forEach((c,j)=>pos.push({id:c.id,x:free[j],y:1}));return pos}
+
+// 다이아·챌린저: 스테이지마다 같은 전투력 5칸 (n-1은 기존 스테이지, n-2~n-5는 새 조합 + 필드 타일)
+const SUB=li=>li>=4?5:1,NST=li=>NSTAGE*SUB(li);
+const stLabel=(li,k)=>SUB(li)>1?`${Math.floor(k/5)+1}-${k%5+1}`:`${k+1}`;
+const stTiles=st=>{if(st.tl===undefined)st.tl=st.s?genTiles(rng(st.seed),st.team):null;return st.tl};
+const mainKey=(li,i)=>i*SUB(li); // 스테이지 i의 첫 칸
 const STAGES=LEAGUES.map((L,li)=>{
  const pool=CH.concat(CH3).filter(c=>c.g===L.g),seen=new Set(),out=[],combos=shuffle(DCOMBO,rng(613*(li+1)+17));
  for(let i=0;i<NSTAGE;i++){
   const mono=i>=35?MONO[i-35]:null;let team,key;
   for(let at=0;at<40;at++){const r=rng(7919*(li+1)+i*131+at*104729+3);team=roleTeam(pool,r,mono,mono?MONO_KS[i-35]:combos[i]);key=team.map(c=>c.id).sort().join();if(!seen.has(key))break}
   seen.add(key);
-  out.push({li,i,bonus:i<35?bossBonus(li,i):stBonus(i),mono,team:formation(team,rng(31*(li+1)+i*977))});
+  const base={li,i,s:0,bonus:i<35?bossBonus(li,i):stBonus(i),mono,team:formation(team,rng(31*(li+1)+i*977))};out.push(base);
+  for(let sb=1;sb<SUB(li);sb++){const r=rng(52711*(li+1)+i*389+sb*7717);const t2=varTeam(pool,r,mono);out.push({...base,s:sb,team:formation2(t2,r),seed:91183*(li+1)+i*733+sb*15013})}
  }
  return out;
 });
-const leagueOpen=li=>li===0||S.unlockAll||[...Array(35).keys()].every(k=>S.clr[li-1].includes(k));
-const stageOpen=(li,i)=>leagueOpen(li)&&(S.unlockAll||(i<35?(i===0||S.clr[li].includes(i-1)):[...Array(35).keys()].every(k=>S.clr[li].includes(k))));
+const leagueOpen=li=>li===0||S.unlockAll||[...Array(35).keys()].every(i=>S.clr[li-1].includes(mainKey(li-1,i)));
+// 각 스테이지의 첫 칸(n-1)이 본선: 앞 스테이지 첫 칸을 깨면 열림 / n-2~n-5는 같은 스테이지 앞 칸을 깨면 차례로 열림
+const stageOpen=(li,k)=>{if(!leagueOpen(li))return false;if(S.unlockAll)return true;const sb=SUB(li),i=Math.floor(k/sb),s=k%sb;
+ if(s>0)return S.clr[li].includes(k-1);return i<35?(i===0||S.clr[li].includes(mainKey(li,i-1))):[...Array(35).keys()].every(j=>S.clr[li].includes(mainKey(li,j)))};
 
 // ---------- 상태 ----------
 const KEY='idle-collect-v2';
@@ -721,7 +803,8 @@ function clean0(o){
  f.deck=f.decks[f.main];
  f.stage=[1,2,3,4,5].includes(o.stage)?o.stage:1;
  f.lastTick=n(o.lastTick)||Date.now();
- if(Array.isArray(o.clr))f.clr=f.clr.map((_,i)=>Array.isArray(o.clr[i])?[...new Set(o.clr[i].filter(k=>Number.isInteger(k)&&k>=0&&k<NSTAGE))]:[]);
+ if(Array.isArray(o.clr))f.clr=f.clr.map((_,i)=>{const a=Array.isArray(o.clr[i])?o.clr[i].filter(k=>Number.isInteger(k)&&k>=0):[];return [...new Set(i>=4&&!o.clr5?a.filter(k=>k<NSTAGE).map(k=>k*5):a.filter(k=>k<NST(i)))]});
+ f.clr5=true; // 다이아·챌린저 5칸 구조로 옮김
  f.started=!!o.started;
  f.log=(Array.isArray(o.log)?o.log:[]).slice(0,8).map(h=>({g:n(h.g),j:!!h.j,t:n(h.t)}));
  f.code=typeof o.code==='string'&&/^[A-Z0-9]{6}$/.test(o.code)?o.code:'';
@@ -793,6 +876,8 @@ function openDeckPop(){const bx=$('#modal .box'),keep=dpShown?bx.scrollTop:0,D=V
 // ---------- 패치노트 (최신이 위) ----------
 // 패치할 때마다 맨 위에 한 항목을 추가하면, 다음 접속 때 패치노트 창이 자동으로 떠요
 const PATCHES=[
+ {v:'1.43',t:'2026-12-27 21:05',items:['편의성 개선: 보스전 스테이지 칸의 필드 타일 개수 표시 제거 (타일 종류는 미리보기에서 확인)']},
+ {v:'1.42',t:'2026-12-27 21:30',items:['기능 추가: 다이아·챌린저 리그 스테이지 5배 — 스테이지마다 같은 전투력의 5칸 (n-1은 기존 스테이지, n-2~n-5는 다른 적 조합 + 필드 타일, 칸마다 첫 클리어 보상)','기능 추가: 필드 타일 14종 — 암벽 · 늪 · 순풍 · 안개 · 성역 · 저주받은 땅 · 용암 · 그림자 · 폭풍 · 전장의 북 · 속성 제단 · 종족 성지 · 병종 훈련장 · 병종 함정 (그 칸에 선 캐릭터에게만 적용, 빈 칸을 누르면 설명)','기능 추가: 방패병 2명 · 서포터 2명 · 딜러 4명 등 다양한 적 조합','자동전투 개선: 필드 타일을 AI 계산에 반영','편의성 개선: 예전 다이아·챌린저 클리어 기록은 각 스테이지 첫 칸(n-1) 클리어로 옮김']},
  {v:'1.41',t:'2026-12-27 19:10',items:['기능 추가: 전투 이펙트 — 보병 베기 · 기병 돌격 충격파와 흙먼지 · 방패병 밀치기 · 궁병 화살 · 마법사 속성 마법구와 범위 파동 · 암살자 X자 베기와 은신 연기 · 서포터 치료 십자·버프 화살표·보호막, 도발·약점·수비·쓰러짐 표시, 광폭화 중 붉은 이펙트','편의성 개선: 설정에서 전투 이펙트 켜기/끄기']},
  {v:'1.40',t:'2026-12-27 18:40',items:['기능 추가: 친구대전 (전투 → 친구대전) — 내 주력덱을 대전 코드로 만들어 친구에게 보내고, 받은 코드를 등록해 친구 덱과 자동전투. 같은 친구의 새 코드는 덱만 최신으로 바뀌고 전적은 유지 (최대 20명)']},
  {v:'1.39',t:'2026-12-27 18:10',items:['밸런스 패치: 헬창의 탑에서는 지휘관 초절강화(기본 효과·추가 효과)도 적용되지 않음 — 체단실 훈련 효과만 적용']},
@@ -1379,20 +1464,20 @@ const UACT={
   if(!gain)return;S.owned[id].tc+=gain;tcSel.m={};save();render();tcModal();sfx('shine');toast(`초월 +${pct(gain*0.001)} (누적 +${pct(S.owned[id].tc*0.001)})`)}
 };
 
-const bossReward=(li,i)=>({t:li===5||i>=35?10:5,g:li===5?5000:0});
+const bossReward=(li,k)=>{const i=Math.floor(k/SUB(li));return{t:li===5||i>=35?10:5,g:li===5?5000:0}}; // 다이아·챌린저는 5칸 각각 같은 보상
 const rewardText=(li,i)=>{const r=bossReward(li,i);return `뽑기권 ${r.t}장${r.g?` + ${fmt(r.g)}G`:''}`};
 function vBoss(){
  const li=bossLeague,open=leagueOpen(li),cl=S.clr[li],L=LEAGUES[li];
- const tile=st=>{const i=st.i,done=cl.includes(i),lock=!stageOpen(li,i),nx=!done&&!lock;
-  return `<button class="st ${done?'clr':lock?'lock':nx?'next':''}" data-act="preview" data-v="${i}" ${lock?'disabled':''}><b>${i+1}</b><span class="dots">${st.team.map(t=>ed(C_[t.id].el)).join('')}</span><span class="muted">${done?'클리어':lock?'잠김':st.mono?EL[st.mono].n+' 결전':''}</span></button>`};
+ const tile=st=>{const i=st.i*SUB(li)+st.s,done=cl.includes(i),lock=!stageOpen(li,i),nx=!done&&!lock;
+  return `<button class="st ${done?'clr':lock?'lock':nx?'next':''} ${st.s?'sub':''}" data-act="preview" data-v="${i}" ${lock?'disabled':''}><b>${stLabel(li,i)}</b><span class="dots">${st.team.map(t=>ed(C_[t.id].el)).join('')}</span><span class="muted">${done?'클리어':lock?'잠김':st.mono&&!st.s?EL[st.mono].n+' 결전':''}</span></button>`};
  return `<h2>보스전</h2>
- <div class="lg">${LEAGUES.map((l,i)=>`<button class="${i===li?'on':''}" data-act="league" data-v="${i}" style="border-bottom:4px solid ${l.c}">${l.n}<small>${S.clr[i].length}/${NSTAGE}</small></button>`).join('')}</div>
+ <div class="lg">${LEAGUES.map((l,i)=>`<button class="${i===li?'on':''}" data-act="league" data-v="${i}" style="border-bottom:4px solid ${l.c}">${l.n}<small>${S.clr[i].length}/${NST(i)}</small></button>`).join('')}</div>
  ${open?'':`<div class="card muted">${LEAGUES[li-1].n} 리그 1~35스테이지를 모두 깨면 열려요.</div>`}
  <h3>1~35 스테이지 <span class="muted">· 순서대로 열려요 · 5스테이지마다 적이 강해져요 · <small>${rewardText(li,0)} 보상</small></span></h3>
- <div class="st-grid">${STAGES[li].slice(0,35).map(tile).join('')}</div>
+ ${SUB(li)>1?'<p class="muted" style="margin:-4px 0 8px">스테이지마다 같은 전투력의 5칸이 있어요. 첫 칸(n-1)을 깨면 다음 스테이지가 열리고, n-2~n-5는 다른 적 조합과 <b>필드 타일</b>이 있는 도전 칸이에요(칸마다 첫 클리어 보상).</p>':''}<div class="st-grid">${STAGES[li].slice(0,35*SUB(li)).map(tile).join('')}</div>
  <h3>36~40 속성 결전 <span class="muted">· 35를 깨면 다음 리그와 함께 한 번에 열려요 · <small>${rewardText(li,35)} 보상</small></span></h3>
  <p class="muted" style="margin:-4px 0 8px">한 속성 5명으로 구성된 ${L.g}등급의 적이 최대 각성(+50%) 및 강화(+20%)를 받아요.</p>
- <div class="st-grid">${STAGES[li].slice(35).map(tile).join('')}</div>`;
+ <div class="st-grid">${STAGES[li].slice(35*SUB(li)).map(tile).join('')}</div>`;
 }
 const bossEStat=st=>c=>({hp:Math.round(c.hp*(1+st.bonus)),atk:Math.round(c.atk*(1+st.bonus))});
 // 미리보기용 작은 카드: 얼굴 도트와 무기 아이콘만
@@ -1405,8 +1490,9 @@ function teamCard(team,es,lv){const syn=deckSynergy(team.map(t=>C_[t.id]));
 function myDeckCards(){return S.deck.length?`<p class="muted" style="margin:10px 0 6px">내 덱</p><div class="res-grid">${S.deck.map(id=>mcard(C_[id])).join('')}</div>`:'<p class="muted" style="margin:10px 0 0">내 덱: 없음</p>'}
 function deckLine(){const s=deckSynergy(S.deck.map(id=>C_[id]));return `<p class="muted" style="margin:6px 0 0">내 덱: ${S.deck.map(id=>CLS[C_[id].cls].n).join(' · ')||'없음'}${s.text?` · ${s.text}`:''}${s.stext?` · ${s.stext}`:''}</p>`}
 function preview(i){
- const st=STAGES[bossLeague][i],L=LEAGUES[bossLeague];
- modal(`<h2>${L.n} ${i+1}${st.mono?` · ${EL[st.mono].n} 속성 결전`:''}</h2>
+ const st=STAGES[bossLeague][i],L=LEAGUES[bossLeague],tl=stTiles(st);
+ const tsum=tl?Object.values(tl).reduce((m,t)=>{const n=tileName(t);m[n]=m[n]||{t,c:0};m[n].c++;return m},{}):{};
+ modal(`<h2>${L.n} ${stLabel(bossLeague,i)}${st.mono?` · ${EL[st.mono].n} 속성 결전`:''}</h2>${tl&&Object.keys(tl).length?`<div class="card tsum"><b>필드 타일</b>${Object.entries(tsum).map(([n,o])=>`<div class="tline"><span class="tchip tl-${o.t.k}">${tchipIcon(o.t)}</span><b>${n}</b>${o.c>1?` ×${o.c}`:''} · <span class="muted">${tileDesc(o.t)}</span></div>`).join('')}<div class="tmap">${[...Array(BW*BH)].map((_,k)=>{const t=tl[k],ry=Math.floor(k/BW);return `<i class="${t?'tl-'+t.k:''} ${ry<2?'en':ry>=BH-2?'me':''}">${t?tchipIcon(t):''}</i>`}).join('')}</div><p class="muted" style="font-size:11px;margin:4px 0 0">위 두 줄: 적 배치 · 아래 두 줄: 내 배치</p></div>`:''}
  <p class="muted" style="margin:-4px 0 10px">적 체력·공격력 +${Math.round(st.bonus*100)}% · 딜러: ${teamLabel(st.team)}</p>
  ${powerCmp(teamPower(st.team,()=>1+st.bonus),deckPower(S.deck))}
  ${teamCard(st.team,bossEStat(st))}
@@ -1760,7 +1846,7 @@ function vFight(){
  return `<h2>전투</h2><div class="hub">
   <button class="hubb towb" data-act="fsub" data-v="tower" ${towerOpen()?'':'disabled'}><b>시련의 탑</b><span class="muted">${towerOpen()?TOWERS.map((t,i)=>`${t.n} ${S.tw[i]}/100`).join(' · '):'잠김 · 보스전 다이아 1~15를 모두 깨면 열려요'}</span></button>
   <button class="hubb frb" data-act="fsub" data-v="friend"><b>친구대전</b><span class="muted">대전 코드로 친구 덱 등록 · 상대 ${(S.fr||[]).length}명</span></button>
-  <button class="hubb bossb" data-act="fsub" data-v="boss"><b>보스전</b><span class="muted">브론즈~챌린저 · 클리어 ${S.clr.reduce((a,c)=>a+c.length,0)}/${NSTAGE*6}</span></button>
+  <button class="hubb bossb" data-act="fsub" data-v="boss"><b>보스전</b><span class="muted">브론즈~챌린저 · 클리어 ${S.clr.reduce((a,c)=>a+c.length,0)}/${LEAGUES.reduce((a,_,i)=>a+NST(i),0)}</span></button>
  </div>${S.gym?`<p class="muted" style="margin-top:12px">체단실: ${C_[S.gym.id].n} 훈련 중 (${dur(Date.now()-S.gym.t)}) · 강화 메뉴에서 관리해요</p>`:''}`;
 }
 function drawGym(fr){
@@ -1851,7 +1937,14 @@ const prog=(side,y)=>side==='p'?BH-1-y:y; // 전진한 정도
 // (sx,sy) = 이번 행동을 시작한 자리. 이미 그 보병 옆에서 시작했다면(보병이 먼저 다가온 경우) 그 보병의 도발은 적용되지 않음
 const zocAt=(u,x,y,sx=u.x,sy=u.y)=>!(u.c.cls==='asn'&&u.stealth)&&!(u.c.cls==='cav'&&xOf(u.side)==='water-bear')&&B.units.some(o=>o.hp>0&&o.side!==u.side&&o.c.cls==='inf'&&Math.abs(o.x-x)+Math.abs(o.y-y)===1&&Math.abs(o.x-sx)+Math.abs(o.y-sy)!==1);
 const tauntBlock=(u,x,y,t,sx=u.x,sy=u.y)=>zocAt(u,x,y,sx,sy)&&!(t.c.cls==='inf'&&t.side!==u.side&&dist(x,y,t.x,t.y)===1);
-function reach(u,mob=u.c.mob){if(u.tau)return [];const out=[],seen=new Set([u.x+','+u.y]),q=[[u.x,u.y,0]];while(q.length){const [x,y,d]=q.shift();if(d>=mob||(d>0&&zocAt(u,x,y)))continue;for(const [dx,dy] of DIRS){const nx=x+dx,ny=y+dy,k=nx+','+ny;if(!inB(nx,ny)||seen.has(k)||at(nx,ny))continue;seen.add(k);out.push({x:nx,y:ny,d:d+1});q.push([nx,ny,d+1])}}return out}
+function reach(u,mob=u.c.mob){if(u.tau)return [];
+ if(!B.tiles){const out=[],seen=new Set([u.x+','+u.y]),q=[[u.x,u.y,0]];while(q.length){const [x,y,d]=q.shift();if(d>=mob||(d>0&&zocAt(u,x,y)))continue;for(const [dx,dy] of DIRS){const nx=x+dx,ny=y+dy,k=nx+','+ny;if(!inB(nx,ny)||seen.has(k)||at(nx,ny))continue;seen.add(k);out.push({x:nx,y:ny,d:d+1});q.push([nx,ny,d+1])}}return out}
+ // 필드 타일: 암벽은 못 지나감, 늪은 2칸 소모, 순풍 칸에서 출발하면 이동 +1
+ if(mob===u.c.mob&&tileAt(u.x,u.y)?.k==='wind')mob++;
+ const best=new Map([[u.x+','+u.y,0]]),q=[[u.x,u.y,0]];
+ while(q.length){let bi=0;for(let j=1;j<q.length;j++)if(q[j][2]<q[bi][2])bi=j;const [x,y,d]=q.splice(bi,1)[0];if(d>best.get(x+','+y)||(d>0&&zocAt(u,x,y)))continue;
+  for(const [dx,dy] of DIRS){const nx=x+dx,ny=y+dy,k=nx+','+ny;if(!inB(nx,ny)||at(nx,ny)||isRock(nx,ny))continue;const nd=d+(tileAt(nx,ny)?.k==='swamp'?2:1);if(nd>mob||(best.has(k)&&best.get(k)<=nd))continue;best.set(k,nd);q.push([nx,ny,nd])}}
+ const out=[];for(const [k,d] of best){if(!d)continue;const [x,y]=k.split(',').map(Number);out.push({x,y,d})}return out}
 // ===== 병종 밸런스 (v1.23) =====
 // 근접 상성: 방패병(반격) > 기병 > 보병 > 방패병 · 원거리는 반격을 받지 않음 · 마법사는 범위 공격(수비 무시) · 암살자는 첫 공격 한 번만 은신
 const BAL={
@@ -1870,7 +1963,7 @@ function defOf(t){for(const s of B.units)if(s.hp>0&&s.side===t.side&&s.c.cls==='
 // a가 거리 d에서(이번 턴 이동 mv칸) t를 칠 때의 피해
 const berMul=()=>BAL.berFrom&&typeof B!=='undefined'&&B&&B.no>=BAL.berFrom?1+BAL.berStep*(Math.floor((B.no-BAL.berFrom)/(BAL.berEvery||1))+1):1;
 const JUDGE_AT=30; // 30차례가 끝나면 남은 체력 비율로 판정
-function rawDmg(a,t,d,mv=0,fx=a.x,fy=a.y){const k=a.c.cls;let m=berMul()*(k==='inf'&&t.weak?(xOf(a.side)==='light-griffin'?1.7:1.3):1)*mult(a.c.el,t.c.el,boostOf(a))*((BAL.adv[k]||{})[t.c.cls]||1)*dealMul(a,fx,fy)*takeMul(t)*spMul(a,t,mv);
+function rawDmg(a,t,d,mv=0,fx=a.x,fy=a.y){const k=a.c.cls;let m=tileMul(a,t,fx,fy,d)*berMul()*(k==='inf'&&t.weak?(xOf(a.side)==='light-griffin'?1.7:1.3):1)*mult(a.c.el,t.c.el,boostOf(a))*((BAL.adv[k]||{})[t.c.cls]||1)*dealMul(a,fx,fy)*takeMul(t)*spMul(a,t,mv);
  if(k==='shd')m*=BAL.shdAtk;
  else if(k==='asn')m*=a.stealth?BAL.asnSt*(t.c.cls==='arc'||t.c.cls==='mag'?BAL.asnRanged:1):BAL.asnOff;
  else if(k==='hea')m*=BAL.heaAtk;
@@ -1878,7 +1971,7 @@ function rawDmg(a,t,d,mv=0,fx=a.x,fy=a.y){const k=a.c.cls;let m=berMul()*(k==='i
 const cntDmg=(s,a)=>Math.max(1,Math.floor((s.atk+(s.buff||0))*berMul()*mult(s.c.el,a.c.el,boostOf(s))*(BAL.cnt[a.c.cls]??1)*dealMul(s)*takeMul(a)*spCnt(s)*(xOf(s.side)==='grass-unicorn'?1.3:1)+1e-9)); // 풀 유니콘 지휘관: 반격 +30%
 // 마법사 범위: 대상 주변 1칸(대각선 포함)에 있는 다른 적
 const splashOf=(a,t)=>{if(a.c.cls!=='mag')return [];const s=defOf(t),cv=coverOk(a,t,s)?s:null;return B.units.filter(o=>o!==t&&o!==cv&&o.hp>0&&o.side===t.side&&Math.abs(o.x-t.x)<=1&&Math.abs(o.y-t.y)<=1)}; // 대신 맞은 방패병은 주변 피해 제외
-const splashMul=a=>xOf(a.side)==='fire-fox'?1:BAL.magSplash; // 불 구미호 지휘관: 범위마법 주변 피해 100%
+const splashMul=a=>xOf(a.side)==='fire-fox'||tileAt(a.x,a.y)?.k==='storm'?1:BAL.magSplash; // 폭풍 칸에서 쏘면 100% // 불 구미호 지휘관: 범위마법 주변 피해 100%
 const splashDm=(a,t)=>splashOf(a,t).reduce((s,o)=>s+Math.min(o.hp,Math.max(1,Math.floor(rawDmg(a,o,1)*splashMul(a)+1e-9))),0);
 // 반격: 수비 중인 대상이 근접 공격(보병·기병·방패병 선제공격·은신 풀린 암살자)을 받으면, 방패병이 사거리와 상관없이 공격력 100%(기병 150%)
 // 수비받는 대상(방패병이 고른 아군)을 치면, 은신한 암살자의 공격이 아니면 방패병이 대신 맞음(피해는 방패병 기준으로 계산, 거리는 원래 노린 대상까지)
@@ -1933,13 +2026,14 @@ function doAttack(a,t,mv=0){
 // 궁병 후퇴사격: 공격 후 뒤쪽(아군은 아래, 적은 위)으로 최대 2칸, 막히면 그 앞에서 멈춤
 function retreat(u){const dy=u.side==='p'?1:-1;let n=0;while(n<2){const ny=u.y+dy;if(!inB(u.x,ny)||at(u.x,ny))break;u.y=ny;n++}return n}
 // 서포터
-const healAmt=h=>Math.floor((h.atk+(h.buff||0))*0.8*supMul(h)+1e-9);
-const buffAmt=h=>Math.floor((h.atk+(h.buff||0))*0.7*supMul(h)+1e-9); // 서포터 자신의 버프도 버프량에 반영(그 뒤 서포터 버프는 해제)
+const campHea=h=>tileAt(h.x,h.y)?.k==='camp'&&tileAt(h.x,h.y).v==='hea'&&h.c.cls==='hea'?1.25:1;
+const healAmt=h=>Math.floor((h.atk+(h.buff||0))*0.8*supMul(h)*campHea(h)+1e-9);
+const buffAmt=h=>Math.floor((h.atk+(h.buff||0))*0.7*supMul(h)*campHea(h)+1e-9); // 서포터 자신의 버프도 버프량에 반영(그 뒤 서포터 버프는 해제)
 // 어둠 그리핀 지휘관: 치료가 대상 주변 8칸(대각선 포함) 아군에게도 50% / 넘친 치료량은 보호막 (대상 최대 체력의 10%까지)
 const DG=h=>xOf(h.side)==='dark-griffin',shCap=o=>Math.floor(o.max*0.1);
-const healRoom=(h,o)=>o.max-o.hp+(DG(h)?Math.max(0,shCap(o)-(o.shield||0)):0); // 받을 수 있는 회복+보호막
+const healRoom=(h,o)=>tileAt(o.x,o.y)?.k==='curse'?0:o.max-o.hp+(DG(h)?Math.max(0,shCap(o)-(o.shield||0)):0); // 저주받은 땅: 치료 불가 // 받을 수 있는 회복+보호막
 const healSpl=(h,t)=>!DG(h)?[]:B.units.filter(o=>o!==t&&o.hp>0&&o.side===t.side&&healRoom(h,o)>0&&Math.abs(o.x-t.x)<=1&&Math.abs(o.y-t.y)<=1);
-function healGive(h,o,amt){const v=Math.min(amt,o.max-o.hp);o.hp+=v;let sh=0;if(DG(h)){sh=Math.min(amt-v,Math.max(0,shCap(o)-(o.shield||0)));o.shield=(o.shield||0)+sh}return[v,sh]}
+function healGive(h,o,amt){const tt=tileAt(o.x,o.y);if(tt?.k==='curse')return[0,0];if(tt?.k==='sanct')amt=Math.floor(amt*1.5);const v=Math.min(amt,o.max-o.hp);o.hp+=v;let sh=0;if(DG(h)){sh=Math.min(amt-v,Math.max(0,shCap(o)-(o.shield||0)));o.shield=(o.shield||0)+sh}return[v,sh]}
 const healTxt=([v,sh])=>`+${v}`+(sh?` (보호막 +${sh})`:'');
 function doHeal(h,t){const H=healAmt(h),r=healGive(h,t,H);popAt(t,healTxt(r),'heal');if(!SIM)FX.heal(t,r[1]);let log=`${h.c.n} → ${t.c.n} 치료 ${healTxt(r)}`;
  for(const o of healSpl(h,t)){const q=healGive(h,o,Math.floor(H*0.5));if(q[0]||q[1]){popAt(o,healTxt(q),'heal');if(!SIM)FX.heal(o,q[1]);log+=` · ${o.c.n} ${healTxt(q)}`}}
@@ -1950,9 +2044,9 @@ function doBuff(h,t){const v=buffAmt(h);h.buff=0;t.buff=v;popAt(t,'공격 +'+t.b
 function doDefend(s,t){s.def=t.id;s.defMv=s.lm||0;popAt(t,'수비','sup');if(!SIM)FX.def(t);sfx('move');return `${s.c.n} 수비 → ${t===s?'자신':t.c.n+' · 자신'}`}
 function moveUnit(u,p){u.px=u.x;u.py=u.y;u.lm=p.d??(Math.abs(p.x-u.x)+Math.abs(p.y-u.y));u.x=p.x;u.y=p.y;if(zocAt(u,u.x,u.y,u.px,u.py))u.tau=true;if(!SIM)FX.move(u,u.px,u.py)} // tau: 도발에 걸림 → 이번 턴 추가 이동 불가. lm: 이번 행동 직전 이동 칸 수
 // 진영의 차례가 시작될 때: 그 진영 방패병의 수비 해제, 은신이 풀린 뒤 세 차례를 보낸 암살자는 다시 은신
-function sideStart(side){B.units.forEach(u=>{if(u.side!==side||u.hp<=0)return;u.lm=0;u.weak=false;u.tau=false;u.px=u.x;u.py=u.y;if(u.c.cls==='shd')u.def=null;})}
+function sideStart(side){B.units.forEach(u=>{if(u.side!==side||u.hp<=0)return;u.lm=0;u.weak=false;u.tau=false;u.px=u.x;u.py=u.y;if(u.c.cls==='shd')u.def=null;});sanctTick(side)}
 
-function startBattle(i){const st=STAGES[bossLeague][i];startFight({mode:'boss',li:bossLeague,i,title:`${LEAGUES[bossLeague].n} ${i+1}`,team:st.team,eStat:bossEStat(st)})}
+function startBattle(i){const st=STAGES[bossLeague][i];startFight({mode:'boss',li:bossLeague,i,title:`${LEAGUES[bossLeague].n} ${stLabel(bossLeague,i)}`,team:st.team,eStat:bossEStat(st),tiles:stTiles(st)})}
 // sp: {mode, title, team:[{id,x,y}], pStat(c)→{hp,atk}, eStat(c)→{hp,atk}, eLv(층 강화 단계), floor(바닥 테마)}
 function startFight(sp){
  if(S.deck.length<5)return toast('덱 5명이 필요해요');
@@ -1968,7 +2062,7 @@ function startFight(sp){
  // 배치: 아래 두 줄. 저장값 = x + 10×(0: 맨 아랫줄, 1: 그 윗줄)
  const pu=units.filter(u=>u.side==='p'),xs=pu.map(u=>S.form[u.c.id]),ok=v=>Number.isInteger(v)&&v>=0&&v<20&&v%10<BW;
  if(xs.every(ok)&&new Set(xs).size===xs.length)pu.forEach((u,k)=>{u.x=xs[k]%10;u.y=BH-1-Math.floor(xs[k]/10)});
- B={sp,units,boost,cmd:{p:cmdP,e:sp.eCmd?C_[sp.eCmd]:null},top:0,bot:BH-1,burn:{p:0,e:0},phase:'deploy',turn:'p',acted:new Set(),sel:null,moved:false,mvd:0,post:false,mode:'',origin:null,no:1,busy:false,log:'배치 단계: 아군을 탭한 뒤 아래 두 줄의 칸을 탭해 자리를 옮기세요.'};
+ B={sp,units,boost,tiles:sp.tiles&&Object.keys(sp.tiles).length?sp.tiles:null,cmd:{p:cmdP,e:sp.eCmd?C_[sp.eCmd]:null},top:0,bot:BH-1,burn:{p:0,e:0},phase:'deploy',turn:'p',acted:new Set(),sel:null,moved:false,mvd:0,post:false,mode:'',origin:null,no:1,busy:false,log:'배치 단계: 아군을 탭한 뒤 아래 두 줄의 칸을 탭해 자리를 옮기세요.'};
  const el=$('#battle');el.hidden=false;el.className=sp.floor||'';
  el.innerHTML=`<div class="bt-top"><b></b><span id="bturn" class="turn"></span><span class="row" style="gap:6px"><button id="autob" data-act="auto" style="min-height:32px;padding:4px 10px;font-size:12px">자동 OFF</button><button id="guideb" data-act="guide" class="${S.guideOff?'':'gold-btn'}" style="min-height:32px;padding:4px 10px;font-size:12px">가이드 ${S.guideOff?'OFF':'ON'}</button><button data-act="surrender" style="min-height:32px;padding:4px 10px;font-size:12px">항복</button></span></div>
  <div class="bwrap"><div class="board"><div class="cells">${[...Array(BW*BH)].map((_,k)=>`<button class="cell${(k%BW+Math.floor(k/BW))%2?' alt':''}" data-act="cell" data-v="${k%BW},${Math.floor(k/BW)}" aria-label="칸 ${k%BW+1},${Math.floor(k/BW)+1}"></button>`).join('')}</div>
@@ -1990,7 +2084,7 @@ function drawB(){
  if(moved)sfx('move');
  const cells=document.querySelectorAll('.cell');cells.forEach(c=>c.className=c.classList.contains('alt')?'cell alt':'cell');
  const wn=(sd)=>B.phase==='battle'&&B.burn[sd]<BURN_MAX&&B.bot-B.top>1&&B.no>=BURN_FROM;
- for(let y=0;y<BH;y++)for(let x=0;x<BW;x++){const c=cells[y*BW+x];if(y<B.top||y>B.bot){c.classList.add('void','fire');c.style.animationDelay=((x*37+y*53)%9)/10+'s'}else{c.style.animationDelay='';if((y===B.bot&&wn('p'))||(y===B.top&&wn('e')))c.classList.add('warn')}}
+ for(let y=0;y<BH;y++)for(let x=0;x<BW;x++){const c=cells[y*BW+x],tl=tileAt(x,y);if(tl&&!(y<B.top||y>B.bot)){c.classList.add('tl-'+tl.k);c.dataset.i=tchipIcon(tl,true)}else delete c.dataset.i;if(y<B.top||y>B.bot){c.classList.add('void','fire');c.style.animationDelay=((x*37+y*53)%9)/10+'s'}else{c.style.animationDelay='';if((y===B.bot&&wn('p'))||(y===B.top&&wn('e')))c.classList.add('warn')}}
  const tb=$('#bturn');const bz=berMul()>1?` · 광폭화 +${Math.round((berMul()-1)*100)}%`:'';tb.textContent=B.phase==='deploy'?'배치':(B.turn==='p'?`내 차례 ${B.no}`:`적 차례 ${B.no}`)+bz;tb.className='turn'+(B.turn==='e'?' e':'');
  $('#blog').textContent=B.log;
  if(B.phase==='battle')for(const o of B.units)if(o.hp>0&&o.c.cls==='inf')for(const [dx,dy] of [[-1,0],[1,0],[0,-1],[0,1]]){const x=o.x+dx,y=o.y+dy;if(x>=0&&x<BW&&y>=B.top&&y<=B.bot)cells[y*BW+x].classList.add('zoc')}
@@ -2050,7 +2144,7 @@ function info(u){
  box.innerHTML=`${mb}${B.moved&&!B.post?'<button data-act="undo">이동 취소</button>':''}${mine&&B.turn==='p'?`<button class="hot-btn" data-act="endturn">턴 종료</button>`:''}`;
 }
 const defMode=u=>'';
-function tapCell(x,y){if(B.atkT&&Date.now()-B.atkT<450)return; // 공격 직후 같은 탭이 빈 칸(쓰러진 적 자리) 탭으로 한 번 더 들어오는 것 무시
+function tapCell(x,y){if(B.atkT&&Date.now()-B.atkT<450)return;{const tl=tileAt(x,y);if(tl&&!at(x,y)&&!(B.sel&&B.turn==='p'))toast(`${tileName(tl)}: ${tileDesc(tl)}`)} // 공격 직후 같은 탭이 빈 칸(쓰러진 적 자리) 탭으로 한 번 더 들어오는 것 무시
  if(!B||B.busy)return;
  if(B.phase==='deploy'){
   const u=at(x,y),s=B.sel;B.view=null;
@@ -2118,6 +2212,7 @@ function burnRow(side){if(!burnPend(side))return false;const y=burnY(side),dead=
  B.log=`${side==='p'?'내':'적'} 뒷줄이 불타 사라졌어요!`+(dead.length?` · ${dead.map(u=>u.c.n).join(', ')} 즉사`:'');sfx('crit');return true}
 function endPlayer(){
  if(check())return;
+ lavaTick('p');if(check())return;
  if(burnRow('p')){drawB();if(check())return}
  B.turn='e';B.busy=true;B.sel=null;B.moved=false;B.post=false;B.mode='';drawB();
  setTimeout(enemyTurn,550);
@@ -2182,7 +2277,7 @@ function potOf(side,foes,val){let sum=0;const acc=new Map();
 function burnNow(side,done){if(!burnPend(side))return;const y=burnY(side);
  for(const u of B.units){if(u.hp<=0||u.y!==y)continue;if(done&&u.side===side&&!done.has(u.id)&&reach(u).some(p=>p.y!==y))continue;u.hp=0}}
 // 판세 점수 (side 입장)
-function judge(side,C,exact,done){burnNow(side,done);const val=makeVal();
+function judge(side,C,exact,done){burnNow(side,done);if(B.tiles)lavaTick(side);const val=makeVal();
  let pre=0;for(const u of alive(side))pre+=val(u);
  if(exact)replyExact(side,val);else replyFast(side,C,val);
  const O=side==='p'?'e':'p';
@@ -2270,7 +2365,7 @@ function autoTurn(){
  let a=B.aplan.shift();while(a&&(a.u.hp<=0||B.acted.has(a.u.id)))a=B.aplan.shift();if(!a){B.aplan=null;return endPlayer()}
  B.busy=true;B.acted.add(a.u.id);B.aplanSig=sig();execAct(a,()=>{B.busy=false;if(check())return;if(turnDone('p'))endPlayer();else setTimeout(autoTurn,250)});
 }
-function finishEnemy(){setTimeout(()=>{if(check())return;if(burnRow('e')){drawB();if(check())return}B.turn='p';B.busy=false;B.no++;B.acted=new Set();if(check())return;sideStart('p');if(B.no>=BAL.berFrom){B.log=`광폭화! 모든 피해 +${Math.round((berMul()-1)*100)}%`;if(B.no===BAL.berFrom)toast(B.log)}if(B.log.indexOf('내 차례')<0)B.log+=' · 내 차례';drawB();if(B.auto)setTimeout(autoTurn,400)},450)}
+function finishEnemy(){setTimeout(()=>{if(check())return;lavaTick('e');drawB();if(check())return;if(burnRow('e')){drawB();if(check())return}B.turn='p';B.busy=false;B.no++;B.acted=new Set();if(check())return;sideStart('p');if(B.no>=BAL.berFrom){B.log=`광폭화! 모든 피해 +${Math.round((berMul()-1)*100)}%`;if(B.no===BAL.berFrom)toast(B.log)}if(B.log.indexOf('내 차례')<0)B.log+=' · 내 차례';drawB();if(B.auto)setTimeout(autoTurn,400)},450)}
 function check(){const p=B.units.some(u=>u.side==='p'&&u.hp>0),e=B.units.some(u=>u.side==='e'&&u.hp>0);if(!e){end(true);return true}if(!p){end(false);return true}
  if(B.no>JUDGE_AT){const r=sd=>{const us=B.units.filter(u=>u.side===sd);return us.reduce((a,u)=>a+Math.max(0,u.hp),0)/us.reduce((a,u)=>a+u.max,0)};const rp=r('p'),re=r('e');
   B.judge=`판정 — 남은 체력 아군 ${Math.round(rp*100)}% : 적 ${Math.round(re*100)}%`;if(Math.abs(rp-re)<1e-9)B.draw=true;end(!B.draw&&rp>re);return true}
