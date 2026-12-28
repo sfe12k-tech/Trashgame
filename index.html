@@ -2074,10 +2074,10 @@ function deckInfo(ids){const D={cls:{},el:{},race:{},cmd:hasCmd(C_[ids[0]]),xk:c
 function infStat(run){const R=relAgg(run.rel),cmd=C_[run.deck[0]],D=deckInfo(run.deck),sh=(v,n)=>v&&n?v*5/n:0;return c=>{
  const both=(1+sh(R['ae_'+c.el],D.el[c.el]))*(1+sh(R['ar_'+c.race],D.race[c.race]))*(1+(R.cmdS&&cmdElMul(cmd,c)>1?sh(R.cmdS,D.cmdN):0))*(1+(R['cf_'+c.cls]||0))*(1+sh(R['cs_'+c.cls],D.cls[c.cls]));
  return{hp:Math.round(c.hp*(1+(R.hp||0))*both),atk:Math.round(c.atk*(1+(R.atk||0))*both)}}}
-// 3개 중 1개: 칸마다 등급 일반 85% · 희귀 12% · 전설 3%, 일반·희귀는 병종 특성 30% · 나머지 70%
+// 3개 중 1개: 칸마다(독립) 등급 일반 88% · 희귀 10% · 전설 2%, 일반·희귀는 병종 특성 30% · 나머지 70%
 function infPicks(run,f,only){const r=rng(run.seed+f*104729+13),D=deckInfo(run.deck),pool=RELICS.filter(x=>x.ok(D)&&(run.rel[x.k]||0)<x.max),out=[];
  const wpick=a=>{let s=a.reduce((t,x)=>t+x.w,0),v=r()*s;for(const x of a){v-=x.w;if(v<=0)return x}return a[a.length-1]};
- for(let n=0;n<3&&pool.length;n++){const v=r()*100,t=only||(v<85?'c':v<97?'r':'l');let cand=pool.filter(x=>x.t===t);if(!cand.length)cand=pool;
+ for(let n=0;n<3&&pool.length;n++){const v=r()*100,t=only||(v<88?'c':v<98?'r':'l');let cand=pool.filter(x=>x.t===t);if(!cand.length)cand=pool;
   if(t!=='l'){const g=r()<0.3?'cls':'gen',cg=cand.filter(x=>x.g===g);if(cg.length)cand=cg}
   const x=wpick(cand);out.push(x.k);pool.splice(pool.indexOf(x),1)}return out}
 const infTarget=(run,f)=>Math.round(run.p0*INF_GROW**(f-1));
