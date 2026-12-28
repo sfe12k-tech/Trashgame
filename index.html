@@ -957,6 +957,7 @@ function openDeckPop(){const bx=$('#modal .box'),keep=dpShown?bx.scrollTop:0,D=V
 // ---------- 패치노트 (최신이 위) ----------
 // 패치할 때마다 맨 위에 한 항목을 추가하면, 다음 접속 때 패치노트 창이 자동으로 떠요
 const PATCHES=[
+ {v:'1.52',t:'2026-12-28 16:10',items:['버그 수정: 무한의 탑 · 양산형 탑 시작 화면의 [덱 변경] 창에서 [닫기]가 눌리지 않던 문제']},
  {v:'1.51',t:'2026-12-28 16:00',items:['기능 추가: 무한의 탑(양산형) — 전투 탭 무한의 탑 아래. 무한의 탑과 같은 규칙에 자동전투 가능, 100층까지','기능 추가: 층마다 이번 주에 처음 깰 때만 1,000G + 층×100G, 기록과 보상은 매주 월요일 0시에 초기화','기능 추가: 양산형 탑의 유물은 등급만 보이는 카드 3장 중 1장을 골라요']},
  {v:'1.50',t:'2026-12-28 15:30',items:['밸런스 패치: 무한의 탑은 SS 캐릭터로만 덱을 구성할 수 있어요','밸런스 패치: 무한의 탑 최고 기록 초기화 (SS 외 캐릭터가 포함된 진행 중 도전은 쌓인 보상을 지급하고 종료)','밸런스 패치: 무한의 탑 10층마다 나오던 강한 적 삭제 — 적 전투력은 층마다 2%씩 꾸준히 증가','밸런스 패치: 무한의 탑 유물 효과 밸런스 조정','밸런스 패치: 무한의 탑 11층부터 모든 적이 초절강화 추가 효과를 가진 지휘관과 함께 등장']},
  {v:'1.49',t:'2026-12-28 13:40',items:['버그 수정: 보병 옆에서 차례를 시작한 적이 그 보병 옆의 다른 칸으로 스쳐 지나가도 도발에 걸리지 않던 문제 — 출발 칸에서만 도발이 적용되지 않음']},
@@ -2692,7 +2693,7 @@ function end(win){
 const ACT={
  close:closeModal,
  dpopen:v=>{const [k,n]=v.split('|');if(k==='inf2'&&S.inf2.run)return toast('시작하면 덱이 고정돼요');if(k==='inf'&&S.inf.run)return toast('무한의 탑은 시작하면 덱이 고정돼요');deckPop={k,v:+n};deckView=S.main;dpShown=false;openDeckPop()},
- dpclose:()=>{const P=deckPop;deckPop=null;dpShown=false;render();if(P.k==='inf2'){if(S.inf2.run&&!S.inf2.run.pick)inf2Preview();return}if(P.k==='inf'){if(S.inf.run&&!S.inf.run.pick)infPreview();return}P.k==='boss'?preview(P.v):twPreview(P.v)},
+ dpclose:()=>{const P=deckPop;deckPop=null;dpShown=false;render();if(P.k==='inf2'){if(S.inf2.run&&!S.inf2.run.pick)inf2Preview();else closeModal();return}if(P.k==='inf'){if(S.inf.run&&!S.inf.run.pick)infPreview();else closeModal();return}P.k==='boss'?preview(P.v):twPreview(P.v)},
  dpgo:()=>{const P=deckPop;if(VD().length<5)return;deckPop=null;dpShown=false;if(S.main!==deckView){S.main=deckView;S.deck=S.decks[deckView];save()}$('#modal').hidden=true;if(P.k==='inf2'){render();S.inf2.run?(S.inf2.run.pick?null:ACT.inf2fight()):ACT.inf2start();return}if(P.k==='inf'){infDeck();render();S.inf.run?(S.inf.run.pick?null:ACT.inffight()):ACT.infstart();return}render();P.k==='boss'?startBattle(P.v):ACT.twfight(String(P.v))},
  tab:v=>{if(v==='chars')deckView=S.main; // 덱 탭은 항상 주력덱부터
   if(v!==tab){if(v==='fight')fsub='hub';if(tab==='farm')collectPending();farmSub='main'}tab=v;render()},
