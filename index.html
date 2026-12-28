@@ -207,7 +207,7 @@ h3{font-size:15px;margin:16px 0 8px;color:var(--dim)}
 .turn{padding:4px 10px;border-radius:12px;font-weight:700;background:#2a5bd7;white-space:nowrap;font-size:12px}
 .turn.e{background:#c7334c}
 .bwrap{flex:1;min-height:0;display:grid;place-items:center}
-.board{position:relative;width:300px;height:600px;outline:3px solid #000;border-radius:4px;overflow:hidden;background:#2e5a35}
+.board{position:relative;width:300px;height:600px;outline:3px solid #000;border-radius:4px;overflow:hidden;background:#eceae4}
 .cells{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(10,1fr)}
 .fnav button.dot,.tabs button.dot{position:relative}.fnav button.dot::after,.tabs button.dot::after{content:'';position:absolute;top:4px;right:4px;width:9px;height:9px;border-radius:50%;background:#ff3b4d;box-shadow:0 0 0 2px #000}
 .setl{display:flex;flex-direction:column;gap:6px}.setr{display:grid;grid-template-columns:32px 1fr auto auto;align-items:center;gap:6px;padding:6px 8px;border-radius:8px;background:#0003;font-size:13px}.setr.ok{background:#2fbf5b33;outline:1px solid #2fbf5b88}.setr .si .rchip,.setr .si .ic{width:28px;height:28px}.setr .sb{font-size:12px;color:var(--dim)}.setr.ok .sb{color:#4ade80;font-weight:700}
@@ -247,32 +247,18 @@ h3{font-size:15px;margin:16px 0 8px;color:var(--dim)}
 .fx.guard{border-radius:40% 40% 50% 50%;background:#7fdcff22}
 @keyframes fxguard{0%{scale:.6;opacity:0}30%{scale:1.1;opacity:1}100%{scale:1.2;opacity:0}}
 .cell[data-i]::after{content:attr(data-i);position:absolute;left:3px;top:2px;font:700 11px/1 sans-serif;color:#fffc;text-shadow:1px 1px 0 #000;pointer-events:none}.cell{position:relative}
-.tl-rock{background:repeating-linear-gradient(45deg,#5b5560 0 6px,#4a4450 6px 12px)!important;box-shadow:inset 0 0 0 3px #2c2830}
-.tl-swamp{background:radial-gradient(circle at 30% 60%,#4a6b3a 0 18%,transparent 19%),radial-gradient(circle at 70% 35%,#4a6b3a 0 14%,transparent 15%),#3a5230!important}
-.tl-wind{background:linear-gradient(90deg,#2e5a35,#3f7a52,#2e5a35)!important}
-.tl-fog{background:linear-gradient(#cfd8e2aa,#9aa6b3aa),#2e5a35!important}
-.tl-sanct{box-shadow:inset 0 0 0 3px #facc15aa,inset 0 0 14px #facc1566!important}
-.tl-curse{background:linear-gradient(#3b0a3faa,#24062aaa),#2e5a35!important;box-shadow:inset 0 0 10px #a855f7}
-.tl-lava{background:radial-gradient(circle at 40% 40%,#ffb020,#ff5a12 45%,#7a1405)!important;animation:fireB 1.2s ease-in-out infinite alternate}
-.tl-shadow{background:linear-gradient(#0a0f1fcc,#111a33cc),#2e5a35!important}
-.tl-storm{background:linear-gradient(135deg,#3b4a6b,#1f2a44)!important;box-shadow:inset 0 0 10px #7fdcff88}
-.tl-drum{box-shadow:inset 0 0 0 3px #ff7a45aa!important}
-.tl-altar{box-shadow:inset 0 0 0 3px #e9d5ffaa,inset 0 0 12px #e9d5ff55!important}
-.tl-shrine{box-shadow:inset 0 0 0 3px #86efacaa!important}
-.tl-camp{box-shadow:inset 0 0 0 3px #93c5fdaa!important}
-.tl-trap{box-shadow:inset 0 0 0 3px #ff4d4daa,inset 0 0 12px #ff4d4d55!important}
 .st.sub b{font-size:12px}.st.sub{opacity:.95}
 .tchip{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:4px;margin-right:6px;font-size:13px;vertical-align:middle;overflow:hidden}.tchip .wchip{width:18px;height:18px}.tchip .rchip,.tchip .ic{width:20px;height:20px}
 .tsum .tline{display:flex;align-items:center;gap:2px;margin:6px 0;font-size:12px;flex-wrap:wrap}
-.tmap{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;width:120px;margin:8px auto 0}.tmap i{aspect-ratio:1;background:#2e5a35;border-radius:2px;font:700 9px/1 sans-serif;display:flex;align-items:center;justify-content:center;font-style:normal;overflow:hidden}.tmap i.en{background:#5a2e35}.tmap i.me{background:#2e3f5a}.tmap i .wchip,.tmap i .rchip,.tmap i .ic{width:12px;height:12px}
+.tmap{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;width:120px;margin:8px auto 0}.tmap i{aspect-ratio:1;background:#f4f3ef;border-radius:2px;font:700 9px/1 sans-serif;display:flex;align-items:center;justify-content:center;font-style:normal;overflow:hidden}.tmap i.en{background:#5a2e35}.tmap i.me{background:#2e3f5a}.tmap i .wchip,.tmap i .rchip,.tmap i .ic{width:12px;height:12px}
 .infb{border-left-color:#f472b6}.relown{grid-template-columns:1fr 1fr;gap:6px}.relown .rel{padding:7px 8px;gap:2px}.relown .rel b{font-size:13px}.relown .rel .rd{font-size:11px}.relown .rel .rt{font-size:10px}.relpick{display:grid;gap:8px}.rel{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;text-align:left;padding:10px 12px;border-radius:10px;background:var(--panel);border:2px solid #64748b;color:var(--ink);font:inherit}
 .rel b{font-size:15px}.rel .rd{font-size:12.5px;color:var(--dim)}.rel .rt{font-size:11px;padding:1px 6px;border-radius:6px;background:#64748b33;color:#cbd5e1}
 .rel.t-r{border-color:#3b82f6}.rel.t-r .rt{background:#3b82f633;color:#93c5fd}.rel.t-l{border-color:#facc15;box-shadow:0 0 12px #facc1544}.rel.t-l .rt{background:#facc1533;color:#fde68a}
 button.rel:active{transform:scale(.98)}.infdeck{display:flex;gap:6px;margin-top:8px}.infdeck i{width:44px;height:44px;background-size:contain;background-repeat:no-repeat;background-position:center;image-rendering:pixelated;background-color:#0004;border-radius:8px}
 .gnet b{font-size:18px}.gw{color:#4ade80}.gl{color:var(--hot)}
 table.gst{width:100%;border-collapse:collapse;font-size:12px}table.gst th,table.gst td{padding:4px 2px;text-align:right;border-bottom:1px solid #fff1}table.gst th:first-child,table.gst td:first-child{text-align:left}table.gst th{color:var(--dim);font-weight:400}
-.cell{border-radius:0;padding:0;min-height:0;height:100%;width:100%;box-shadow:none;background:#2e5a35;border:0;outline:1px solid #234a2a}
-.cell.alt{background:#33633b}
+.cell{border-radius:0;padding:0;min-height:0;height:100%;width:100%;box-shadow:none;background:#f4f3ef;border:0;outline:1px solid #cfccc4}
+.cell.alt{background:#e9e7e1}
 .cell.void{background:#05070f!important;outline-color:#05070f!important;box-shadow:none!important}
 .cell.warn{box-shadow:inset 0 0 0 100px #ff4d6a40}
 .cell.fire{position:relative;overflow:hidden;background:radial-gradient(ellipse 80% 70% at 50% 105%,#fff1a8 0,#ffb21e 22%,#ff5a12 45%,#a3170a 70%,#2b0603 100%)!important;background-size:100% 150%!important;outline-color:#3a0905!important;animation:fireB 1.1s ease-in-out infinite alternate}
@@ -283,15 +269,16 @@ table.gst{width:100%;border-collapse:collapse;font-size:12px}table.gst th,table.
 #battle.f-rev .cell{background:#3a3354;outline-color:#2a2440}#battle.f-rev .cell.alt{background:#443c63}
 #battle.f-hell .cell{background:#4a2b26;outline-color:#33201c}#battle.f-hell .cell.alt{background:#57332c}
 .cell.dp{background:#c9a227!important;box-shadow:inset 0 0 0 1px #000}
-.cell.mv{background:#3a76d8!important}
+.cell.mv::before,.cell.ao::before{content:'';position:absolute;inset:0;background:#3a76d873;pointer-events:none}.cell.ao::before{background:#ff9d2e80}
+.cell.mv:not(.tl){background:#9cc0f2!important}.cell.mv.tl::before{background:#2f6fd84d;outline:2px solid #2f6fd8;outline-offset:-2px}
 .u .ust svg.wk{width:11px;height:11px;vertical-align:top;margin-left:1px}
 .u .ust{position:absolute;right:-2px;top:-4px;font-size:11px;letter-spacing:-2px;line-height:1;color:#ffd166;text-shadow:1px 1px 0 #000;pointer-events:none}
 .cell.rg{box-shadow:inset 0 0 0 100px #ff4d6a33}
 .cell.ar{box-shadow:inset 0 0 0 2px #ff4d6a}
 .cell.mv.ar{box-shadow:inset 0 0 0 3px #ff4d6a}
 .cell.tg{box-shadow:inset 0 0 0 3px #ff4d6a,inset 0 0 0 100px #ff4d6a55}
-.cell.ao{background:#ff9d2e!important}
-.cell.zoc:not(.void){background-image:repeating-linear-gradient(135deg,#ffe06a40 0 2px,transparent 2px 8px)!important}
+.cell.ao:not(.tl){background:#ffc98a!important}
+.cell.zoc:not(.void){background-image:repeating-linear-gradient(135deg,#d99a0070 0 2px,transparent 2px 8px)!important}
 .cell.emv{box-shadow:inset 0 0 0 100px #ff9d2e40}.cell.emv.ar{box-shadow:inset 0 0 0 100px #ff9d2e40,inset 0 0 0 2px #ff4d6a}
 .units{position:absolute;inset:0;pointer-events:none}
 .u{position:absolute;width:20%;height:calc(100% / 12);transition:left .25s,top .25s}
@@ -447,6 +434,16 @@ table.gst{width:100%;border-collapse:collapse;font-size:12px}table.gst th,table.
 .u.e .ucl{background:#7a1022}
 .u.stl i{opacity:.45}
 .u.done i{filter:grayscale(1) brightness(.75)} /* 행동이 끝나면 캐릭터만 회색, 체력바는 그대로 */
+.u i{filter:drop-shadow(1px 0 0 #1a1a1a) drop-shadow(-1px 0 0 #1a1a1a) drop-shadow(0 1px 0 #1a1a1a) drop-shadow(0 -1px 0 #1a1a1a)} /* 흰 바닥에서도 캐릭터가 또렷하게 */
+.u.done i{filter:grayscale(1) brightness(.75) drop-shadow(1px 0 0 #1a1a1a) drop-shadow(-1px 0 0 #1a1a1a) drop-shadow(0 1px 0 #1a1a1a) drop-shadow(0 -1px 0 #1a1a1a)}
+.u .hp{box-shadow:0 0 0 1px #000,0 0 0 2px #fff}.u .shb{box-shadow:0 0 0 1px #000}
+.cell.itm::after{content:'';position:absolute;inset:14%;background:var(--it) center/contain no-repeat;filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 6px #ffd34d);animation:itmB .7s ease-in-out infinite alternate;pointer-events:none}@keyframes itmB{from{transform:translateY(2px) scale(.92)}to{transform:translateY(-3px) scale(1.05)}}
+.u .ust .pzb{color:#7dff6a;font-size:10px;letter-spacing:0}.fx.fxbolt{width:300%;height:300%;border-radius:50%;background:radial-gradient(circle,#fff8 0,#ffe46a88 30%,transparent 65%);animation:fxboltA .6s ease-out forwards}@keyframes fxboltA{from{transform:translate(-50%,-50%) scale(.3);opacity:1}to{transform:translate(-50%,-50%) scale(1.4);opacity:0}}
+.u .ust svg.tbg{width:12px;height:12px;vertical-align:top;margin-right:1px}
+.u .utl{position:absolute;left:1%;bottom:18%;display:flex;flex-direction:column;gap:1px;pointer-events:none}.u .utl b{display:block;width:13px;height:13px;border-radius:50%;font:900 8px/13px sans-serif;text-align:center;color:#fff;box-shadow:0 0 0 1px #000}
+.u .utl .tbu{background:#16a34a}.u .utl .tbd{background:#2563eb}.u .utl .tbx{background:#dc2626}.u .ust .chb{color:#ff6b6b;letter-spacing:0}
+.u.tbf::after{content:'▲';position:absolute;left:3%;bottom:19%;font:900 11px/1 sans-serif;color:#22e06a;text-shadow:0 0 2px #000,1px 1px 0 #000;pointer-events:none;animation:tbfB 1.2s ease-in-out infinite alternate}@keyframes tbfB{from{opacity:.55}to{opacity:1}}
+
 .cell.ht{box-shadow:inset 0 0 0 3px #8dff9f,inset 0 0 0 100px #8dff9f66}
 .cell.gr{box-shadow:inset 0 0 0 2px #8dff9f}.cell.mv.gr{box-shadow:inset 0 0 0 3px #8dff9f}
 .cell.rg2{box-shadow:inset 0 0 0 100px #4ade8022}
@@ -712,31 +709,79 @@ const TILE={
  rock:{n:'암벽',d:'지나갈 수도, 설 수도 없어요.',i:''},
  swamp:{n:'늪',d:'들어갈 때 이동 2칸을 써요.',i:'≈'},
  wind:{n:'순풍',d:'이 칸에서 출발하면 이동 +1.',i:'»'},
- fog:{n:'안개',d:'이 칸에 선 캐릭터는 2칸 이상 떨어진 공격을 30% 덜 받아요.',i:'░'},
- sanct:{n:'성역',d:'자기 차례가 시작될 때 최대 체력의 5% 회복, 받는 치료 +50%.',i:'✚'},
+ fog:{n:'안개',d:'이 칸에 선 캐릭터는 2칸 이상 떨어진 공격을 15% 덜 받아요.',i:'░'},
+ sanct:{n:'성역',d:'이 칸에서 차례를 시작하면 최대 체력의 5% 회복 (연달아 시작하면 회복 없음), 이 칸에서 받는 치료 +50%.',i:'✚'},
  curse:{n:'저주받은 땅',d:'이 칸에 선 캐릭터는 치료·보호막을 받지 못해요.',i:'☠'},
  lava:{n:'용암',d:'자기 차례가 끝날 때 이 칸에 있으면 최대 체력의 10% 피해.',i:''},
- shadow:{n:'그림자',d:'암살자가 이 칸에서 공격하면 피해 +30%.',i:'☾'},
- storm:{n:'폭풍',d:'마법사가 이 칸에서 공격하면 범위마법 주변 피해 100%.',i:'ϟ'},
- drum:{n:'전장의 북',d:'이 칸에서 공격하면 피해 +20%.',i:'♪'},
- altar:{n:'속성 제단',d:v=>`${EL[v].n} 속성 캐릭터가 이 칸에서 공격하면 피해 +25%.`,i:'◆'},
- shrine:{n:'종족 성지',d:v=>`${RACEN[v]}족 캐릭터가 이 칸에 서 있으면 받는 피해 −25%.`,i:'⌂'},
- camp:{n:'훈련장',d:v=>v==='hea'?'서포터가 이 칸에서 치료·버프하면 효과 +25%.':v==='shd'?'방패병이 이 칸에 서 있으면 받는 피해 −25%.':`${ig(CLS[v].n)} 이 칸에서 공격하면 피해 +25%.`,i:''},
+ drum:{n:'전장의 북',d:'이 칸에서 차례를 시작하면 그 차례 동안 주는 피해 +20%. (같은 칸에서 연달아 시작하면 효과 없음)',i:'♪'},
+ altar:{n:'속성 제단',d:v=>`${EL[v].n} 속성 캐릭터가 이 칸에서 차례를 시작하면 그 차례 동안 주는 피해 +25%. (연달아 시작하면 효과 없음)`,i:'◆'},
+ shrine:{n:'종족 성지',d:v=>`${RACEN[v]}족 캐릭터가 이 칸에 서 있으면 받는 피해 −12%.`,i:'⌂'},
+ camp:{n:'훈련장',d:v=>v==='hea'?'서포터가 이 칸에서 차례를 시작하면 그 차례 동안 치료·버프 +25%. (연달아 시작하면 효과 없음)':v==='shd'?'방패병이 이 칸에 서 있으면 받는 피해 −12%.':`${ig(CLS[v].n)} 이 칸에서 차례를 시작하면 그 차례 동안 주는 피해 +25%. (연달아 시작하면 효과 없음)`,i:''},
  trap:{n:'함정',d:v=>`${ig(CLS[v].n)} 이 칸에 서 있으면 받는 피해 +25%.`,i:'✕'}};
 function ig(w){const c=w.charCodeAt(w.length-1)-0xAC00;return w+(c>=0&&c%28?'이':'가')}
 const tchipIcon=(t,txt)=>t.k==='altar'?(txt?EL[t.v].n[0]:icon(ELICON[t.v],'elchip')):t.k==='shrine'?(txt?RACEN[t.v][0]:rchip(t.v)):t.k==='camp'||t.k==='trap'?(txt?(t.k==='trap'?'✕':'')+CLS[t.v].n[0]:`<span class="wchip" style="background-image:url(${wicon(t.v)})"></span>${t.k==='trap'?'✕':''}`):TILE[t.k].i;
+// 타일 바닥 표시: 큰 그림 + 땅 색 (버프 초록 · 너프 빨강 · 암벽 회색). 병종 효과는 그 병종의 무기
+const TSVG={
+ rock:'<path d="M2 21l3-10 4-4 4 3 3-2 6 13z" fill="#7a7f89" stroke="#2b2f3a" stroke-width="1.3"/><path d="M7 13l3 2 3-3M14 16l3-2" stroke="#b4b9c3" stroke-width="1.2" fill="none"/>',
+ swamp:'<path d="M1 15c2.5-2 4.5 2 7 0s4.5 2 7 0 4.5 2 8 0M1 20c2.5-2 4.5 2 7 0s4.5 2 7 0 4.5 2 8 0" stroke="#3d5a26" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="7" cy="8" r="2.6" fill="none" stroke="#3d5a26" stroke-width="1.6"/><circle cx="15" cy="5" r="1.8" fill="none" stroke="#3d5a26" stroke-width="1.5"/><circle cx="18" cy="10" r="1.3" fill="none" stroke="#3d5a26" stroke-width="1.4"/>',
+ wind:'<path d="M2 8h12a3.2 3.2 0 1 0-3.2-3.2M2 13h17a3.2 3.2 0 1 1-3.2 3.2M2 18h8" stroke="#1f6b78" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
+ fog:'<path d="M5 12a4 4 0 0 1 7.5-2A3.5 3.5 0 0 1 19 12a3 3 0 0 1 0 6H6a3 3 0 0 1-1-6z" fill="#eef2f7" stroke="#5b6675" stroke-width="1.4"/><path d="M3 21h18M6 3h12" stroke="#5b6675" stroke-width="1.6" stroke-linecap="round"/>',
+ sanct:'<path d="M10 2h4v7.5h7.5v4H14V21h-4v-7.5H2.5v-4H10z" fill="#ffd34d" stroke="#8a6508" stroke-width="1.3"/>',
+ curse:'<path d="M12 2.5a7.5 7.5 0 0 0-7.5 7.5c0 3 2 4.5 2 6.5h11c0-2 2-3.5 2-6.5A7.5 7.5 0 0 0 12 2.5z" fill="#efeaf4" stroke="#3b0a3f" stroke-width="1.4"/><circle cx="9" cy="11" r="2" fill="#3b0a3f"/><circle cx="15" cy="11" r="2" fill="#3b0a3f"/><path d="M8.5 16.5v4.5h7v-4.5" fill="#efeaf4" stroke="#3b0a3f" stroke-width="1.4"/><path d="M11 17.5v3.5M13 17.5v3.5" stroke="#3b0a3f" stroke-width="1.2"/>',
+ lava:'<path d="M12 1.5c1.2 4.5 7 6.5 7 13a7 7 0 0 1-14 0c0-3.5 2.3-5.6 3.5-6.8 0 2.3 1.1 3.4 2.3 3.4 0-3.4-1.1-6.7 1.2-9.6z" fill="#ff6a1a" stroke="#8a1a05" stroke-width="1.3"/><path d="M12 12c.6 2.3 3 3.3 3 6a3 3 0 0 1-6 0c0-1.7 1-2.7 1.6-3.3.2 1 .7 1.5 1.2 1.5 0-1.5-.4-2.9.2-4.2z" fill="#ffd34d"/>',
+ shadow:'<path d="M15 2.5a9.5 9.5 0 1 0 6.5 15A8 8 0 0 1 15 2.5z" fill="#3b3f63" stroke="#15172b" stroke-width="1.3"/><circle cx="9" cy="10" r="1.3" fill="#9aa3d8"/><circle cx="11" cy="15.5" r="1" fill="#9aa3d8"/>',
+ storm:'<path d="M5 10a4 4 0 0 1 7.5-2A3.5 3.5 0 0 1 19 10a3 3 0 0 1 0 6H6a3 3 0 0 1-1-6z" fill="#5b6b8c" stroke="#1f2a44" stroke-width="1.3"/><path d="M13 13l-3.5 5h3l-2 5 5.5-7h-3l2-3z" fill="#ffd34d" stroke="#8a6508" stroke-width="1"/>',
+ drum:'<ellipse cx="12" cy="10" rx="8.5" ry="3.2" fill="#f5e6c6" stroke="#5a3a1a" stroke-width="1.3"/><path d="M3.5 10v7c0 1.8 3.8 3.3 8.5 3.3s8.5-1.5 8.5-3.3v-7" fill="#c8603a" stroke="#5a3a1a" stroke-width="1.3"/><path d="M6 12.5l3 6.5M12 13.2v7M18 12.5l-3 6.5" stroke="#f5e6c6" stroke-width="1.1"/><path d="M5 2.5l6 6M19 2.5l-6 6" stroke="#5a3a1a" stroke-width="2" stroke-linecap="round"/>'};
+// 바닥에 깔리는 병종 무기 (고해상도 그림)
+const WSVG={
+ inf:'<svg viewBox="0 0 48 48"><path d="M15 29L36 8l6-2-2 6-21 21z" fill="#eef3fa" stroke="#262b36" stroke-width="2" stroke-linejoin="round"/><path d="M17 31L39 9" stroke="#aab6c6" stroke-width="1.6"/><path d="M10 24l14 14" stroke="#262b36" stroke-width="6" stroke-linecap="round"/><path d="M10 24l14 14" stroke="#e0b43a" stroke-width="3.6" stroke-linecap="round"/><path d="M16 32l-7 7" stroke="#262b36" stroke-width="6" stroke-linecap="round"/><path d="M16 32l-7 7" stroke="#7a4a26" stroke-width="3.6" stroke-linecap="round"/><path d="M14 34l-3 3" stroke="#b07a4a" stroke-width="1" /><circle cx="7.5" cy="40.5" r="3.6" fill="#e0b43a" stroke="#262b36" stroke-width="1.8"/></svg>',
+ cav:'<svg viewBox="0 0 48 48"><path d="M6 42L33 15" stroke="#262b36" stroke-width="6" stroke-linecap="round"/><path d="M6 42L33 15" stroke="#9a6a3c" stroke-width="3.6" stroke-linecap="round"/><path d="M31 17l2.4-7.6L44 4l-5.4 10.6z" fill="#eef3fa" stroke="#262b36" stroke-width="2" stroke-linejoin="round"/><path d="M34 14l8-8" stroke="#aab6c6" stroke-width="1.4"/><path d="M27 21l3-3-11-5z" fill="#e5484d" stroke="#262b36" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 34l6 6 4-8z" fill="#c2cad6" stroke="#262b36" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+ arc:'<svg viewBox="0 0 48 48"><path d="M9 7Q41 7 41 39" fill="none" stroke="#262b36" stroke-width="6" stroke-linecap="round"/><path d="M9 7Q41 7 41 39" fill="none" stroke="#a9733f" stroke-width="3.4" stroke-linecap="round"/><path d="M9 7L41 39" stroke="#f4f4f4" stroke-width="1.3"/><path d="M12 36L38 10" stroke="#262b36" stroke-width="3.4" stroke-linecap="round"/><path d="M12 36L38 10" stroke="#d9c39a" stroke-width="1.6" stroke-linecap="round"/><path d="M41 7l-1.5 7.5-6-6z" fill="#eef3fa" stroke="#262b36" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 36l-4-1 3-3zM12 36l1 4 3-3z" fill="#e5484d" stroke="#262b36" stroke-width="1.2" stroke-linejoin="round"/></svg>',
+ mag:'<svg viewBox="0 0 48 48"><path d="M8 42L29 21" stroke="#262b36" stroke-width="6" stroke-linecap="round"/><path d="M8 42L29 21" stroke="#7a4a26" stroke-width="3.6" stroke-linecap="round"/><path d="M27 23c-3-6 2-14 9-16M25 21c6 3 14-2 16-9" fill="none" stroke="#e0b43a" stroke-width="2.6" stroke-linecap="round"/><circle cx="35" cy="13" r="6.5" fill="#8b5cf6" stroke="#262b36" stroke-width="2"/><circle cx="33" cy="11" r="2.2" fill="#e9d5ff"/><path d="M42 26l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1zM18 8l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#ffd34d"/></svg>',
+ asn:'<svg viewBox="0 0 48 48"><path d="M20 28C27 23 33 16 41 5c-2 11-8 19-16 27z" fill="#d6dce6" stroke="#262b36" stroke-width="2" stroke-linejoin="round"/><path d="M23 29c6-6 11-12 16-21" stroke="#8b95a6" stroke-width="1.3" fill="none"/><path d="M16 26l10 10" stroke="#262b36" stroke-width="5.4" stroke-linecap="round"/><path d="M16 26l10 10" stroke="#5b3a8a" stroke-width="3" stroke-linecap="round"/><path d="M21 31l-9 9" stroke="#262b36" stroke-width="6" stroke-linecap="round"/><path d="M21 31l-9 9" stroke="#3b2a1f" stroke-width="3.6" stroke-linecap="round"/><path d="M19 33l-5 5" stroke="#8a2be2" stroke-width="1" stroke-dasharray="1.5 1.5"/><circle cx="10.5" cy="41.5" r="2.6" fill="#5b3a8a" stroke="#262b36" stroke-width="1.5"/></svg>',
+ shd:'<svg viewBox="0 0 48 48"><path d="M24 4l16 6v12c0 11-7 18-16 22C15 40 8 33 8 22V10z" fill="#5b7fb5" stroke="#262b36" stroke-width="2.2" stroke-linejoin="round"/><path d="M24 8l12 4.5V22c0 8.5-5 14-12 17.5C17 36 12 30.5 12 22v-9.5z" fill="#8fb0dd"/><path d="M24 10v28M14 21h20" stroke="#e0b43a" stroke-width="3.6" stroke-linecap="round"/><path d="M24 10v28M14 21h20" stroke="#262b36" stroke-width="0.8" stroke-linecap="round" opacity=".5"/><circle cx="24" cy="21" r="3.6" fill="#e0b43a" stroke="#262b36" stroke-width="1.5"/></svg>',
+ hea:'<svg viewBox="0 0 48 48"><path d="M12 43L28 19" stroke="#262b36" stroke-width="6" stroke-linecap="round"/><path d="M12 43L28 19" stroke="#f1e2b8" stroke-width="3.6" stroke-linecap="round"/><path d="M17 36l3 2M21 30l3 2" stroke="#c9a227" stroke-width="1.6"/><circle cx="32" cy="13" r="9" fill="none" stroke="#262b36" stroke-width="5"/><circle cx="32" cy="13" r="9" fill="none" stroke="#e0b43a" stroke-width="2.8"/><path d="M32 6.5v13M25.5 13h13" stroke="#262b36" stroke-width="5" stroke-linecap="round"/><path d="M32 6.5v13M25.5 13h13" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><circle cx="32" cy="13" r="2" fill="#7fdc8a"/></svg>'};
+const svgUri=x=>'data:image/svg+xml,'+encodeURIComponent((x.startsWith('<svg')?x:`<svg viewBox="0 0 24 24">${x}</svg>`).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '));
+const TBAD={swamp:1,curse:1,lava:1,trap:1};
+const TICO={};
+function tileImg(t){const key=t.k+(t.v||'');if(TICO[key])return TICO[key];let u;
+ if(t.k==='camp'||t.k==='trap')u=svgUri(WSVG[t.v]);else if(t.k==='altar')u=svgUri(ELICON[t.v]);else if(t.k==='shrine')u=RICON[t.v];else u=svgUri(`<svg viewBox="0 0 24 24">${TSVG[t.k]}</svg>`);
+ return TICO[key]=u}
+const tileCol=t=>t.k==='rock'?'#a7abb3':TBAD[t.k]?'#f3a1a1':'#9fdcaa';
+const tileStyle=t=>`background:url(${tileImg(t)}) center/74% 74% no-repeat,${tileCol(t)};image-rendering:${t.k==='shrine'?'pixelated':'auto'}`;
 const tileName=t=>t.k==='altar'?`${EL[t.v].n}의 제단`:t.k==='shrine'?`${RACEN[t.v]}족 성지`:t.k==='camp'?`${CLS[t.v].n} 훈련장`:t.k==='trap'?`${CLS[t.v].n} 함정`:TILE[t.k].n;
 const tileDesc=t=>{const d=TILE[t.k].d;return typeof d==='function'?d(t.v):d};
 const tileAt=(x,y)=>B&&B.tiles?B.tiles[y*BW+x]||null:null;
 const isRock=(x,y)=>tileAt(x,y)?.k==='rock';
-function tileMul(a,t,fx,fy,d){if(!B||!B.tiles)return 1;let m=1;const ta=tileAt(fx,fy),tt=tileAt(t.x,t.y);
- if(ta){if(ta.k==='drum')m*=1.2;else if(ta.k==='shadow'&&a.c.cls==='asn')m*=1.3;else if(ta.k==='altar'&&a.c.el===ta.v)m*=1.25;else if(ta.k==='camp'&&a.c.cls===ta.v)m*=1.25}
- if(tt){if(tt.k==='fog'&&d>=2)m*=0.7;else if(tt.k==='shrine'&&t.c.race===tt.v)m*=0.75;else if(tt.k==='trap'&&t.c.cls===tt.v&&!immT(t))m*=1.25;else if(tt.k==='camp'&&tt.v==='shd'&&t.c.cls==='shd')m*=0.75}
+// 공격 버프 타일(전장의 북·속성 제단·훈련장)은 '차례가 시작될 때 서 있던 칸' 기준. 지금 차례가 아닌 진영은 지금 칸이 다음 차례의 시작 칸
+const tbOf=u=>!B||!B.tiles?null:u.side===B.turn?(u.tb||null):u.tsk===u.y*BW+u.x?null:tileAt(u.x,u.y); // 같은 칸에서 연달아 차례를 시작하면(말뚝) 효과 없음
+const tAtk=(u,t)=>!t?1:t.k==='drum'?1.2:t.k==='altar'&&u.c.el===t.v?1.25:t.k==='camp'&&u.c.cls===t.v&&u.c.cls!=='hea'&&u.c.cls!=='shd'?1.25:1;
+// 타일 효과 표시 (오른쪽 위 배지): 초록 칼 = 주는 피해 증가(치료·버프 포함) · 파랑 방패 = 받는 피해 감소 · 빨강 깨진 방패 = 받는 피해 증가
+const TBG={up:'<svg class="tbg" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.4" fill="#16a34a" stroke="#05301a" stroke-width="1.2"/><path d="M4.6 10.2L11 3.8l1.6-.4-.4 1.6-6.4 6.4z" fill="#fff"/><path d="M3.6 9.2l3.2 3.2" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><path d="M5.2 10.8l-1.8 1.8" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>',
+ dn:'<svg class="tbg" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.4" fill="#2563eb" stroke="#0b2266" stroke-width="1.2"/><path d="M8 3l4.3 1.6v3.2c0 2.5-1.9 4.2-4.3 5.1-2.4-.9-4.3-2.6-4.3-5.1V4.6z" fill="#fff"/><path d="M6 7.4l2 2 2-2" stroke="#2563eb" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ bad:'<svg class="tbg" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.4" fill="#dc2626" stroke="#4a0606" stroke-width="1.2"/><path d="M8 3l4.3 1.6v3.2c0 2.5-1.9 4.2-4.3 5.1-2.4-.9-4.3-2.6-4.3-5.1V4.6z" fill="#fff"/><path d="M8.7 4.2L7.3 7l1.6 1.2-1.5 3" stroke="#dc2626" stroke-width="1.3" fill="none" stroke-linejoin="round"/></svg>'};
+const tileBadge=u=>{if(!B.tiles)return '';const t=tbOf(u),h=tileAt(u.x,u.y);let o='';if(t&&(tAtk(u,t)>1||t.k==='camp'&&t.v==='hea'&&u.c.cls==='hea'))o+=TBG.up;
+ if(h&&(h.k==='fog'||h.k==='shrine'&&u.c.race===h.v||h.k==='camp'&&h.v==='shd'&&u.c.cls==='shd'))o+=TBG.dn;if(h&&h.k==='trap'&&u.c.cls===h.v&&!immT(u))o+=TBG.bad;return o};
+const tBuffOn=u=>{const t=tbOf(u);return !!t&&(tAtk(u,t)>1||t.k==='camp'&&t.v==='hea'&&u.c.cls==='hea')};
+// 번개·독: 필드 타일이 있는 전투에서 가끔 빈 칸에 나타남. 그 칸에서 행동을 마치면 획득 (1회 공격까지 유지)
+const ITEM={thn:{n:'가시',d:'공격받으면 받은 피해의 절반을 공격한 적에게 돌려줘요 (1번)'},chi:{n:'사슬',d:'다음 공격 때 대상을 사슬로 묶어요 — 대상은 다음 자기 차례에 이동만 할 수 있어요'},bolt:{n:'번개',d:'다음 공격 때 대상 주변 2칸의 적에게 공격력 50%의 번개 피해 (서포터는 치료할 때 주변 2칸 아군 50% 치료, 방패병은 반격 때도 발동)'},psn:{n:'독',d:'다음 공격 때 대상을 중독 — 대상의 차례가 끝날 때마다 공격력 20% 피해, 3번'}};
+const ITEMSVG={thn:'<svg viewBox="0 0 24 24"><path d="M12 22V3" stroke="#2f6b22" stroke-width="3" stroke-linecap="round"/><path d="M12 6l-6-2 3 4zM12 11l6-2-3 4zM12 15l-6-2 3 4zM12 19l6-2-3 4zM12 3l-2-2.5h4z" fill="#7ed957" stroke="#1f4a14" stroke-width="1.1" stroke-linejoin="round"/></svg>',chi:'<svg viewBox="0 0 24 24"><path d="M4 4L20 20M20 4L4 20" stroke="#2b2f3a" stroke-width="6.5" stroke-linecap="round"/><path d="M4 4L20 20M20 4L4 20" stroke="#b8bec9" stroke-width="4.2" stroke-linecap="round" stroke-dasharray="3.4 1.5"/></svg>',bolt:'<svg viewBox="0 0 24 24"><path d="M14 1L4 14h6l-2 9 11-14h-6.5z" fill="#ffd34d" stroke="#7a5a05" stroke-width="1.4" stroke-linejoin="round"/></svg>',psn:'<svg viewBox="0 0 24 24"><path d="M9 2h6v2h-1v4.5l5.5 9.5a2.5 2.5 0 0 1-2.2 3.8H6.7A2.5 2.5 0 0 1 4.5 18L10 8.5V4H9z" fill="#b8f5a0" stroke="#1f5a12" stroke-width="1.4"/><path d="M6.5 15h11l1.6 2.8a1.5 1.5 0 0 1-1.3 2.2H6.2a1.5 1.5 0 0 1-1.3-2.2z" fill="#3fcf3f"/><circle cx="10" cy="17.5" r="1" fill="#1f5a12"/><circle cx="14" cy="16.5" r="1.2" fill="#1f5a12"/></svg>'};
+function spawnItem(){if(!B||!B.tiles)return;B.items=B.items||{};for(const k in B.items){const y=Math.floor(k/BW);if(y<B.top||y>B.bot)delete B.items[k]}
+ if(Object.keys(B.items).length>=3||Math.random()>0.2)return;/* 내 차례·상대 차례가 시작될 때마다 20% */const free=[];for(let y=B.top;y<=B.bot;y++)for(let x=0;x<BW;x++){const k=y*BW+x;if(!tileAt(x,y)&&!at(x,y)&&!B.items[k])free.push(k)}
+ if(!free.length)return;const k=free[Math.floor(Math.random()*free.length)],it=['bolt','psn','thn','chi'][Math.floor(Math.random()*4)];B.items[k]=it;toast(`${ig(ITEM[it].n)} 나타났어요!`)}
+function pickUp(u){if(!B||!B.items||u.hp<=0)return;const k=u.y*BW+u.x,it=B.items[k];if(!it)return;delete B.items[k];u[it]=true;popAt(u,ITEM[it].n+' 획득!','heal');B.log=(B.log||'')+` · ${u.c.n} ${ITEM[it].n} 획득`}
+const atkV=(u,bf=u.buff||0)=>u.atk+bf;
+function boltBurst(a,c,av){let log='';const dm=Math.max(1,Math.floor(av*0.5*berMul()));for(const o of B.units)if(o.hp>0&&o.side!==a.side&&o!==c&&dist(o.x,o.y,c.x,c.y)<=2){hurt(o,dm);if(!SIM){setTimeout(()=>{popAt(o,'번개 -'+dm,'');flash(o)},360)}log+=` · ${o.c.n} 번개 -${dm}`+(o.hp<=0?' 쓰러짐':'')}
+ if(fxOn())fxEl('fxbolt',c.x,c.y,700);return log||' · 번개 (맞은 적 없음)'}
+function givePz(a,v,av){if(v.hp<=0)return '';v.pz={dm:Math.max(1,Math.floor(av*0.2)),n:3};if(!SIM)setTimeout(()=>popAt(v,'중독','cnt'),420);return ` · ${v.c.n} 중독`}
+function pzTick(side){if(!B)return;for(const u of B.units)if(u.hp>0&&u.side===side&&u.pz){const p=u.pz;hurt(u,p.dm);u.pz=p.n>1?{dm:p.dm,n:p.n-1}:null;if(!SIM){popAt(u,'독 -'+p.dm,'cnt');flash(u)}}}
+function tileMul(a,t,fx,fy,d){if(!B||!B.tiles)return 1;let m=tAtk(a,tbOf(a));const tt=tileAt(t.x,t.y);
+ if(tt){if(tt.k==='fog'&&d>=2)m*=0.85;else if(tt.k==='shrine'&&t.c.race===tt.v)m*=0.88;else if(tt.k==='trap'&&t.c.cls===tt.v&&!immT(t))m*=1.25;else if(tt.k==='camp'&&tt.v==='shd'&&t.c.cls==='shd')m*=0.88}
  return m}
 function lavaTick(side){if(!B.tiles)return;for(const u of B.units)if(u.hp>0&&u.side===side&&tileAt(u.x,u.y)?.k==='lava'&&!immT(u)){const dm=Math.max(1,Math.floor(u.max*0.1));hurt(u,dm);if(!SIM){popAt(u,'용암 -'+dm,'');flash(u)}}}
-function sanctTick(side){if(!B||!B.tiles)return;for(const u of B.units)if(u.hp>0&&u.side===side&&tileAt(u.x,u.y)?.k==='sanct'){const v=Math.min(Math.floor(u.max*0.05),u.max-u.hp);if(v>0){u.hp+=v;if(!SIM)popAt(u,'+'+v,'heal')}}}
+function sanctTick(side){if(!B||!B.tiles)return;for(const u of B.units)if(u.hp>0&&u.side===side&&u.tb?.k==='sanct'){const v=Math.min(Math.floor(u.max*0.05),u.max-u.hp);if(v>0){u.hp+=v;if(!SIM)popAt(u,'+'+v,'heal')}}}
 // 타일 배치: 가운데 6줄(배치 줄·불타는 줄 제외)에 4~8칸, 스테이지마다 테마 2~3종
-const TILE_POOL=['rock','swamp','wind','fog','sanct','curse','lava','shadow','storm','drum','altar','shrine','camp','trap'];
+const TILE_POOL=['rock','swamp','wind','fog','sanct','curse','lava','drum','altar','shrine','camp','trap'];
 function genTiles(r,team){
  for(let at=0;at<60;at++){const kinds=shuffle(TILE_POOL,r).slice(0,2+Math.floor(r()*2)),n=4+Math.floor(r()*5),out={};
   let g=0;while(Object.keys(out).length<n&&g++<200){const x=Math.floor(r()*BW),y=2+Math.floor(r()*6),key=y*BW+x;if(out[key])continue;const k=kinds[Math.floor(r()*kinds.length)];
@@ -885,6 +930,7 @@ function openDeckPop(){const bx=$('#modal .box'),keep=dpShown?bx.scrollTop:0,D=V
 // ---------- 패치노트 (최신이 위) ----------
 // 패치할 때마다 맨 위에 한 항목을 추가하면, 다음 접속 때 패치노트 창이 자동으로 떠요
 const PATCHES=[
+ {v:'1.47',t:'2026-12-28 10:40',items:['편의성 개선: 필드 타일을 바닥에 큰 그림으로 표시 (이로운 타일 초록 땅 · 해로운 타일 빨간 땅 · 병종 타일은 무기 그림), 기본 바닥은 흰색, 이동 가능 칸은 반투명','편의성 개선: 타일 효과가 적용 중인 캐릭터는 오른쪽 위에 배지 표시 (초록 칼: 주는 피해 증가 · 파랑 방패: 받는 피해 감소 · 빨강 방패: 받는 피해 증가), 캐릭터와 체력바에 테두리 추가','밸런스 패치: 전장의 북 · 속성 제단 · 훈련장 · 성역은 차례가 시작될 때 그 칸에 서 있어야 그 차례 동안 적용, 같은 칸에서 연달아 시작하면 효과 없음','밸런스 패치: 안개 15% · 종족 성지와 방패병 훈련장 12%로 약화, 그림자 · 폭풍 타일 삭제','기능 추가: 번개 · 독 · 가시 · 사슬 — 차례가 시작될 때마다 20% 확률로 빈 칸에 등장, 그 칸에서 행동을 마치면 획득 (번개: 대상 주변 2칸 50% 피해 · 독: 3번 지속 피해 · 가시: 받은 피해 절반 반사 · 사슬: 대상은 다음 차례에 이동만 가능)','밸런스 패치: 무한의 탑 시작 유물 삭제']},
  {v:'1.46',t:'2026-12-28 01:30',items:['기능 추가: 무한의 탑 (전투 → 시련의 탑 아래) — 강화·각성·초월·체단실·세트 도감 없이 기본 능력치와 지휘관 초절강화만으로 도전. 덱은 시작 전에만 고르고, 자동전투는 불가','기능 추가: 1층 적은 내 덱과 같은 전투력, 층마다 2%씩 강해짐 (10층마다 수문장, 11층부터 적 지휘관 효과) · 적 조합과 필드 타일은 매번 무작위','기능 추가: 유물 — 시작할 때 일반 유물 1개, 이후 3층마다 3개 중 1개 선택 (내 덱과 관련 있는 것만 등장)','기능 추가: 보상은 지면 한 번에 정산 — 층마다 1,500G + 층×300G, 5층마다 뽑기권, 10층 수문장마다 뽑기권 +7','버그 수정: 보스전 · 시련의 탑 [덱 변경] 창의 [이 덱으로 도전] 버튼이 사라진 문제']},
  {v:'1.43',t:'2026-12-27 21:30',items:['기능 추가: 다이아·챌린저 리그 스테이지 5배 — 스테이지마다 같은 전투력의 5칸 (n-1은 기존 스테이지, n-2~n-5는 새 적 조합 + 필드 타일), 칸마다 첫 클리어 보상','기능 추가: 필드 타일 14종 — 암벽 · 늪 · 순풍 · 안개 · 성역 · 저주받은 땅 · 용암 · 그림자 · 폭풍 · 전장의 북 · 속성 제단 · 종족 성지 · 병종 훈련장 · 병종 함정 (그 칸에 선 캐릭터에게만 적용, 빈 칸을 누르면 설명)']},
  {v:'1.41',t:'2026-12-27 19:10',items:['기능 추가: 전투 이펙트 — 보병 베기 · 기병 돌격 충격파와 흙먼지 · 방패병 밀치기 · 궁병 화살 · 마법사 속성 마법구와 범위 파동 · 암살자 X자 베기와 은신 연기 · 서포터 치료 십자·버프 화살표·보호막, 도발·약점·수비·쓰러짐 표시, 광폭화 중 붉은 이펙트','편의성 개선: 설정에서 전투 이펙트 켜기/끄기']},
@@ -1969,7 +2015,7 @@ function infResult(r,why){if(!r)return;modal(`<h2>무한의 탑 정산</h2>${why
 const relCard=(k,n,pick)=>{const x=RELK[k];if(!x)return '';return `<${pick?'button':'div'} class="rel t-${x.t}" ${pick?`data-act="infpick" data-v="${k}"`:''}><span class="rt">${RTIER[x.t].n}</span><b>${x.n}${n>1?` ×${n}`:''}</b><span class="rd">${x.d}</span></${pick?'button':'div'}>`};
 function vInf(){const I=S.inf;let run=I.run;
  if(run&&run.fight&&!B){const r=infSettle();setTimeout(()=>infResult(r,'전투 도중에 게임이 꺼져서 패배로 정산했어요.'),80);run=null}
- const rules=`<div class="card"><b>무한의 탑</b><p class="muted" style="margin:6px 0 0">강화·각성·초월·체단실 훈련·세트 도감 효과 없이 <b>기본 능력치와 지휘관 초절강화</b>만으로 싸워요. 1층 적은 내 덱과 같은 전투력이고, 한 층 오를 때마다 적이 2%씩 강해져요(10층마다 수문장 +10%, 11층부터 적 지휘관 추가 효과). 적 조합과 필드 타일은 매번 무작위예요.</p><p class="muted" style="margin:6px 0 0">시작할 때 일반 유물 1개를 고르고, 3층마다 <b>유물</b> 3개 중 1개를 골라 계속 강해져요. 자동전투는 쓸 수 없고, 지면 그때까지 쌓인 보상을 한 번에 받아요.</p></div>`;
+ const rules=`<div class="card"><b>무한의 탑</b><p class="muted" style="margin:6px 0 0">강화·각성·초월·체단실 훈련·세트 도감 효과 없이 <b>기본 능력치와 지휘관 초절강화</b>만으로 싸워요. 1층 적은 내 덱과 같은 전투력이고, 한 층 오를 때마다 적이 2%씩 강해져요(10층마다 수문장 +10%, 11층부터 적 지휘관 추가 효과). 적 조합과 필드 타일은 매번 무작위예요.</p><p class="muted" style="margin:6px 0 0">3층마다 <b>유물</b> 3개 중 1개를 골라 계속 강해져요. 자동전투는 쓸 수 없고, 지면 그때까지 쌓인 보상을 한 번에 받아요.</p></div>`;
  if(!run){const ex=[10,20,30].map(F=>{const r=infSum(F);return `${F}층 ${fmt(r.g)}G · 뽑기권 ${r.t}장`}).join('<br>');
   return `${back()}<h2>무한의 탑</h2>${rules}
   <div class="card"><div class="row" style="justify-content:space-between"><span>최고 기록 <b>${I.best}층</b></span><span class="muted">도전 ${I.runs}회${I.last?` · 지난번 ${I.last.fl}층`:''}</span></div>
@@ -1986,7 +2032,7 @@ function vInf(){const I=S.inf;let run=I.run;
   :`<div class="row"><button class="hot-btn" data-act="infprev">${f}층 도전</button><button data-act="infquit">포기하고 정산</button></div><p class="muted" style="margin:6px 0 0">다음 유물: ${3-run.fl%3}층 더 깨면</p>`}
  <h3 style="margin:14px 0 8px">보유 유물 <span class="muted" style="font-size:13px">${own.reduce((a,x)=>a+run.rel[x],0)}개</span></h3>
  ${own.length?`<div class="relpick relown">${own.map(x=>relCard(x,run.rel[x],false)).join('')}</div>`:'<p class="muted">아직 없어요. 3층마다 하나씩 얻어요.</p>'}`}
-function tileBlock(tl){if(!tl||!Object.keys(tl).length)return '';const tsum=Object.values(tl).reduce((m,t)=>{const n=tileName(t);m[n]=m[n]||{t,c:0};m[n].c++;return m},{});return tl&&Object.keys(tl).length?`<div class="card tsum"><b>필드 타일</b>${Object.entries(tsum).map(([n,o])=>`<div class="tline"><span class="tchip tl-${o.t.k}">${tchipIcon(o.t)}</span><b>${n}</b>${o.c>1?` ×${o.c}`:''} · <span class="muted">${tileDesc(o.t)}</span></div>`).join('')}<div class="tmap">${[...Array(BW*BH)].map((_,k)=>{const t=tl[k],ry=Math.floor(k/BW);return `<i class="${t?'tl-'+t.k:''} ${ry<2?'en':ry>=BH-2?'me':''}">${t?tchipIcon(t):''}</i>`}).join('')}</div><p class="muted" style="font-size:11px;margin:4px 0 0">위 두 줄: 적 배치 · 아래 두 줄: 내 배치</p></div>`:''}
+function tileBlock(tl){if(!tl||!Object.keys(tl).length)return '';const tsum=Object.values(tl).reduce((m,t)=>{const n=tileName(t);m[n]=m[n]||{t,c:0};m[n].c++;return m},{});return tl&&Object.keys(tl).length?`<div class="card tsum"><b>필드 타일</b>${Object.entries(tsum).map(([n,o])=>`<div class="tline"><span class="tchip" style="${tileStyle(o.t)}"></span><b>${n}</b>${o.c>1?` ×${o.c}`:''} · <span class="muted">${tileDesc(o.t)}</span></div>`).join('')}<div class="tmap">${[...Array(BW*BH)].map((_,k)=>{const t=tl[k],ry=Math.floor(k/BW);return `<i class="${ry<2?'en':ry>=BH-2?'me':''}" ${t?`style="${tileStyle(t)}"`:''}></i>`}).join('')}</div><p class="muted" style="font-size:11px;margin:4px 0 0">위 두 줄: 적 배치 · 아래 두 줄: 내 배치</p></div>`:''}
 function infPreview(){const run=S.inf.run;if(!run)return;const f=run.fl+1,F=infFloor(run,f),es=c=>({hp:Math.round(c.hp*F.m),atk:Math.round(c.atk*F.m)}),ps=infStat(run),cmd=C_[run.deck[0]];
  const mine=Math.round(run.deck.reduce((a,id)=>{const c=C_[id],v=ps(c);return a+1000*GM[c.g]*cmdElMul(cmd,c)*(v.hp/c.hp+v.atk/c.atk)/2},0));
  modal(`<h2>무한의 탑 ${f}층${F.boss?' · 수문장':''}</h2><p class="muted" style="margin:-4px 0 10px">${F.eCmd?`적 지휘관: ${C_[F.eCmd].n} · ${cmdX(C_[F.eCmd]).t}`:'적 지휘관 추가 효과 없음'}</p>
@@ -2085,7 +2131,7 @@ function rawDmg(a,t,d,mv=0,fx=a.x,fy=a.y){const k=a.c.cls;let m=relD(a,t,d,mv)*r
 const cntDmg=(s,a)=>Math.max(1,Math.floor((s.atk+(s.buff||0))*berMul()*mult(s.c.el,a.c.el,boostOf(s))*(BAL.cnt[a.c.cls]??1)*dealMul(s)*takeMul(a)*spCnt(s)*(xOf(s.side)==='grass-unicorn'?1.3:1)*relC(s)*relT(a)+1e-9)); // 풀 유니콘 지휘관: 반격 +30%
 // 마법사 범위: 대상 주변 1칸(대각선 포함)에 있는 다른 적
 const splashOf=(a,t)=>{if(a.c.cls!=='mag')return [];const s=defOf(t),cv=coverOk(a,t,s)?s:null;return B.units.filter(o=>o!==t&&o!==cv&&o.hp>0&&o.side===t.side&&Math.abs(o.x-t.x)<=1&&Math.abs(o.y-t.y)<=1)}; // 대신 맞은 방패병은 주변 피해 제외
-const splashMul=a=>Math.min(1,(xOf(a.side)==='fire-fox'||tileAt(a.x,a.y)?.k==='storm'?1:BAL.magSplash)+(a.side==='p'?RV('spl'):0)); // 폭풍 칸에서 쏘면 100% // 불 구미호 지휘관: 범위마법 주변 피해 100%
+const splashMul=a=>Math.min(1,(xOf(a.side)==='fire-fox'?1:BAL.magSplash)+(a.side==='p'?RV('spl'):0)); // 폭풍 칸에서 쏘면 100% // 불 구미호 지휘관: 범위마법 주변 피해 100%
 const splashDm=(a,t)=>splashOf(a,t).reduce((s,o)=>s+Math.min(o.hp,Math.max(1,Math.floor(rawDmg(a,o,1)*splashMul(a)+1e-9))),0);
 // 반격: 수비 중인 대상이 근접 공격(보병·기병·방패병 선제공격·은신 풀린 암살자)을 받으면, 방패병이 사거리와 상관없이 공격력 100%(기병 150%)
 // 수비받는 대상(방패병이 고른 아군)을 치면, 은신한 암살자의 공격이 아니면 방패병이 대신 맞음(피해는 방패병 기준으로 계산, 거리는 원래 노린 대상까지)
@@ -2128,11 +2174,16 @@ function doAttack(a,t,mv=0){
  const r=predict(a,t,a.x,a.y,mv),v=r.def,sup=mult(a.c.el,v.c.el,boostOf(a))>1,amb=((a.c.cls==='asn'&&a.stealth&&xOf(t.side)!=='water-tiger')||(a.c.cls==='arc'&&xOf(a.side)==='water-griffin'))&&defOf(t)&&!r.cover,bf=a.buff,ws=a.c.cls==='asn'&&a.stealth;
  if(fxOn())FX.atk(a,t,v,{...r,spl:a.c.cls==='mag'?splashOf(a,t):[]},ws);
  const absb=hurt(v,r.dm);sfx(sup?'crit':'atk');
+ let thl='';if(v.thn&&r.dm>0&&a.hp>0){v.thn=false;const rf=Math.max(1,Math.floor(r.dm*0.5));hurt(a,rf);if(!SIM)setTimeout(()=>{popAt(a,'가시 -'+rf,'cnt');flash(a)},330);thl=` · 가시 반사 -${rf}`+(a.hp<=0?` · ${a.c.n} 쓰러짐`:'')}
  if(a.side==='p'&&RV('ls')&&a.hp>0&&(tileAt(a.x,a.y)?.k!=='curse'||immT(a))){const h=Math.min(a.max-a.hp,Math.floor(r.dm*RV('ls')));if(h>0){a.hp+=h;if(!SIM)setTimeout(()=>popAt(a,'흡혈 +'+h,'heal'),200)}}
  popAt(v,(r.cover?'수비 ':'')+(sup?'상성 ':'')+'-'+r.dm+(absb?` (보호막 ${absb})`:''),sup?'sup':'');flash(v);
  let log=`${a.c.n} → ${t.c.n}`+(r.cover?` · ${v.c.n}이(가) 대신 맞음`:'')+` -${r.dm}`+(amb?' (수비 무시)':'')+(bf?' (버프)':'')+(v.hp<=0?` · ${v.c.n} 쓰러짐`:'');
  a.buff=0;
- if(r.cnt){const s=r.sh;hurt(a,r.cnt);s.buff=0;if(!SIM)setTimeout(()=>{popAt(a,'반격 -'+r.cnt,'cnt');flash(a)},280);log+=` · ${s.c.n} 반격 -${r.cnt}`+(a.hp<=0?` · ${a.c.n} 쓰러짐`:'')}
+ log+=thl;
+ if(a.chi){a.chi=false;if(v.hp>0){v.chn=true;if(!SIM)setTimeout(()=>popAt(v,'사슬','cnt'),420);log+=` · ${v.c.n} 사슬에 묶임`}}
+ if(a.bolt){a.bolt=false;log+=boltBurst(a,v,atkV(a,bf))}
+ if(a.psn){a.psn=false;log+=givePz(a,v,atkV(a,bf))}
+ if(r.cnt){const s=r.sh,sav=atkV(s);hurt(a,r.cnt);s.buff=0;if(s.c.cls==='shd'&&s.hp>0){if(s.bolt){s.bolt=false;log+=boltBurst(s,a,sav)}if(s.psn){s.psn=false;log+=givePz(s,a,sav)}}if(!SIM)setTimeout(()=>{popAt(a,'반격 -'+r.cnt,'cnt');flash(a)},280);log+=` · ${s.c.n} 반격 -${r.cnt}`+(a.hp<=0?` · ${a.c.n} 쓰러짐`:'')}
  if(a.c.cls==='mag'){for(const o of splashOf(a,t)){const dm=Math.max(1,Math.floor(rawDmg(a,o,1)*splashMul(a)+1e-9));hurt(o,dm);popAt(o,'범위 -'+dm,'');flash(o);log+=` · ${o.c.n} -${dm}`+(o.hp<=0?' 쓰러짐':'')}}
  if(a.c.cls==='asn'&&a.stealth){a.stealth=false;a.stOff=B.no;log+=' · 은신 풀림';if(!SIM)FX.stealth(a)}
  if(ws&&v.hp<=0&&a.hp>0&&!a.rst&&xOf(a.side)==='fire-rabbit'){a.stealth=true;a.rst=true;if(!SIM){setTimeout(()=>popAt(a,'다시 은신','heal'),420);FX.stealth(a)}log+=' · 잔불: 다시 은신'} // 불 토끼 지휘관: 은신 공격으로 처치하면 다시 은신 (캐릭터마다 1회)
@@ -2142,7 +2193,7 @@ function doAttack(a,t,mv=0){
 // 궁병 후퇴사격: 공격 후 뒤쪽(아군은 아래, 적은 위)으로 최대 2칸, 막히면 그 앞에서 멈춤
 function retreat(u){const dy=u.side==='p'?1:-1;let n=0;while(n<2){const ny=u.y+dy;if(!inB(u.x,ny)||at(u.x,ny))break;u.y=ny;n++}return n}
 // 서포터
-const campHea=h=>tileAt(h.x,h.y)?.k==='camp'&&tileAt(h.x,h.y).v==='hea'&&h.c.cls==='hea'?1.25:1;
+const campHea=h=>{const t=tbOf(h);return t&&t.k==='camp'&&t.v==='hea'&&h.c.cls==='hea'?1.25:1};
 const healAmt=h=>Math.floor((h.atk+(h.buff||0))*0.8*supMul(h)*campHea(h)*relH(h)+1e-9);
 const buffAmt=h=>Math.floor((h.atk+(h.buff||0))*0.7*supMul(h)*campHea(h)*relH(h)+1e-9); // 서포터 자신의 버프도 버프량에 반영(그 뒤 서포터 버프는 해제)
 // 어둠 그리핀 지휘관: 치료가 대상 주변 8칸(대각선 포함) 아군에게도 50% / 넘친 치료량은 보호막 (대상 최대 체력의 10%까지)
@@ -2153,6 +2204,7 @@ function healGive(h,o,amt){const tt=tileAt(o.x,o.y);if(tt?.k==='curse'&&!immT(o)
 const healTxt=([v,sh])=>`+${v}`+(sh?` (보호막 +${sh})`:'');
 function doHeal(h,t){const H=healAmt(h),r=healGive(h,t,H);popAt(t,healTxt(r),'heal');if(!SIM)FX.heal(t,r[1]);let log=`${h.c.n} → ${t.c.n} 치료 ${healTxt(r)}`;
  for(const o of healSpl(h,t)){const q=healGive(h,o,Math.floor(H*0.5));if(q[0]||q[1]){popAt(o,healTxt(q),'heal');if(!SIM)FX.heal(o,q[1]);log+=` · ${o.c.n} ${healTxt(q)}`}}
+ if(h.bolt){h.bolt=false;log+=' · 번개 광역 치료';for(const o of B.units)if(o.hp>0&&o!==t&&o.side===t.side&&dist(o.x,o.y,t.x,t.y)<=2&&healRoom(h,o)>0){const q=healGive(h,o,Math.floor(H*0.5));if(q[0]||q[1]){popAt(o,healTxt(q),'heal');if(!SIM)FX.heal(o,q[1])}}}
  h.buff=0;sfx('gacha');return log}
 // 피해 적용: 보호막이 먼저 흡수
 function hurt(u,dm){const a=Math.min(u.shield||0,dm);if(a)u.shield-=a;let h=u.hp-(dm-a);
@@ -2162,7 +2214,7 @@ function doBuff(h,t){const v=buffAmt(h);h.buff=0;t.buff=v;popAt(t,'공격 +'+t.b
 function doDefend(s,t){s.def=t.id;s.defMv=s.lm||0;popAt(t,'수비','sup');if(!SIM)FX.def(t);sfx('move');return `${s.c.n} 수비 → ${t===s?'자신':t.c.n+' · 자신'}`}
 function moveUnit(u,p){u.px=u.x;u.py=u.y;u.lm=p.d??(Math.abs(p.x-u.x)+Math.abs(p.y-u.y));u.x=p.x;u.y=p.y;if(zocAt(u,u.x,u.y,u.px,u.py))u.tau=true;if(!SIM)FX.move(u,u.px,u.py)} // tau: 도발에 걸림 → 이번 턴 추가 이동 불가. lm: 이번 행동 직전 이동 칸 수
 // 진영의 차례가 시작될 때: 그 진영 방패병의 수비 해제, 은신이 풀린 뒤 세 차례를 보낸 암살자는 다시 은신
-function sideStart(side){B.units.forEach(u=>{if(u.side!==side||u.hp<=0)return;u.lm=0;u.weak=false;u.tau=false;u.px=u.x;u.py=u.y;if(u.c.cls==='shd')u.def=null;});sanctTick(side);
+function sideStart(side){B.units.forEach(u=>{if(u.side!==side||u.hp<=0)return;{const k=u.y*BW+u.x;u.tb=B.tiles&&u.tsk!==k?tileAt(u.x,u.y):null;u.tsk=k}u.bnd=!!u.chn;u.chn=false;u.lm=0;u.weak=false;u.tau=false;u.px=u.x;u.py=u.y;if(u.c.cls==='shd')u.def=null;});sanctTick(side);
  if(side==='p'&&B.rel&&B.rel.regen)B.units.forEach(u=>{if(u.side==='p'&&u.hp>0&&u.hp<u.max&&(tileAt(u.x,u.y)?.k!=='curse'||immT(u))){const v=Math.min(u.max-u.hp,Math.floor(u.max*B.rel.regen));u.hp+=v;popAt(u,'+'+v,'heal')}})}
 
 function startBattle(i){const st=STAGES[bossLeague][i];startFight({mode:'boss',li:bossLeague,i,title:`${LEAGUES[bossLeague].n} ${stLabel(bossLeague,i)}`,team:st.team,eStat:bossEStat(st),tiles:stTiles(st)})}
@@ -2187,7 +2239,7 @@ function startFight(sp){
  const el=$('#battle');el.hidden=false;el.className=sp.floor||'';
  el.innerHTML=`<div class="bt-top"><b></b><span id="bturn" class="turn"></span><span class="row" style="gap:6px"><button id="autob" data-act="auto" style="min-height:32px;padding:4px 10px;font-size:12px">자동 OFF</button><button id="guideb" data-act="guide" class="${S.guideOff?'':'gold-btn'}" style="min-height:32px;padding:4px 10px;font-size:12px">가이드 ${S.guideOff?'OFF':'ON'}</button><button data-act="surrender" style="min-height:32px;padding:4px 10px;font-size:12px">항복</button></span></div>
  <div class="bwrap"><div class="board"><div class="cells">${[...Array(BW*BH)].map((_,k)=>`<button class="cell${(k%BW+Math.floor(k/BW))%2?' alt':''}" data-act="cell" data-v="${k%BW},${Math.floor(k/BW)}" aria-label="칸 ${k%BW+1},${Math.floor(k/BW)+1}"></button>`).join('')}</div>
- <div class="units">${units.map(u=>`<div class="u ${u.side}" id="u-${u.id}"><i class="px" style="background-image:url(${bsprite(u.c)})"></i><span class="ust"></span><span class="hp"><em></em></span><span class="shb"><em></em></span></div>`).join('')}</div></div></div>
+ <div class="units">${units.map(u=>`<div class="u ${u.side}" id="u-${u.id}"><i class="px" style="background-image:url(${bsprite(u.c)})"></i><span class="ust"></span><span class="utl"></span><span class="hp"><em></em></span><span class="shb"><em></em></span></div>`).join('')}</div></div></div>
  <div class="bt-log" id="blog"></div><div class="info" id="binfo"></div>`;
  el.querySelector('.bt-top b').textContent=sp.title;
  if(window.ResizeObserver){B.ro=new ResizeObserver(fitBoard);B.ro.observe($('.bwrap'))}fitBoard();drawB();playTrack('battle');
@@ -2201,12 +2253,12 @@ const WEAKICO='<svg class="wk" viewBox="0 0 10 10"><path d="M5 .6L9.2 2.2v2.9c0 
 function drawB(){
  let moved=false;
  B.units.forEach(u=>{const e=document.getElementById('u-'+u.id),k=u.x+','+u.y;if(e.dataset.p&&e.dataset.p!==k&&u.hp>0)moved=true;e.dataset.p=k;e.style.left=u.x*100/BW+'%';e.style.top=u.y*100/BH+'%';e.querySelector('.hp em').style.width=Math.max(0,u.hp/u.max*100)+'%';{const sb=e.querySelector('.shb');if(sb){sb.style.display=u.shield>0&&u.hp>0?'':'none';sb.firstChild.style.width=Math.min(100,(u.shield||0)/Math.max(1,Math.floor(u.max*0.1))*100)+'%'}}e.classList.toggle('dead',u.hp<=0);e.classList.toggle('sel',B.sel===u);e.classList.remove('danger');e.classList.toggle('stl',!!u.stealth);
-  e.querySelector('.ust').innerHTML=u.hp>0?(defOf(u)?'🛡':'')+(u.buff?'🗡':'')+(u.weak?WEAKICO:''):'';
+  e.querySelector('.ust').innerHTML=u.hp>0?(B.phase==='battle'?tileBadge(u):'')+(defOf(u)?'🛡':'')+(u.buff?'🗡':'')+(u.bolt?'⚡':'')+(u.psn?'🧪':'')+(u.thn?'🌵':'')+(u.chi?'🔗':'')+(u.bnd||u.chn?'<b class="chb">⛓</b>':'')+(u.pz?`<b class="pzb">☠${u.pz.n}</b>`:'')+(u.weak?WEAKICO:''):'';
   e.classList.toggle('done',B.phase==='battle'&&(u.side==='p'?B.turn==='p'&&B.acted.has(u.id):B.turn==='e'&&B.eacted?.has(u.id)))});
  if(moved)sfx('move');
  const cells=document.querySelectorAll('.cell');cells.forEach(c=>c.className=c.classList.contains('alt')?'cell alt':'cell');
  const wn=(sd)=>B.phase==='battle'&&B.burn[sd]<BURN_MAX&&B.bot-B.top>1&&B.no>=BURN_FROM;
- for(let y=0;y<BH;y++)for(let x=0;x<BW;x++){const c=cells[y*BW+x],tl=tileAt(x,y);if(tl&&!(y<B.top||y>B.bot)){c.classList.add('tl-'+tl.k);c.dataset.i=tchipIcon(tl,true)}else delete c.dataset.i;if(y<B.top||y>B.bot){c.classList.add('void','fire');c.style.animationDelay=((x*37+y*53)%9)/10+'s'}else{c.style.animationDelay='';if((y===B.bot&&wn('p'))||(y===B.top&&wn('e')))c.classList.add('warn')}}
+ for(let y=0;y<BH;y++)for(let x=0;x<BW;x++){const c=cells[y*BW+x],tl=tileAt(x,y);if(tl&&!(y<B.top||y>B.bot)){c.style.cssText=tileStyle(tl);c.classList.add('tl')}else c.style.cssText='';{const it=B.items&&B.items[y*BW+x];if(it&&!(y<B.top||y>B.bot)){c.classList.add('itm');c.style.setProperty('--it',`url("${svgUri(ITEMSVG[it])}")`)}}if(y<B.top||y>B.bot){c.classList.add('void','fire');c.style.animationDelay=((x*37+y*53)%9)/10+'s'}else{c.style.animationDelay='';if((y===B.bot&&wn('p'))||(y===B.top&&wn('e')))c.classList.add('warn')}}
  const tb=$('#bturn');const bz=berMul()>1?` · 광폭화 +${Math.round((berMul()-1)*100)}%`:'';tb.textContent=B.phase==='deploy'?'배치':(B.turn==='p'?`내 차례 ${B.no}`:`적 차례 ${B.no}`)+bz;tb.className='turn'+(B.turn==='e'?' e':'');
  $('#blog').textContent=B.log;
  if(B.phase==='battle')for(const o of B.units)if(o.hp>0&&o.c.cls==='inf')for(const [dx,dy] of [[-1,0],[1,0],[0,-1],[0,1]]){const x=o.x+dx,y=o.y+dy;if(x>=0&&x<BW&&y>=B.top&&y<=B.bot)cells[y*BW+x].classList.add('zoc')}
@@ -2234,6 +2286,7 @@ function drawB(){
   }
  }
  const so=B.moved&&B.origin?B.origin:u||{};if(u&&B.turn==='p'&&!B.post&&zocAt(u,u.x,u.y,so.x,so.y))for(const e of B.units)if(e.side!==u.side&&e.hp>0&&tauntBlock(u,u.x,u.y,e,so.x,so.y))cells[e.y*BW+e.x].classList.remove('tg'); // 도발: 옆 보병만 공격 대상
+ if(u&&u.bnd)cells.forEach(c=>c.classList.remove('tg','ht')); // 사슬: 이동만
  const vw=B.view;
  if(vw&&vw.hp>0&&B.phase==='battle'&&vw!==u){ // 다른 캐릭터를 탭하면: 그 캐릭터의 이동 칸(주황)과 공격 사거리(빨간 테두리)
   cells.forEach(c=>c.classList.remove('mv','ar','tg','gr','ht'));
@@ -2266,7 +2319,7 @@ function info(u){
  box.innerHTML=`${mb}${B.moved&&!B.post?'<button data-act="undo">이동 취소</button>':''}${mine&&B.turn==='p'?`<button class="hot-btn" data-act="endturn">턴 종료</button>`:''}`;
 }
 const defMode=u=>'';
-function tapCell(x,y){if(B.atkT&&Date.now()-B.atkT<450)return;{const tl=tileAt(x,y);if(tl&&!at(x,y)&&!(B.sel&&B.turn==='p'))toast(`${tileName(tl)}: ${tileDesc(tl)}`)} // 공격 직후 같은 탭이 빈 칸(쓰러진 적 자리) 탭으로 한 번 더 들어오는 것 무시
+function tapCell(x,y){if(B.atkT&&Date.now()-B.atkT<450)return;{const tl=tileAt(x,y),it=B.items&&B.items[y*BW+x];if(!at(x,y)&&!(B.sel&&B.turn==='p')){if(it)toast(`${ITEM[it].n}: ${ITEM[it].d}`);else if(tl)toast(`${tileName(tl)}: ${tileDesc(tl)}`)}} // 공격 직후 같은 탭이 빈 칸(쓰러진 적 자리) 탭으로 한 번 더 들어오는 것 무시
  if(!B||B.busy)return;
  if(B.phase==='deploy'){
   const u=at(x,y),s=B.sel;B.view=null;
@@ -2291,9 +2344,10 @@ function tapCell(x,y){if(B.atkT&&Date.now()-B.atkT<450)return;{const tl=tileAt(x
   const rq=B.moved&&!u&&moveOpts(s).find(p=>p.x===x&&p.y===y);
   if(rq){if(!rq.d){s.x=B.origin.x;s.y=B.origin.y;s.tau=false;B.moved=false;B.mvd=0;s.lm=0;B.log='원래 자리로 돌아왔어요';return drawB()}
    s.x=B.origin.x;s.y=B.origin.y;s.tau=false;moveUnit(s,rq);B.mvd=rq.d;B.log=`${s.c.n} 이동 ${rq.d}칸`;return drawB()}
-  if(s.c.cls==='shd'&&B.mode==='def'&&u&&u.side==='p'&&d<=defR(s))return actPreview('def',s,u,()=>doDefend(s,u));
-  if(s.c.cls==='hea'&&B.mode==='heal'&&u&&u.side==='p'&&u!==s&&(healRoom(s,u)>0||healSpl(s,u).length)&&d<=s.c.rng)return actPreview('heal',s,u,()=>doHeal(s,u));
-  if(s.c.cls==='hea'&&B.mode==='buff'&&u&&u.side==='p'&&d<=s.c.rng)return actPreview('buff',s,u,()=>doBuff(s,u));
+  if(s.bnd&&u&&u.side==='e'){B.log=`${s.c.n}: 사슬에 묶여 이번 차례는 이동만 할 수 있어요`;return drawB()}
+  if(s.c.cls==='shd'&&!s.bnd&&B.mode==='def'&&u&&u.side==='p'&&d<=defR(s))return actPreview('def',s,u,()=>doDefend(s,u));
+  if(s.c.cls==='hea'&&!s.bnd&&B.mode==='heal'&&u&&u.side==='p'&&u!==s&&(healRoom(s,u)>0||healSpl(s,u).length)&&d<=s.c.rng)return actPreview('heal',s,u,()=>doHeal(s,u));
+  if(s.c.cls==='hea'&&!s.bnd&&B.mode==='buff'&&u&&u.side==='p'&&d<=s.c.rng)return actPreview('buff',s,u,()=>doBuff(s,u));
   if(u&&u.side==='e'&&d>=1&&d<=s.c.rng&&tauntBlock(s,s.x,s.y,u,B.moved?B.origin.x:s.x,B.moved?B.origin.y:s.y)){B.log='도발: 이 자리에서는 옆의 보병만 공격할 수 있어요';return drawB()}
   if(u&&u.side==='e'&&d>=1&&d<=s.c.rng)return actPreview('atk',s,u,()=>doAttack(s,u,B.moved?B.mvd:0),s.c.cls==='cav'||s.c.cls==='asn');
  }
@@ -2328,13 +2382,13 @@ function actPreview(kind,s,t,f,post){
 function act(f,post){const s=B.sel;B.atkT=Date.now();B.log=f();if(post&&s.hp>0&&!over()&&reach(s,POSTMV[s.c.cls]).length){B.post=true;B.postO={x:s.x,y:s.y};B.mode='';drawB();return}finishAct()}
 // 추가 이동 후보: 공격한 자리에서 계산(이미 옮겼어도 다시 고를 수 있게)
 function postReach(s){const cx=s.x,cy=s.y,tt=s.tau;s.x=B.postO.x;s.y=B.postO.y;s.tau=false;const r=reach(s,POSTMV[s.c.cls]);s.x=cx;s.y=cy;s.tau=tt;return r.filter(p=>!(p.x===cx&&p.y===cy)).concat(cx!==B.postO.x||cy!==B.postO.y?[{x:B.postO.x,y:B.postO.y,d:0}]:[])}
-function finishAct(keep){const s=B.sel;if(s)B.acted.add(s.id);B.sel=null;B.moved=false;B.post=false;B.mode='';drawB();if(check())return;if(turnDone('p')){endPlayer();return}if(!keep){B.log+=` · 행동 ${B.acted.size}/${ACTS}`;drawB()}}
+function finishAct(keep){const s=B.sel;if(s){pickUp(s);B.acted.add(s.id)}B.sel=null;B.moved=false;B.post=false;B.mode='';drawB();if(check())return;if(turnDone('p')){endPlayer();return}if(!keep){B.log+=` · 행동 ${B.acted.size}/${ACTS}`;drawB()}}
 function burnRow(side){if(!burnPend(side))return false;const y=burnY(side),dead=B.units.filter(u=>u.hp>0&&u.y===y);dead.forEach(u=>u.hp=0);
  if(side==='p')B.bot--;else B.top++;B.burn[side]++;
  B.log=`${side==='p'?'내':'적'} 뒷줄이 불타 사라졌어요!`+(dead.length?` · ${dead.map(u=>u.c.n).join(', ')} 즉사`:'');sfx('crit');return true}
 function endPlayer(){
  if(check())return;
- lavaTick('p');if(check())return;
+ lavaTick('p');pzTick('p');if(check())return;
  if(burnRow('p')){drawB();if(check())return}
  B.turn='e';B.busy=true;B.sel=null;B.moved=false;B.post=false;B.mode='';drawB();
  setTimeout(enemyTurn,550);
@@ -2346,7 +2400,7 @@ const nearOf=(x,y,list)=>list.length?Math.min(...list.map(f=>dist(x,y,f.x,f.y)))
 //  판세 점수 = 내 전력 − 적 전력 (적이 최선으로 반격한 뒤 기준)
 //  전력 = 캐릭터마다 (차례당 줄 수 있는 피해 × 남은 체력 비율) + 체력 자체의 가치
 let SIM=false;
-const SNAPK=['hp','x','y','buff','def','defMv','stealth','stOff','weak','tau','px','py','lm','rst','shield','fa'];
+const SNAPK=['hp','x','y','buff','def','defMv','stealth','stOff','weak','tau','px','py','lm','rst','shield','fa','tb','tsk','bolt','psn','pz','thn','chi','chn','bnd'];
 const snap=()=>B.units.map(u=>SNAPK.map(k=>u[k]));
 const restore=s=>B.units.forEach((u,i)=>{const a=s[i];for(let j=0;j<SNAPK.length;j++)u[SNAPK[j]]=a[j]});
 const AIW={base:0.45,hpv:0.22,appr:0.04,pot:0.25,beam:9,fin:10,cand:9};
@@ -2399,17 +2453,19 @@ function potOf(side,foes,val){let sum=0;const acc=new Map();
 function burnNow(side,done){if(!burnPend(side))return;const y=burnY(side);
  for(const u of B.units){if(u.hp<=0||u.y!==y)continue;if(done&&u.side===side&&!done.has(u.id)&&reach(u).some(p=>p.y!==y))continue;u.hp=0}}
 // 판세 점수 (side 입장)
-function judge(side,C,exact,done){burnNow(side,done);if(B.tiles)lavaTick(side);const val=makeVal();
+function judge(side,C,exact,done){burnNow(side,done);if(B.tiles){lavaTick(side);pzTick(side)}const val=makeVal();
  let pre=0;for(const u of alive(side))pre+=val(u);
  if(exact)replyExact(side,val);else replyFast(side,C,val);
  const O=side==='p'?'e':'p';
  // 상대 차례가 끝날 때 상대 뒷줄이 불타면, 거기 깊숙이 들어가 있는 내 캐릭터는 (상대 차례엔 못 움직이니) 즉사
  {const no=side==='p'?B.no:B.no+1,oy=burnY(O),nb=O==='p'?oy-(burnPend(side)&&side==='p'?0:0):oy;if(no>=BURN_FROM&&B.burn[O]<BURN_MAX&&B.bot-B.top>1)for(const u of alive(side))if(u.y===oy)u.hp=0}
  let s=0;const foes=alive(O);
+let tbv=0;if(B.items)for(const u of alive(side)){const it=B.items[u.y*BW+u.x];if(it&&!u[it])tbv+=(it==='bolt'?0.22:it==='psn'?0.14:0.12)*val(u)} // 번개·독 줍기
+if(B.tiles)for(const u of alive(side)){const t=u.tsk===u.y*BW+u.x?null:tileAt(u.x,u.y),g=tAtk(u,t)-1+(t&&(t.k==='camp'&&t.v==='hea'&&u.c.cls==='hea'||t.k==='sanct')?0.15:0);if(g>0)tbv+=g*0.5*val(u)} // 다음 차례 공격 버프 자리를 잡는 가치 (반격 뒤 살아남은 캐릭터만)
  for(const u of B.units){const v=val(u);s+=u.side===side?v:-v}
  // 대치가 길어질수록 맞는 것을 덜 두려워함 (손해를 감수하고 교환하러 들어감)
  const brave=Math.min(0.6,Math.max(0,B.no-3)*0.1), // 4번째 차례 10%부터 매 차례 10%씩, 최대 60%
-      post=alive(side).reduce((a,u)=>a+val(u),0);s+=brave*(pre-post);
+      post=alive(side).reduce((a,u)=>a+val(u),0);s+=brave*(pre-post)+tbv;
  // 다음 내 차례에 칠 수 있는 피해(위협)도 가치로 계산 — 사거리 우위·먼저 칠 자리를 찾게 함
  s+=AIW.pot*potOf(side,foes,val);
  if(!foes.length)s+=1e6;if(!alive(side).length)s-=1e6;
@@ -2426,10 +2482,10 @@ function candOf(u,side,dz){
  const P=safeP([{x:u.x,y:u.y,d:0},...reach(u)],side),O=side==='p'?'e':'p',foes=alive(O),allies=alive(side),out=[];
  const by=y=>burnPend(side)&&y===burnY(side)?1e9:0,dg=p=>dz[p.y*BW+p.x]+by(p.y);
  const pick=(ps,n)=>ps.sort((a,b)=>dg(a)-dg(b)).slice(0,n);
- if(u.c.cls!=='hea'||true)for(const t of foes){const ps=P.filter(p=>{const d=dist(p.x,p.y,t.x,t.y);return d>=1&&d<=u.c.rng&&!tauntBlock(u,p.x,p.y,t)});for(const p of pick(ps,2))out.push({type:'atk',u,p,t})}
- if(u.c.cls==='hea'){for(const t of allies)if(t!==u&&(healRoom(u,t)>0||healSpl(u,t).length)){const ps=P.filter(p=>dist(p.x,p.y,t.x,t.y)<=u.c.rng);for(const p of pick(ps,2))out.push({type:'heal',u,p,t})}
+ if(!u.bnd)for(const t of foes){const ps=P.filter(p=>{const d=dist(p.x,p.y,t.x,t.y);return d>=1&&d<=u.c.rng&&!tauntBlock(u,p.x,p.y,t)});for(const p of pick(ps,2))out.push({type:'atk',u,p,t})}
+ if(u.c.cls==='hea'&&!u.bnd){for(const t of allies)if(t!==u&&(healRoom(u,t)>0||healSpl(u,t).length)){const ps=P.filter(p=>dist(p.x,p.y,t.x,t.y)<=u.c.rng);for(const p of pick(ps,2))out.push({type:'heal',u,p,t})}
   for(const t of allies)if(!t.buff&&t.c.cls!=='hea'){const ps=P.filter(p=>dist(p.x,p.y,t.x,t.y)<=u.c.rng);for(const p of pick(ps,1))out.push({type:'buff',u,p,t})}}
- if(u.c.cls==='shd')for(const t of allies){const ps=P.filter(p=>dist(p.x,p.y,t.x,t.y)<=defR(u));for(const p of pick(ps,2))out.push({type:'def',u,p,t})}
+ if(u.c.cls==='shd'&&!u.bnd)for(const t of allies){const ps=P.filter(p=>dist(p.x,p.y,t.x,t.y)<=defR(u));for(const p of pick(ps,2))out.push({type:'def',u,p,t})}
  // 이동만: 위험이 적은 칸 / 적에게 가까워지는 칸 / 제자리
  const nf=p=>foes.length?nearOf(p.x,p.y,foes):0;
  const mv=P.slice().sort((a,b)=>(dg(a)+nf(a)*30)-(dg(b)+nf(b)*30)).slice(0,3).concat(pick(P.slice(),2),P.slice().sort((a,b)=>nf(a)-nf(b)||dg(a)-dg(b)).slice(0,2),[P[0]]); // 안전한 칸 · 가까운 칸 · 제자리
@@ -2464,8 +2520,8 @@ function planTurn(side,acted){
   return best?best.acts:[]}
  finally{restore(s0);SIM=false}}
 // 계획 실행(애니메이션)
-function execAct(a,done){
- const u=a.u;if(!B||u.hp<=0)return done();
+function execAct(a,done0){
+ const u=a.u,done=()=>{if(B)pickUp(u);done0()};if(!B||u.hp<=0)return done();
  const ok=p=>!p.d||!at(p.x,p.y)||at(p.x,p.y)===u;
  if(a.p.d&&ok(a.p))moveUnit(u,a.p);drawB();
  setTimeout(()=>{if(!B)return;
@@ -2475,19 +2531,19 @@ function execAct(a,done){
   if(a.type==='heal'&&a.t.hp>0)B.log=doHeal(u,a.t);else if(a.type==='buff'&&a.t.hp>0)B.log=doBuff(u,a.t);else if(a.type==='def'&&a.t.hp>0)B.log=doDefend(u,a.t);else B.log=`${u.c.n} 이동`;
   drawB();done()},a.p.d?320:60)}
 
-function enemyTurn(){sideStart('e');B.eacted=new Set();drawB();
+function enemyTurn(){sideStart('e');spawnItem();B.eacted=new Set();drawB();
  setTimeout(()=>{if(!B)return;const plan=planTurn('e',B.eacted);
   const step=()=>{if(!B||check())return;const a=plan.shift();if(!a)return finishEnemy();B.eacted.add(a.u.id);execAct(a,()=>setTimeout(step,250))};step()},30)}
 function autoTurn(){
  if(!B||!B.auto||B.phase!=='battle'||B.turn!=='p'||B.busy)return;
- if((B.moved||B.post)&&B.sel)B.acted.add(B.sel.id);
+ if((B.moved||B.post)&&B.sel){pickUp(B.sel);B.acted.add(B.sel.id)}
  B.sel=null;B.moved=false;B.post=false;B.mode='';if(turnDone('p'))return endPlayer();
  const sig=()=>B.no+'|'+[...B.acted].sort().join(',');
  if(!B.aplan||B.aplanSig!==sig()){B.aplan=planTurn('p',B.acted);B.aplanSig=sig()}
  let a=B.aplan.shift();while(a&&(a.u.hp<=0||B.acted.has(a.u.id)))a=B.aplan.shift();if(!a){B.aplan=null;return endPlayer()}
  B.busy=true;B.acted.add(a.u.id);B.aplanSig=sig();execAct(a,()=>{B.busy=false;if(check())return;if(turnDone('p'))endPlayer();else setTimeout(autoTurn,250)});
 }
-function finishEnemy(){setTimeout(()=>{if(check())return;lavaTick('e');drawB();if(check())return;if(burnRow('e')){drawB();if(check())return}B.turn='p';B.busy=false;B.no++;B.acted=new Set();if(check())return;sideStart('p');if(B.no>=BAL.berFrom){B.log=`광폭화! 모든 피해 +${Math.round((berMul()-1)*100)}%`;if(B.no===BAL.berFrom)toast(B.log)}if(B.log.indexOf('내 차례')<0)B.log+=' · 내 차례';drawB();if(B.auto)setTimeout(autoTurn,400)},450)}
+function finishEnemy(){setTimeout(()=>{if(check())return;lavaTick('e');pzTick('e');drawB();if(check())return;if(burnRow('e')){drawB();if(check())return}B.turn='p';B.busy=false;B.no++;B.acted=new Set();if(check())return;sideStart('p');spawnItem();if(B.no>=BAL.berFrom){B.log=`광폭화! 모든 피해 +${Math.round((berMul()-1)*100)}%`;if(B.no===BAL.berFrom)toast(B.log)}if(B.log.indexOf('내 차례')<0)B.log+=' · 내 차례';drawB();if(B.auto)setTimeout(autoTurn,400)},450)}
 function check(){const p=B.units.some(u=>u.side==='p'&&u.hp>0),e=B.units.some(u=>u.side==='e'&&u.hp>0);if(!e){end(true);return true}if(!p){end(false);return true}
  if(B.no>JUDGE_AT){const r=sd=>{const us=B.units.filter(u=>u.side===sd);return us.reduce((a,u)=>a+Math.max(0,u.hp),0)/us.reduce((a,u)=>a+u.max,0)};const rp=r('p'),re=r('e');
   B.judge=`판정 — 남은 체력 아군 ${Math.round(rp*100)}% : 적 ${Math.round(re*100)}%`;if(Math.abs(rp-re)<1e-9)B.draw=true;end(!B.draw&&rp>re);return true}
@@ -2539,7 +2595,7 @@ const ACT={
  league:v=>{bossLeague=+v;render()},
  fsub:v=>{fsub=v;render()},
  infstart:()=>{if(S.inf.run)return;if(S.deck.length<5)return toast('덱 5명이 필요해요');if(S.gym&&S.deck.includes(S.gym.id))return toast(`${C_[S.gym.id].n}은(는) 체단실에서 훈련 중이에요`);{const b=S.deck.find(expBusy);if(b)return toast(`${C_[b].n}은(는) 원정 중이에요`)}
-  const ids=[...S.deck];S.inf.run={seed:Math.floor(Math.random()*1e9),fl:0,deck:ids,p0:deckPower(ids,c=>1000*GM[c.g]),rel:{},acc:{g:0,t:0},pick:null,fight:false};S.inf.run.pick=infPicks(S.inf.run,0,'c');save();render();toast('시작 유물을 골라주세요!')},
+  const ids=[...S.deck];S.inf.run={seed:Math.floor(Math.random()*1e9),fl:0,deck:ids,p0:deckPower(ids,c=>1000*GM[c.g]),rel:{},acc:{g:0,t:0},pick:null,fight:false};save();render();toast('무한의 탑 도전 시작!')},
  infpick:v=>{const run=S.inf.run;if(!run||!run.pick||!run.pick.includes(v))return;run.rel[v]=(run.rel[v]||0)+1;run.pick=null;save();render();sfx('gacha');toast(`유물 획득: ${RELK[v].n}`)},
  infprev:()=>infPreview(),
  inffight:()=>{const run=S.inf.run;if(!run||run.pick)return;const f=run.fl+1,F=infFloor(run,f);
@@ -2591,7 +2647,7 @@ const ACT={
   modal(`<h2>이 백업으로 복구할까요?</h2><div class="card" style="font-size:13px">금화 ${fmt(r.gold)} · 뽑기권 ${r.tickets} · 캐릭터 ${Object.keys(r.owned).length}종 · 보스 클리어 ${r.clr.reduce((a,c)=>a+c.length,0)}개${r.savedAt?`<br><span class="muted">백업 시점: ${new Date(r.savedAt).toLocaleString('ko-KR')}</span>`:''}</div><p class="muted">지금 이 기기의 진행 상황은 이 백업으로 바뀌어요.</p><div class="row"><button class="hot-btn" data-act="bkdo">복구</button><button data-act="backup">취소</button></div>`)},
  bkdo:()=>{if(!pendingRestore)return;const code=S.code;S=pendingRestore;pendingRestore=null;S.code=code;S.started=true;S.lastTick=Math.min(S.lastTick,Date.now());save();closeModal();tab='farm';render();offline();renderTop();toast('복구했어요!')},
  help:()=>modal(`<h2>도움말</h2>${HELP.map(([t,b],i)=>`<details class="hlp" ${i?'':'open'}><summary>${t}</summary><div>${b}</div></details>`).join('')}<button style="width:100%;margin-top:10px" data-act="close">닫기</button>`),
- deployed:()=>{if(!B||B.phase!=='deploy')return;B.units.filter(u=>u.side==='p').forEach(u=>S.form[u.c.id]=u.x+10*(BH-1-u.y));save();B.phase='battle';B.sel=null;B.view=null;B.log='전투 시작! 내 차례: 캐릭터를 골라 이동하고 행동하세요.';drawB();if(B.auto)setTimeout(autoTurn,400)},
+ deployed:()=>{if(!B||B.phase!=='deploy')return;B.units.filter(u=>u.side==='p').forEach(u=>S.form[u.c.id]=u.x+10*(BH-1-u.y));save();B.phase='battle';spawnItem();B.sel=null;B.view=null;B.log='전투 시작! 내 차례: 캐릭터를 골라 이동하고 행동하세요.';drawB();if(B.auto)setTimeout(autoTurn,400)},
  undo:()=>{if(!B.moved||B.post)return;const s=B.sel,o=B.origin;s.x=o.x;s.y=o.y;s.tau=false;B.moved=false;B.mvd=0;s.lm=0;B.log='이동을 취소했어요';drawB()},
  mode:v=>{if(!B)return;B.mode=B.mode===v?'':v;drawB()},
  postskip:()=>{if(!B||!B.post)return;finishAct()},
