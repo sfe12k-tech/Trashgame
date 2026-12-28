@@ -289,7 +289,7 @@ table.gst{width:100%;border-collapse:collapse;font-size:12px}table.gst th,table.
 #battle.f-hell .cell{background:#4a2b26;outline-color:#33201c}#battle.f-hell .cell.alt{background:#57332c}
 .cell.dp{background:#c9a227!important;box-shadow:inset 0 0 0 1px #000}
 .cell.mv::before,.cell.ao::before{content:'';position:absolute;inset:0;background:#3a76d873;pointer-events:none}.cell.ao::before{background:#ff9d2e80}
-.cell.mv:not(.tl){background:#9cc0f2!important}.cell.mv.tl::before{background:#2f6fd84d;outline:2px solid #2f6fd8;outline-offset:-2px}
+.cell.mv:not(.tl){background:#9cc0f2!important}.cell.mv.tl::before{background:#2f6fd84d;outline:2px solid #2f6fd8;outline-offset:-2px}.cell.mv.tl.zoc::before{background:repeating-linear-gradient(135deg,#d99a0070 0 2px,transparent 2px 8px),#2f6fd84d}
 .u .ust svg.wk{width:11px;height:11px;vertical-align:top;margin-left:1px}
 .u .ust{position:absolute;right:-2px;top:-4px;font-size:11px;letter-spacing:-2px;line-height:1;color:#ffd166;text-shadow:1px 1px 0 #000;pointer-events:none}
 .cell.rg{box-shadow:inset 0 0 0 100px #ff4d6a33}
@@ -297,7 +297,8 @@ table.gst{width:100%;border-collapse:collapse;font-size:12px}table.gst th,table.
 .cell.mv.ar{box-shadow:inset 0 0 0 3px #ff4d6a}
 .cell.tg{box-shadow:inset 0 0 0 3px #ff4d6a,inset 0 0 0 100px #ff4d6a55}
 .cell.ao:not(.tl){background:#ffc98a!important}
-.cell.zoc:not(.void){background-image:repeating-linear-gradient(135deg,#d99a0070 0 2px,transparent 2px 8px)!important}
+.cell.zoc:not(.void)::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,#d99a0070 0 2px,transparent 2px 8px);pointer-events:none} /* 도발 범위 빗금은 위에 겹쳐 그려서 바닥 타일 그림이 보이게 */
+.cell.mv.zoc::before{background:repeating-linear-gradient(135deg,#d99a0070 0 2px,transparent 2px 8px),#3a76d873}
 .cell.emv{box-shadow:inset 0 0 0 100px #ff9d2e40}.cell.emv.ar{box-shadow:inset 0 0 0 100px #ff9d2e40,inset 0 0 0 2px #ff4d6a}
 .units{position:absolute;inset:0;pointer-events:none}
 .u{position:absolute;width:20%;height:calc(100% / 12);transition:left .25s,top .25s}
@@ -886,12 +887,12 @@ function clean0(o){
   f.inf2={wk:typeof I.wk==='string'?I.wk:'',best:Math.min(100,ni(I.best)),gold:ni(I.gold),run:null};
   if(r&&typeof r==='object'&&Array.isArray(r.deck)&&r.deck.length===5&&r.deck.every(id=>C_[id])){const rel={};if(r.rel&&typeof r.rel==='object')for(const k in r.rel)if(/^[a-z0-9_-]{1,24}$/.test(k)&&ni(r.rel[k]))rel[k]=Math.min(99,ni(r.rel[k]));
    const pk=Array.isArray(r.pick)?r.pick.filter(k=>typeof k==='string'&&k.length>1&&/^[a-z0-9_-]{2,24}$/.test(k)).slice(0,3):[];
-   f.inf2.run={seed:ni(r.seed),fl:Math.min(99,ni(r.fl)),deck:r.deck.slice(),p0:Math.max(1,Number(r.p0)||1),rel,pick:pk.length?pk:(Array.isArray(r.pick)&&r.pick.length?['_re']:null),fight:!!r.fight}}} // v1.50 무한의 탑 SS 전용 전환 · 최고 기록 초기화 완료
+   f.inf2.run={seed:ni(r.seed),fl:Math.min(99,ni(r.fl)),deck:r.deck.slice(),p0:Math.max(1,Number(r.p0)||1),rel,pick:pk.length?pk:(Array.isArray(r.pick)&&r.pick.length?['_re']:null),fight:!!r.fight,bsave:r.bsave&&typeof r.bsave==='object'&&r.bsave.u&&typeof r.bsave.u==='object'?r.bsave:null}}} // v1.50 무한의 탑 SS 전용 전환 · 최고 기록 초기화 완료
  {const I=o.inf&&typeof o.inf==='object'?o.inf:{},ni=v=>Math.max(0,Math.floor(Number(v)||0)),r=I.run; // 무한의 탑 (유물 키는 쓸 때 다시 확인)
   f.inf={best:ni(I.best),runs:ni(I.runs),last:I.last&&typeof I.last==='object'?{fl:ni(I.last.fl),g:ni(I.last.g),t:ni(I.last.t)}:null,run:null};
   if(r&&typeof r==='object'&&Array.isArray(r.deck)&&r.deck.length===5&&r.deck.every(id=>C_[id])){const rel={};if(r.rel&&typeof r.rel==='object')for(const k in r.rel)if(/^[a-z0-9_]{1,16}$/.test(k)&&ni(r.rel[k]))rel[k]=Math.min(99,ni(r.rel[k]));
    const pk=Array.isArray(r.pick)?r.pick.filter(k=>typeof k==='string'&&/^[a-z0-9_]{1,16}$/.test(k)).slice(0,3):[];
-   f.inf.run={seed:ni(r.seed),fl:ni(r.fl),deck:r.deck.slice(),p0:Math.max(1,Number(r.p0)||1),rel,acc:{g:ni(r.acc?.g),t:ni(r.acc?.t)},pick:pk.length?pk:null,fight:!!r.fight}}} // 행동 미리보기 팝업 끄기
+   f.inf.run={seed:ni(r.seed),fl:ni(r.fl),deck:r.deck.slice(),p0:Math.max(1,Number(r.p0)||1),rel,acc:{g:ni(r.acc?.g),t:ni(r.acc?.t)},pick:pk.length?pk:null,fight:!!r.fight,bsave:r.bsave&&typeof r.bsave==='object'&&r.bsave.u&&typeof r.bsave.u==='object'?r.bsave:null}}} // 행동 미리보기 팝업 끄기
  f.unlockAll=!!o.unlockAll;
  f.patchHide=typeof o.patchHide==='string'?o.patchHide:'';
  f.evHide=typeof o.evHide==='string'?o.evHide:''; // 이벤트 팝업 '오늘 보지 않기' 날짜
@@ -957,7 +958,7 @@ function openDeckPop(){const bx=$('#modal .box'),keep=dpShown?bx.scrollTop:0,D=V
 // ---------- 패치노트 (최신이 위) ----------
 // 패치할 때마다 맨 위에 한 항목을 추가하면, 다음 접속 때 패치노트 창이 자동으로 떠요
 const PATCHES=[
- {v:'1.52',t:'2026-12-28 16:10',items:['버그 수정: 무한의 탑 · 양산형 탑 시작 화면의 [덱 변경] 창에서 [닫기]가 눌리지 않던 문제']},
+ {v:'1.52',t:'2026-12-28 16:40',items:['편의성 개선: 무한의 탑 · 양산형 탑 전투 도중에 게임이 꺼져도 마지막으로 저장된 내 차례부터 이어서 전투할 수 있어요','버그 수정: 무한의 탑 · 양산형 탑 시작 화면의 [덱 변경] 창에서 [닫기]가 눌리지 않던 문제','버그 수정: 보병의 도발 범위(노란 빗금)가 바닥의 필드 타일 그림을 가리던 문제']},
  {v:'1.51',t:'2026-12-28 16:00',items:['기능 추가: 무한의 탑(양산형) — 전투 탭 무한의 탑 아래. 무한의 탑과 같은 규칙에 자동전투 가능, 100층까지','기능 추가: 층마다 이번 주에 처음 깰 때만 1,000G + 층×100G, 기록과 보상은 매주 월요일 0시에 초기화','기능 추가: 양산형 탑도 3층마다 유물 3개 중 1개를 골라요']},
  {v:'1.50',t:'2026-12-28 15:30',items:['밸런스 패치: 무한의 탑은 SS 캐릭터로만 덱을 구성할 수 있어요','밸런스 패치: 무한의 탑 최고 기록 초기화 (SS 외 캐릭터가 포함된 진행 중 도전은 쌓인 보상을 지급하고 종료)','밸런스 패치: 무한의 탑 10층마다 나오던 강한 적 삭제 — 적 전투력은 층마다 2%씩 꾸준히 증가','밸런스 패치: 무한의 탑 유물 효과 밸런스 조정','밸런스 패치: 무한의 탑 11층부터 모든 적이 초절강화 추가 효과를 가진 지휘관과 함께 등장']},
  {v:'1.49',t:'2026-12-28 13:40',items:['버그 수정: 보병 옆에서 차례를 시작한 적이 그 보병 옆의 다른 칸으로 스쳐 지나가도 도발에 걸리지 않던 문제 — 출발 칸에서만 도발이 적용되지 않음']},
@@ -2022,53 +2023,54 @@ const rel=(k,t,n,d,fx,ok,max,g,w)=>RELICS.push({k,t,n,d,fx,ok:ok||(()=>true),max
 const RDEAL=['inf','cav','arc','mag','asn'];
 const shareP=(n,tot)=>n?Math.round(tot/n*10)/10:0; // 합계 tot%를 n명이 나눠 가짐
 const pc=v=>Math.round(v*1000)/10;
+const shTxt=(n,tot)=>` (지금 덱 ${n||0}명 → 1명당 +${shareP(n,tot)}%)`; // 합계 효과를 해당 아군끼리 나눠 가짐
 // 일반 유물 (+5%) · 희귀 유물 (+7.5%) — 같은 모양을 수치만 1.5배로
 for(const [t,m,pre] of [['c',1,''],['r',1.5,'2']]){
  const N=(a,b)=>t==='c'?a:b;
- rel('atk'+pre,t,N('전투의 깃발','영웅의 깃발'),`아군 전체 공격력·체력 +${pc(.05*m)}%`,{atk:.05*m,hp:.05*m});
- rel('morale'+pre,t,N('사기 진작','전쟁의 함성'),`아군 전체 공격력 +${pc(.1*m)}%`,{atk:.1*m});
- rel('hp'+pre,t,N('수호의 깃발','수호의 방벽'),`아군 전체 체력 +${pc(.1*m)}%`,{hp:.1*m});
- rel('sh'+pre,t,N('개전 보호막','강화 보호막'),`전투 시작 때 최대 체력 ${pc(.12*m)}%만큼 보호막`,{sh:.12*m}); // 보호막은 치료로 다시 못 채우니 체력 +10%보다 조금 높게
- ELS.forEach(e=>rel('e'+pre+'_'+e,t,`${EL[e].n}의 ${N('결정','성배')}`,D=>`${EL[e].n} 속성 아군에게 공격력·체력 +${pc(.25*m)}%를 나눠 줘요 (지금 덱 ${D.el[e]||0}명 → 1명당 +${shareP(D.el[e],25*m)}%)`,{['ae_'+e]:.05*m},D=>(D.el[e]||0)>0,99,'gen',.5));
- Object.keys(RACEN).forEach(r=>rel('r'+pre+'_'+r,t,`${RACEN[r]}족의 ${N('문장','왕관')}`,D=>`${RACEN[r]}족 아군에게 공격력·체력 +${pc(.25*m)}%를 나눠 줘요 (지금 덱 ${D.race[r]||0}명 → 1명당 +${shareP(D.race[r],25*m)}%)`,{['ar_'+r]:.05*m},D=>(D.race[r]||0)>0,99,'gen',.5));
- rel('cmd'+pre,t,N('지휘관의 인장','지휘관의 깃발'),D=>`지휘관 효과를 받는 아군에게 공격력·체력 +${pc(.25*m)}%를 나눠 줘요 (지금 덱 ${D.cmdN}명 → 1명당 +${shareP(D.cmdN,25*m)}%)`,{cmdS:.05*m},D=>D.cmd&&D.cmdN>0);
- rel('take'+pre,t,N('철갑 판금','미스릴 갑옷'),`아군이 받는 피해 −${N(9,14)}%`,{take:N(.09,.14)});
- rel('ls'+pre,t,N('흡혈 송곳니','흡혈 이빨'),`공격으로 준 피해의 ${N(12,18)}%만큼 체력 회복`,{ls:N(.12,.18)});
- rel(N('regen','spring'),t,N('재생의 이끼','생명의 샘'),`아군 차례가 시작될 때 최대 체력의 ${N(2.5,4)}% 회복`,{regen:N(.025,.04)});
- rel('exec'+pre,t,N('처형인의 도끼','단두대'),`체력 30% 이하인 적에게 주는 피해 +${N(40,60)}%`,{exec:N(.4,.6)});
- rel('full'+pre,t,N('기습의 단검','암습의 비수'),`체력이 가득 찬 적에게 주는 피해 +${N(35,50)}%`,{full:N(.35,.5)});
- rel('low'+pre,t,N('배수진','불굴의 투지'),`체력이 50% 이하인 아군이 주는 피해 +${N(30,45)}%`,{low:N(.3,.45)});
- rel('last'+pre,t,N('최후의 저항','최후의 결전'),`살아 있는 아군이 2명 이하면 주는 피해 +${N(40,60)}% · 받는 피해 −${N(20,30)}%`,{last:N(.4,.6),lastT:N(.2,.3)});
- rel('t1'+pre,t,N('선봉의 나팔','돌격의 나팔'),`1~3턴에 주는 피해 +${N(30,45)}%`,{t1:N(.3,.45)});
- rel('first'+pre,t,N('개전 일격','필살 일격'),`캐릭터마다 전투의 첫 공격 피해 +${N(50,75)}%`,{first:N(.5,.75)});
- rel('gold'+pre,t,N('탐욕의 금화','황금 왕관'),`정산 보상 +${N(25,40)}% · 아군 공격력·체력 +${N(2,3)}%`,{gold:N(.25,.4),atk:N(.02,.03),hp:N(.02,.03)});
- // 병종 특성: 딜러는 해당 병종 1명당 고정 +12.5%(희귀 18.75%), 방패병·서포터는 합계 25%(희귀 37.5%)를 나눠 가짐
- RDEAL.forEach(k=>rel('c'+pre+'_'+k,t,`${CLS[k].n} ${N('교본','비전서')}`,D=>`${CLS[k].n} 1명당 공격력·체력 +${pc(.125*m)}% (지금 덱 ${D.cls[k]||0}명)`,{['cf_'+k]:.125*m},D=>D.cls[k]>0,99,'cls'));
- ['shd','hea'].forEach(k=>rel('c'+pre+'_'+k,t,`${CLS[k].n} ${N('교본','비전서')}`,D=>`${CLS[k].n}에게 공격력·체력 +${pc(.25*m)}%를 나눠 줘요 (지금 덱 ${D.cls[k]||0}명 → 1명당 +${shareP(D.cls[k],25*m)}%)`,{['cs_'+k]:.05*m},D=>D.cls[k]>0,99,'cls'));
- rel('far'+pre,t,N('저격 조준경','매의 눈'),D=>`원거리 딜러(궁병·마법사)에게 2칸 이상 떨어진 적에게 주는 피해 +${pc(.5*m)}%를 나눠 줘요 (지금 덱 ${D.ranged}명 → 1명당 +${shareP(D.ranged,50*m)}%)`,{far:.1*m},D=>D.ranged>0,99,'cls');
- rel('near'+pre,t,N('백병전 건틀릿','투사의 건틀릿'),D=>`근접 병종에게 바로 옆 적에게 주는 피해 +${pc(.5*m)}%를 나눠 줘요 (지금 덱 ${D.melee}명 → 1명당 +${shareP(D.melee,50*m)}%)`,{near:.1*m},D=>D.melee>0,99,'cls');
+ rel('atk'+pre,t,N('전투의 깃발','영웅의 깃발'),`아군 전체의 공격력과 체력을 ${pc(.05*m)}% 증가시킵니다`,{atk:.05*m,hp:.05*m});
+ rel('morale'+pre,t,N('사기 진작','전쟁의 함성'),`아군 전체의 공격력을 ${pc(.1*m)}% 증가시킵니다`,{atk:.1*m});
+ rel('hp'+pre,t,N('수호의 깃발','수호의 방벽'),`아군 전체의 체력을 ${pc(.1*m)}% 증가시킵니다`,{hp:.1*m});
+ rel('sh'+pre,t,N('개전 보호막','강화 보호막'),`전투가 시작될 때 아군 전체에게 최대 체력의 ${pc(.12*m)}%만큼 보호막을 줍니다`,{sh:.12*m}); // 보호막은 치료로 다시 못 채우니 체력 +10%보다 조금 높게
+ ELS.forEach(e=>rel('e'+pre+'_'+e,t,`${EL[e].n}의 ${N('결정','성배')}`,D=>`${EL[e].n} 속성 아군의 공격력과 체력을 ${pc(.25*m)}% 증가시킵니다${shTxt(D.el[e],25*m)}`,{['ae_'+e]:.05*m},D=>(D.el[e]||0)>0,99,'gen',.5));
+ Object.keys(RACEN).forEach(r=>rel('r'+pre+'_'+r,t,`${RACEN[r]}족의 ${N('문장','왕관')}`,D=>`${RACEN[r]}족 아군의 공격력과 체력을 ${pc(.25*m)}% 증가시킵니다${shTxt(D.race[r],25*m)}`,{['ar_'+r]:.05*m},D=>(D.race[r]||0)>0,99,'gen',.5));
+ rel('cmd'+pre,t,N('지휘관의 인장','지휘관의 깃발'),D=>`지휘관 초절강화를 받는 아군의 공격력과 체력을 ${pc(.25*m)}% 증가시킵니다${shTxt(D.cmdN,25*m)}`,{cmdS:.05*m},D=>D.cmd&&D.cmdN>0);
+ rel('take'+pre,t,N('철갑 판금','미스릴 갑옷'),`아군이 받는 피해를 ${N(9,14)}% 감소시킵니다`,{take:N(.09,.14)});
+ rel('ls'+pre,t,N('흡혈 송곳니','흡혈 이빨'),`아군이 공격으로 준 피해의 ${N(12,18)}%만큼 체력을 회복합니다`,{ls:N(.12,.18)});
+ rel(N('regen','spring'),t,N('재생의 이끼','생명의 샘'),`아군 차례가 시작될 때마다 아군 전체의 체력을 최대 체력의 ${N(2.5,4)}%만큼 회복합니다`,{regen:N(.025,.04)});
+ rel('exec'+pre,t,N('처형인의 도끼','단두대'),`체력이 30% 이하인 적에게 주는 피해를 ${N(40,60)}% 증가시킵니다`,{exec:N(.4,.6)});
+ rel('full'+pre,t,N('기습의 단검','암습의 비수'),`체력이 가득 찬 적에게 주는 피해를 ${N(35,50)}% 증가시킵니다`,{full:N(.35,.5)});
+ rel('low'+pre,t,N('배수진','불굴의 투지'),`체력이 50% 이하인 아군이 주는 피해를 ${N(30,45)}% 증가시킵니다`,{low:N(.3,.45)});
+ rel('last'+pre,t,N('최후의 저항','최후의 결전'),`살아 있는 아군이 2명 이하일 때, 아군이 주는 피해를 ${N(40,60)}% 증가시키고 받는 피해를 ${N(20,30)}% 감소시킵니다`,{last:N(.4,.6),lastT:N(.2,.3)});
+ rel('t1'+pre,t,N('선봉의 나팔','돌격의 나팔'),`1~3턴 동안 아군이 주는 피해를 ${N(30,45)}% 증가시킵니다`,{t1:N(.3,.45)});
+ rel('first'+pre,t,N('개전 일격','필살 일격'),`아군 캐릭터마다 전투의 첫 공격 피해를 ${N(50,75)}% 증가시킵니다`,{first:N(.5,.75)});
+ rel('gold'+pre,t,N('탐욕의 금화','황금 왕관'),`무한의 탑 정산 보상을 ${N(25,40)}% 증가시키고, 아군 전체의 공격력과 체력을 ${N(2,3)}% 증가시킵니다`,{gold:N(.25,.4),atk:N(.02,.03),hp:N(.02,.03)});
+ // 병종 특성: 딜러는 해당 병종 1명당 고정 +14%(희귀 21%), 방패병·서포터는 합계 28%(희귀 42%)를 나눠 가짐
+ RDEAL.forEach(k=>rel('c'+pre+'_'+k,t,`${CLS[k].n} ${N('교본','비전서')}`,D=>`${CLS[k].n}의 공격력과 체력을 1명당 ${pc(.14*m)}%씩 증가시킵니다 (지금 덱 ${D.cls[k]||0}명)`,{['cf_'+k]:.14*m},D=>D.cls[k]>0,99,'cls'));
+ ['shd','hea'].forEach(k=>rel('c'+pre+'_'+k,t,`${CLS[k].n} ${N('교본','비전서')}`,D=>`${CLS[k].n}의 공격력과 체력을 ${pc(.28*m)}% 증가시킵니다${shTxt(D.cls[k],28*m)}`,{['cs_'+k]:.056*m},D=>D.cls[k]>0,99,'cls'));
+ rel('far'+pre,t,N('저격 조준경','매의 눈'),D=>`궁병·마법사가 적에게 주는 피해를 ${pc(.5*m)}% 증가시킵니다 (2칸 이상 떨어진 적)${shTxt(D.ranged,50*m)}`,{far:.1*m},D=>D.ranged>0,99,'cls');
+ rel('near'+pre,t,N('백병전 건틀릿','투사의 건틀릿'),D=>`근접 병종(보병·기병·방패병·암살자)이 적에게 주는 피해를 ${pc(.5*m)}% 증가시킵니다${shTxt(D.melee,50*m)}`,{near:.1*m},D=>D.melee>0,99,'cls');
 }
-rel('ber','r','광폭 저항 부적','광폭화로 아군이 더 받는 피해 −50% (최대 2개)',{ber:.5},null,2);
+rel('ber','r','광폭 저항 부적','광폭화 때문에 아군이 더 받게 되는 피해를 50% 줄입니다 (최대 2개)',{ber:.5},null,2);
 // 전설 유물: 판을 흔드는 효과
-rel('mob','l','신속의 장화','아군 전원 이동 +1',{mob:1},null,1);
-rel('guard','l','불사의 부적','전투마다 처음 쓰러질 아군이 체력 1로 버텨요 (겹치면 횟수 +1)',{guard:1});
-rel('crown','l','영웅의 왕관','아군 전체 공격력·체력 +12%',{atk:.12,hp:.12});
-rel('storm','l','폭풍의 왕관','아군의 모든 공격에 번개 — 대상 주변 2칸의 적에게 공격력 25% 피해',{storm:1},null,1);
-rel('venom','l','독룡의 송곳니','아군의 모든 공격이 대상을 중독 — 대상의 차례가 끝날 때마다 공격력 12% 피해, 3번',{venom:1},null,1);
-rel('chainm','l','사슬 지배자','캐릭터마다 전투의 첫 공격이 50% 확률로 대상을 사슬로 묶어요 (대상은 다음 차례에 이동만 가능)',{chainm:1},null,1);
-rel('vamp','l','흡혈귀 망토','공격으로 준 피해의 25%만큼 체력 회복',{ls:.25});
-rel('imm','l','대지의 축복','해로운 필드 타일(늪·저주받은 땅·용암·함정) 무시 · 아군 공격력·체력 +5%',{imm:1,atk:.05,hp:.05},null,1);
+rel('mob','l','신속의 장화','아군 전원의 이동 거리를 1칸 늘립니다',{mob:1},null,1);
+rel('guard','l','불사의 부적','전투마다 처음 쓰러질 아군이 체력 1로 버팁니다 (겹치면 버티는 횟수 +1)',{guard:1});
+rel('crown','l','영웅의 왕관','아군 전체의 공격력과 체력을 12% 증가시킵니다',{atk:.12,hp:.12});
+rel('storm','l','폭풍의 왕관','아군이 공격할 때마다 대상 주변 2칸의 적에게 공격력의 25%만큼 번개 피해를 줍니다',{storm:1},null,1);
+rel('venom','l','독룡의 송곳니','아군이 공격한 적을 중독시킵니다 (대상의 차례가 끝날 때마다 공격력의 12% 피해, 3번)',{venom:1},null,1);
+rel('chainm','l','사슬 지배자','아군 캐릭터마다 전투의 첫 공격이 50% 확률로 대상을 사슬로 묶습니다 (대상은 다음 차례에 이동만 가능)',{chainm:1},null,1);
+rel('vamp','l','흡혈귀 망토','아군이 공격으로 준 피해의 25%만큼 체력을 회복합니다',{ls:.25});
+rel('imm','l','대지의 축복','해로운 필드 타일(늪·저주받은 땅·용암·함정)의 효과를 받지 않고, 아군 전체의 공격력과 체력을 5% 증가시킵니다',{imm:1,atk:.05,hp:.05},null,1);
 // 초절의 파편 (희귀): 지휘관 초절강화 추가 효과를 유물로. 관련 병종이 덱에 있을 때만, 지휘관이 이미 같은 효과를 주면 안 나옴
 const XREQ={'light-dragon':'mag','dark-fox':'asn','water-griffin':'arc','light-unicorn':'','dark-bear':'','fire-tiger':'melee','grass-rabbit':'hea','fire-fox':'mag','grass-dragon':'arc','water-bear':'cav','light-griffin':'inf','fire-rabbit':'asn','water-tiger':'shd','dark-griffin':'hea','grass-unicorn':'shd'};
-const XDESC={'light-dragon':D=>`마법사의 마법 피해 +50%를 나눠 줘요 (1명당 +${shareP(D.cls.mag,50)}%)`,'dark-fox':D=>`은신이 풀린 암살자의 피해 +100%를 나눠 줘요 (1명당 +${shareP(D.cls.asn,100)}%)`,
- 'water-griffin':D=>`궁병의 공격이 수비를 무시(관통) · 궁병 피해 +25%를 나눠 줘요 (1명당 +${shareP(D.cls.arc,25)}%)`,'light-unicorn':()=>'행동 직전 이동한 칸마다 주는 피해·치료·버프·반격 +4% (최대 +16%)',
- 'dark-bear':()=>'아군이 받는 피해 −9%','fire-tiger':D=>`근접 병종의 공격·반격 피해 +50%를 나눠 줘요 (1명당 +${shareP(D.melee,50)}%)`,'grass-rabbit':D=>`서포터의 치료·버프 +40%를 나눠 줘요 (1명당 +${shareP(D.cls.hea,40)}%)`,
- 'fire-fox':D=>`마법사의 범위 피해가 100% · 마법사 피해 +20%를 나눠 줘요 (1명당 +${shareP(D.cls.mag,20)}%)`,'grass-dragon':D=>`궁병이 방패병에게 주는 피해 +50% · 궁병 피해 +30%를 나눠 줘요 (1명당 +${shareP(D.cls.arc,30)}%)`,
- 'water-bear':D=>`기병이 도발을 무시 · 기병 피해 +40%를 나눠 줘요 (1명당 +${shareP(D.cls.cav,40)}%)`,'light-griffin':D=>`약점 상태인 적에게 보병이 주는 피해 1.3배 → 1.7배 · 보병 피해 +25%를 나눠 줘요 (1명당 +${shareP(D.cls.inf,25)}%)`,
- 'fire-rabbit':D=>`은신 공격으로 적을 쓰러뜨리면 다시 은신(전투당 1번) · 암살자 피해 +40%를 나눠 줘요 (1명당 +${shareP(D.cls.asn,40)}%)`,'water-tiger':D=>`방패병의 수비가 마법·은신 공격도 막음 · 방패병이 받는 피해 −25%를 나눠 가져요 (1명당 −${shareP(D.cls.shd,25)}%)`,
- 'dark-griffin':()=>'서포터의 치료가 주변 8칸 아군에게도 50% · 넘친 치료는 보호막 (최대 체력 10%까지)','grass-unicorn':()=>'방패병의 수비 범위 3칸 · 방패병 반격 +30%'};
+const XDESC={'light-dragon':D=>`마법사가 주는 피해를 50% 증가시킵니다${shTxt(D.cls.mag,50)}`,'dark-fox':D=>`은신이 풀린 암살자가 주는 피해를 100% 증가시킵니다${shTxt(D.cls.asn,100)}`,
+ 'water-griffin':D=>`궁병의 공격이 방패병의 수비를 무시하고, 궁병이 주는 피해를 25% 증가시킵니다${shTxt(D.cls.arc,25)}`,'light-unicorn':()=>'행동 직전에 이동한 칸마다 주는 피해·치료·버프·반격을 4%씩 증가시킵니다 (최대 16%)',
+ 'dark-bear':()=>'아군이 받는 피해를 9% 감소시킵니다','fire-tiger':D=>`근접 병종의 공격과 반격 피해를 50% 증가시킵니다${shTxt(D.melee,50)}`,'grass-rabbit':D=>`서포터의 치료량과 버프를 40% 증가시킵니다${shTxt(D.cls.hea,40)}`,
+ 'fire-fox':D=>`마법사의 범위 공격이 주변 적에게도 100% 피해를 주고, 마법사가 주는 피해를 20% 증가시킵니다${shTxt(D.cls.mag,20)}`,'grass-dragon':D=>`궁병이 방패병에게 주는 피해를 50% 증가시키고, 궁병이 주는 피해를 30% 증가시킵니다${shTxt(D.cls.arc,30)}`,
+ 'water-bear':D=>`기병이 보병의 도발을 무시하고, 기병이 주는 피해를 40% 증가시킵니다${shTxt(D.cls.cav,40)}`,'light-griffin':D=>`약점 상태인 적에게 보병이 주는 피해가 1.3배에서 1.7배로 늘고, 보병이 주는 피해를 25% 증가시킵니다${shTxt(D.cls.inf,25)}`,
+ 'fire-rabbit':D=>`암살자가 은신 공격으로 적을 쓰러뜨리면 다시 은신하고(전투마다 1번), 암살자가 주는 피해를 40% 증가시킵니다${shTxt(D.cls.asn,40)}`,'water-tiger':D=>`방패병의 수비가 마법·은신 공격도 막고, 방패병이 받는 피해를 25% 감소시킵니다 (지금 덱 ${D.cls.shd||0}명 → 1명당 −${shareP(D.cls.shd,25)}%)`,
+ 'dark-griffin':()=>'서포터의 치료가 주변 8칸 아군에게도 50% 들어가고, 넘친 치료량은 보호막이 됩니다 (최대 체력의 10%까지)','grass-unicorn':()=>'방패병의 수비 범위가 3칸으로 늘고, 방패병의 반격 피해를 30% 증가시킵니다'};
 Object.keys(CMDX).forEach(k=>{const [e,r]=k.split('-'),c=CH.find(z=>z.g==='SS'&&z.el===e&&z.race===r),q=XREQ[k];if(!c)return;
- rel('x_'+k,'r',`초절의 파편: ${c.n}`,D=>`${XDESC[k]?XDESC[k](D):CMDX[k].t} · 아군 공격력·체력 +3%`,{['x_'+k]:1,atk:.03,hp:.03},D=>D.xk!==k&&(q===''?true:q==='melee'?D.melee>0:(D.cls[q]||0)>0),1,q===''?'gen':'cls')});
+ rel('x_'+k,'r',`초절의 파편: ${c.n}`,D=>`${XDESC[k]?XDESC[k](D):CMDX[k].t}. 또한 아군 전체의 공격력과 체력을 3% 증가시킵니다`,{['x_'+k]:1,atk:.03,hp:.03},D=>D.xk!==k&&(q===''?true:q==='melee'?D.melee>0:(D.cls[q]||0)>0),1,q===''?'gen':'cls')});
 const RELK=Object.fromEntries(RELICS.map(x=>[x.k,x]));
 const MULF=/^(atk|hp|cf_|cs_|ae_|ar_|cmdS)/; // 곱연산으로 쌓이는 능력치
 function xShardVals(D){const n=k=>Math.max(1,D.cls[k]||0),nm=Math.max(1,D.melee);return{
@@ -2085,7 +2087,7 @@ function infStat(run){const R=relAgg(run.rel),cmd=C_[run.deck[0]],D=deckInfo(run
  const both=(1+sh(R['ae_'+c.el],D.el[c.el]))*(1+sh(R['ar_'+c.race],D.race[c.race]))*(1+(R.cmdS&&cmdElMul(cmd,c)>1?sh(R.cmdS,D.cmdN):0))*(1+(R['cf_'+c.cls]||0))*(1+sh(R['cs_'+c.cls],D.cls[c.cls]));
  return{hp:Math.round(c.hp*(1+(R.hp||0))*both),atk:Math.round(c.atk*(1+(R.atk||0))*both)}}}
 // 3개 중 1개
-function infPicks(run,f,only,P=[88,98]){const r=rng(run.seed+f*104729+13),D=deckInfo(run.deck),pool=RELICS.filter(x=>x.ok(D)&&(run.rel[x.k]||0)<x.max),out=[];
+function infPicks(run,f,only,P=[88,98],noGold){const r=rng(run.seed+f*104729+13),D=deckInfo(run.deck),pool=RELICS.filter(x=>x.ok(D)&&(run.rel[x.k]||0)<x.max&&!(noGold&&x.fx.gold)),out=[];
  const wpick=a=>{let s=a.reduce((t,x)=>t+x.w,0),v=r()*s;for(const x of a){v-=x.w;if(v<=0)return x}return a[a.length-1]};
  for(let n=0;n<3&&pool.length;n++){const v=r()*100,t=only||(v<P[0]?'c':v<P[1]?'r':'l');let cand=pool.filter(x=>x.t===t);if(!cand.length)cand=pool;
   if(t!=='l'){const g=r()<0.3?'cls':'gen',cg=cand.filter(x=>x.g===g);if(cg.length)cand=cg}
@@ -2104,7 +2106,7 @@ function infSettle(){const I=S.inf,run=I.run;if(!run)return null;const k=1+(relA
 function infResult(r,why){if(!r)return;modal(`<h2>무한의 탑 정산</h2>${why?`<p class="muted">${why}</p>`:''}<p style="font-size:18px"><b>${r.fl}층</b>까지 올랐어요${r.nb?' <span style="color:var(--gold)">· 최고 기록!</span>':''}</p><p>보상: <b>${fmt(r.g)}G</b> · 뽑기권 <b>${r.t}장</b></p><button class="gold-btn" style="width:100%" data-act="close">확인</button>`)}
 const relCard=(k,n,pick,D0)=>{const x=RELK[k];if(!x)return '';return `<${pick?'button':'div'} class="rel t-${x.t}" ${pick?`data-act="infpick" data-v="${k}"`:''}><span class="rt">${RTIER[x.t].n}</span><b>${x.n}${n>1?` ×${n}`:''}</b><span class="rd">${typeof x.d==='function'?x.d(D0||deckInfo(S.inf.run?S.inf.run.deck:S.deck)):x.d}</span></${pick?'button':'div'}>`};
 function vInf(){const I=S.inf;let run=I.run;
- if(run&&run.fight&&!B){const r=infSettle();setTimeout(()=>infResult(r,'전투 도중에 게임이 꺼져서 패배로 정산했어요.'),80);run=null}
+ if(run&&run.fight&&!B&&!run.bsave){run.fight=false;save()} // 배치 단계에서 꺼졌으면 그냥 다시 도전
  const rules=`<div class="card"><b>무한의 탑</b><p class="muted" style="margin:6px 0 0">강화·각성·초월·체단실 훈련·세트 도감 효과 없이 <b>기본 능력치와 지휘관 초절강화</b>만으로 싸워요. <b>덱은 SS 캐릭터로만</b> 구성할 수 있어요. 1층 적은 내 덱과 같은 전투력이고, 한 층 오를 때마다 적이 2%씩 강해져요(11층부터 적 지휘관 추가 효과). 적 조합과 필드 타일은 매번 무작위예요.</p><p class="muted" style="margin:6px 0 0">3층마다 <b>유물</b> 3개 중 1개를 골라 계속 강해져요. 자동전투는 쓸 수 없고, 지면 그때까지 쌓인 보상을 한 번에 받아요.</p></div>`;
  if(!run){const ex=[10,20,30].map(F=>{const r=infSum(F);return `${F}층 ${fmt(r.g)}G · 뽑기권 ${r.t}장`}).join('<br>');
   return `${back()}<h2>무한의 탑</h2>${evOn()?'<button class="evmini" data-act="evopen">🎉 무한의 탑 오픈 기념 이벤트 진행 중 · 1월 10일까지 <b>자세히</b></button>':''}${rules}
@@ -2112,6 +2114,7 @@ function vInf(){const I=S.inf;let run=I.run;
   <p class="muted" style="margin:8px 0 0">보상: 층마다 1,500G + 층×300G · 5층마다 뽑기권(5층 5장, 10층 6장, 15층 8장 …) · 10층마다 뽑기권 +7</p><p class="muted" style="margin:6px 0 0">누적 예시<br>${ex}</p></div>
   <div class="card"><b>도전할 덱</b> <span class="muted">(시작하면 끝날 때까지 바꿀 수 없어요)</span>${S.deck.length===5?`<div class="res-grid" style="margin-top:8px">${S.deck.map(id=>mcard(C_[id])).join('')}</div><p class="muted" style="margin:6px 0 0">기본 전투력 ${fmt(deckPower(S.deck,c=>1000*GM[c.g]))} (강화 제외 · 지휘관 효과 포함)</p>`:'<p class="muted">덱 5명을 먼저 채워주세요.</p>'}</div>
   ${S.deck.length===5&&S.deck.some(id=>C_[id].g!=='SS')?'<p class="muted" style="color:#ff8a8a;margin:0 0 8px">SS가 아닌 캐릭터가 있어요. 덱 변경에서 SS로만 채워주세요.</p>':''}<div class="row"><button class="hot-btn" data-act="infstart" ${S.deck.length<5||S.deck.some(id=>C_[id].g!=='SS')?'disabled':''}>무한의 탑 도전 시작</button><button data-act="dpopen" data-v="inf|0">덱 변경</button></div>`}
+ if(run.fight&&run.bsave&&!B)return `${back()}<h2>무한의 탑</h2>${resumeCard('inf')}`;
  if(run.pick)run.pick=run.pick.filter(k=>RELK[k]);if(run.pick&&!run.pick.length)run.pick=null;
  const f=run.fl+1,tg=infTarget(run,f),k=1+(relAgg(run.rel).gold||0),own=Object.keys(run.rel).filter(x=>RELK[x]);
  return `${back()}<h2>무한의 탑</h2>${evOn()?'<button class="evmini" data-act="evopen">🎉 무한의 탑 오픈 기념 이벤트 진행 중 · 1월 10일까지 <b>자세히</b></button>':''}
@@ -2135,8 +2138,22 @@ function inf2Tiers(run,f){const r=rng(run.seed+f*130363+7),o=[];for(let i=0;i<3;
 function inf2Roll(run,f,i){const t=run.pick[i],r=rng(run.seed+f*91813+i*7919+3),D=deckInfo(run.deck);let pool=RELICS.filter(x=>x.t===t&&x.ok(D)&&(run.rel[x.k]||0)<x.max);
  if(!pool.length)pool=RELICS.filter(x=>x.ok(D)&&(run.rel[x.k]||0)<x.max);if(t!=='l'){const g=r()<0.3?'cls':'gen',pg=pool.filter(x=>x.g===g);if(pg.length)pool=pg}
  let sm=pool.reduce((a,x)=>a+x.w,0),v=r()*sm;for(const x of pool){v-=x.w;if(v<=0)return x.k}return pool[pool.length-1].k}
+// ---------- 무한의 탑 전투 저장 · 이어하기 ----------
+// 내 차례가 시작될 때와 내 캐릭터가 행동을 마칠 때마다 전투 상태를 저장. 게임이 꺼지면 마지막 저장 지점부터 이어서
+const BSK=['hp','x','y','buff','def','defMv','stealth','stOff','weak','tau','px','py','lm','rst','shield','fa','tsk','bolt','psn','pz','thn','chi','chn','bnd'];
+function bSnap(){if(!B||B.done||B.phase!=='battle'||B.turn!=='p'||!(B.sp.mode==='inf'||B.sp.mode==='inf2'))return;const run=(B.sp.mode==='inf'?S.inf:S.inf2).run;if(!run||!run.fight)return;
+ const u={};for(const x of B.units){const o={};for(const k of BSK)if(x[k]!==undefined)o[k]=x[k];o.tbOn=!!x.tb;u[x.id]=o}
+ run.bsave={f:B.sp.f,no:B.no,top:B.top,bot:B.bot,burn:{...B.burn},items:B.items?{...B.items}:null,gu:B.gu||0,acted:[...B.acted],u};save()}
+function infSp(kind,run){const f=run.fl+1,F=infFloor(run,f);return{mode:kind,f,ids:run.deck,title:`${kind==='inf'?'무한의 탑':'무한의 탑(양산형)'} ${f}층`,team:F.team,eStat:c=>({hp:Math.round(c.hp*F.m),atk:Math.round(c.atk*F.m)}),pStat:infStat(run),eCmd:F.eCmd,tiles:F.tiles,rel:infRel(run),noAuto:kind==='inf'}}
+function bResume(kind){const run=(kind==='inf'?S.inf:S.inf2).run;if(!run||!run.bsave||run.bsave.f!==run.fl+1){if(run){run.fight=false;run.bsave=null;save()}return render()}
+ const sv=run.bsave;startFight(infSp(kind,run));if(!B||B.sp.mode!==kind)return;
+ B.phase='battle';B.turn='p';B.no=sv.no;B.top=sv.top;B.bot=sv.bot;B.burn={...sv.burn};B.items=sv.items?{...sv.items}:null;B.gu=sv.gu;B.acted=new Set(sv.acted);
+ for(const x of B.units){const o=sv.u[x.id];if(!o){x.hp=0;continue}for(const k of BSK)if(o[k]!==undefined)x[k]=o[k];x.tb=o.tbOn&&B.tiles&&x.tsk!==undefined?B.tiles[x.tsk]||null:null}
+ B.sel=null;B.log='저장된 전투를 이어서 해요 · 내 차례';drawB();if(turnDone('p'))setTimeout(()=>{if(B&&B.turn==='p'&&!B.busy)endPlayer()},500)} // 내 캐릭터가 모두 행동을 마친 시점이면 바로 상대 차례로
+function resumeCard(kind){return `<div class="card" style="border:1px solid var(--gold)"><b>이어서 할 전투가 있어요</b><p class="muted" style="margin:6px 0 8px">전투 도중에 게임이 꺼졌어요. 마지막으로 저장된 내 차례부터 이어서 할 수 있어요.</p><button class="hot-btn" style="width:100%" data-act="bresume" data-v="${kind}">전투 이어하기</button></div>`}
 function vInf2(){inf2Week();const I=S.inf2;let run=I.run;
- if(run&&run.fight&&!B){I.run=null;save();setTimeout(()=>toast('전투 도중에 게임이 꺼져서 이번 도전이 끝났어요'),80);run=null}
+ if(run&&run.fight&&!B&&!run.bsave){run.fight=false;save()}
+ if(run&&run.fight&&run.bsave&&!B)return `${back()}<h2>무한의 탑(양산형)</h2>${resumeCard('inf2')}`;
  const left=Math.max(0,nextMon()-Date.now()),dd=Math.floor(left/864e5),hh=Math.floor(left%864e5/36e5);
  const rules=`<div class="card"><b>무한의 탑(양산형)</b><p class="muted" style="margin:6px 0 0">무한의 탑과 같은 규칙(<b>SS 캐릭터만</b> · 기본 능력치와 지휘관 초절강화만 · 층마다 적 +2%)이지만 <b>자동전투</b>를 쓸 수 있고 <b>100층</b>까지예요.</p><p class="muted" style="margin:6px 0 0">층마다 <b>이번 주에 처음 깰 때만</b> 1,000G + 층×100G를 바로 받아요. 지면 1층부터 다시 오르고, 이미 보상 받은 층까지는 보상이 없어요. 매주 월요일 0시에 기록과 보상이 초기화돼요.</p><p class="muted" style="margin:6px 0 0">3층마다 <b>유물</b> 3개 중 1개를 골라요.</p></div>`;
  const wk=`<div class="card"><div class="row" style="justify-content:space-between"><span>이번 주 최고 <b>${I.best}</b>/${INF2_MAX}층</span><span class="muted">초기화까지 ${dd}일 ${hh}시간</span></div><p class="muted" style="margin:6px 0 0">이번 주 받은 골드 ${fmt(I.gold||0)}G${I.best>=INF2_MAX?' · <b style="color:var(--gold)">100층 클리어!</b>':` · 다음 보상 층: ${I.best+1}층 (${fmt(inf2Reward(I.best+1))}G)`}</p></div>`;
@@ -2144,7 +2161,7 @@ function vInf2(){inf2Week();const I=S.inf2;let run=I.run;
   return `${back()}<h2>무한의 탑(양산형)</h2>${rules}${wk}
   <div class="card"><b>도전할 덱</b> <span class="muted">(시작하면 끝날 때까지 바꿀 수 없어요)</span>${S.deck.length===5?`<div class="res-grid" style="margin-top:8px">${S.deck.map(id=>mcard(C_[id])).join('')}</div>`:'<p class="muted">덱 5명을 먼저 채워주세요.</p>'}</div>
   ${bad?'<p class="muted" style="color:#ff8a8a;margin:0 0 8px">SS가 아닌 캐릭터가 있어요. 덱 변경에서 SS로만 채워주세요.</p>':''}<div class="row"><button class="hot-btn" data-act="inf2start" ${S.deck.length<5||bad||I.best>=INF2_MAX?'disabled':''}>${I.best>=INF2_MAX?'이번 주 100층 클리어':'도전 시작'}</button><button data-act="dpopen" data-v="inf2|0">덱 변경</button></div>`}
- if(run.pick){run.pick=run.pick.filter(k=>RELK[k]);if(!run.pick.length)run.pick=infPicks(run,run.fl,null,[80,96])} // 예전 방식(등급 카드)으로 남은 선택은 새로 뽑음
+ if(run.pick){run.pick=run.pick.filter(k=>RELK[k]);if(!run.pick.length)run.pick=infPicks(run,run.fl,null,[80,96],true)} // 예전 방식(등급 카드)으로 남은 선택은 새로 뽑음
  const f=run.fl+1,tg=infTarget(run,f),own=Object.keys(run.rel).filter(x=>RELK[x]),D=deckInfo(run.deck);
  return `${back()}<h2>무한의 탑(양산형)</h2>${wk}
  <div class="card infcur"><div class="row" style="justify-content:space-between;align-items:baseline"><b style="font-size:22px">${f}층</b><span class="muted">적 전투력 ${fmt(tg)}</span></div>
@@ -2511,7 +2528,7 @@ function actPreview(kind,s,t,f,post){
 function act(f,post){const s=B.sel;B.atkT=Date.now();B.log=f();if(post&&s.hp>0&&!over()&&reach(s,POSTMV[s.c.cls]).length){B.post=true;B.postO={x:s.x,y:s.y};B.mode='';drawB();return}finishAct()}
 // 추가 이동 후보: 공격한 자리에서 계산(이미 옮겼어도 다시 고를 수 있게)
 function postReach(s){const cx=s.x,cy=s.y,tt=s.tau;s.x=B.postO.x;s.y=B.postO.y;s.tau=false;const r=reach(s,POSTMV[s.c.cls]);s.x=cx;s.y=cy;s.tau=tt;return r.filter(p=>!(p.x===cx&&p.y===cy)).concat(cx!==B.postO.x||cy!==B.postO.y?[{x:B.postO.x,y:B.postO.y,d:0}]:[])}
-function finishAct(keep){const s=B.sel;if(s){pickUp(s);B.acted.add(s.id)}B.sel=null;B.moved=false;B.post=false;B.mode='';drawB();if(check())return;if(turnDone('p')){endPlayer();return}if(!keep){B.log+=` · 행동 ${B.acted.size}/${ACTS}`;drawB()}}
+function finishAct(keep){const s=B.sel;if(s){pickUp(s);B.acted.add(s.id)}B.sel=null;B.moved=false;B.post=false;B.mode='';drawB();if(check())return;bSnap();if(turnDone('p')){endPlayer();return}if(!keep){B.log+=` · 행동 ${B.acted.size}/${ACTS}`;drawB()}}
 function burnRow(side){if(!burnPend(side))return false;const y=burnY(side),dead=B.units.filter(u=>u.hp>0&&u.y===y);dead.forEach(u=>u.hp=0);
  if(side==='p')B.bot--;else B.top++;B.burn[side]++;
  B.log=`${side==='p'?'내':'적'} 뒷줄이 불타 사라졌어요!`+(dead.length?` · ${dead.map(u=>u.c.n).join(', ')} 즉사`:'');sfx('crit');return true}
@@ -2670,9 +2687,9 @@ function autoTurn(){
  const sig=()=>B.no+'|'+[...B.acted].sort().join(',');
  if(!B.aplan||B.aplanSig!==sig()){B.aplan=planTurn('p',B.acted);B.aplanSig=sig()}
  let a=B.aplan.shift();while(a&&(a.u.hp<=0||B.acted.has(a.u.id)))a=B.aplan.shift();if(!a){B.aplan=null;return endPlayer()}
- B.busy=true;B.acted.add(a.u.id);B.aplanSig=sig();execAct(a,()=>{B.busy=false;if(check())return;if(turnDone('p'))endPlayer();else setTimeout(autoTurn,250)});
+ B.busy=true;B.acted.add(a.u.id);B.aplanSig=sig();execAct(a,()=>{B.busy=false;if(check())return;bSnap();if(turnDone('p'))endPlayer();else setTimeout(autoTurn,250)});
 }
-function finishEnemy(){setTimeout(()=>{if(check())return;lavaTick('e');pzTick('e');drawB();if(check())return;if(burnRow('e')){drawB();if(check())return}B.turn='p';B.busy=false;B.no++;B.acted=new Set();if(check())return;sideStart('p');spawnItem();if(B.no>=BAL.berFrom){B.log=`광폭화! 모든 피해 +${Math.round((berMul()-1)*100)}%`;if(B.no===BAL.berFrom)toast(B.log)}if(B.log.indexOf('내 차례')<0)B.log+=' · 내 차례';drawB();if(B.auto)setTimeout(autoTurn,400)},450)}
+function finishEnemy(){setTimeout(()=>{if(check())return;lavaTick('e');pzTick('e');drawB();if(check())return;if(burnRow('e')){drawB();if(check())return}B.turn='p';B.busy=false;B.no++;B.acted=new Set();if(check())return;sideStart('p');spawnItem();bSnap();if(B.no>=BAL.berFrom){B.log=`광폭화! 모든 피해 +${Math.round((berMul()-1)*100)}%`;if(B.no===BAL.berFrom)toast(B.log)}if(B.log.indexOf('내 차례')<0)B.log+=' · 내 차례';drawB();if(B.auto)setTimeout(autoTurn,400)},450)}
 function check(){const p=B.units.some(u=>u.side==='p'&&u.hp>0),e=B.units.some(u=>u.side==='e'&&u.hp>0);if(!e){end(true);return true}if(!p){end(false);return true}
  if(B.no>JUDGE_AT){const r=sd=>{const us=B.units.filter(u=>u.side===sd);return us.reduce((a,u)=>a+Math.max(0,u.hp),0)/us.reduce((a,u)=>a+u.max,0)};const rp=r('p'),re=r('e');
   B.judge=`판정 — 남은 체력 아군 ${Math.round(rp*100)}% : 적 ${Math.round(re*100)}%`;if(Math.abs(rp-re)<1e-9)B.draw=true;end(!B.draw&&rp>re);return true}
@@ -2681,9 +2698,9 @@ function end(win){
  B.busy=true;let msg;
  const sp=B.sp;
  if(win&&sp.mode==='boss'){const first=!S.clr[sp.li].includes(sp.i),rw=bossReward(sp.li,sp.i);if(first){S.clr[sp.li].push(sp.i);S.tickets+=rw.t;S.gold+=rw.g}msg=first?`첫 클리어 보상: ${rewardText(sp.li,sp.i)}`:'이미 클리어한 스테이지예요 (추가 보상 없음)'}
- if(sp.mode==='inf2'){B.done=true;const I=S.inf2,run=I.run;if(run){run.fight=false;if(win){run.fl=sp.f;let got=0;if(sp.f>I.best){got=inf2Reward(sp.f);S.gold+=got;I.gold=(I.gold||0)+got;I.best=sp.f}
-  if(sp.f>=INF2_MAX){I.run=null;msg=`100층 클리어! ${got?`+${fmt(got)}G`:''} 이번 주 양산형 탑을 모두 올랐어요`}else{if(sp.f%3===0)run.pick=infPicks(run,sp.f,null,[80,96]);msg=`${sp.f}층 돌파! ${got?`+${fmt(got)}G`:'(이번 주에 이미 보상 받은 층)'}${run.pick?' · 유물을 고를 수 있어요!':''}`}}else{I.run=null;msg=`${sp.f}층에서 쓰러졌어요. 이번 주 최고 ${I.best}층 · 다시 1층부터 도전할 수 있어요 (${I.best+1}층부터 보상)`}}}
- if(sp.mode==='inf'){B.done=true;const run=S.inf.run;if(run){run.fight=false;if(win){run.fl=sp.f;const rw=infReward(sp.f);run.acc.g+=rw.g;run.acc.t+=rw.t;if(sp.f%3===0)run.pick=infPicks(run,sp.f);msg=`${sp.f}층 돌파! +${fmt(rw.g)}G${rw.t?` · 뽑기권 +${rw.t}장`:''} (지면 한 번에 정산)${run.pick?' · 유물을 고를 수 있어요!':''}`}else{const r=infSettle();msg=`${r.fl}층까지 올랐어요${r.nb?' (최고 기록!)':''}. 정산: ${fmt(r.g)}G · 뽑기권 ${r.t}장`}}}
+ if(sp.mode==='inf2'){B.done=true;const I=S.inf2,run=I.run;if(run){run.fight=false;run.bsave=null;if(win){run.fl=sp.f;let got=0;if(sp.f>I.best){got=inf2Reward(sp.f);S.gold+=got;I.gold=(I.gold||0)+got;I.best=sp.f}
+  if(sp.f>=INF2_MAX){I.run=null;msg=`100층 클리어! ${got?`+${fmt(got)}G`:''} 이번 주 양산형 탑을 모두 올랐어요`}else{if(sp.f%3===0)run.pick=infPicks(run,sp.f,null,[80,96],true);msg=`${sp.f}층 돌파! ${got?`+${fmt(got)}G`:'(이번 주에 이미 보상 받은 층)'}${run.pick?' · 유물을 고를 수 있어요!':''}`}}else{I.run=null;msg=`${sp.f}층에서 쓰러졌어요. 이번 주 최고 ${I.best}층 · 다시 1층부터 도전할 수 있어요 (${I.best+1}층부터 보상)`}}}
+ if(sp.mode==='inf'){B.done=true;const run=S.inf.run;if(run){run.fight=false;run.bsave=null;if(win){run.fl=sp.f;const rw=infReward(sp.f);run.acc.g+=rw.g;run.acc.t+=rw.t;if(sp.f%3===0)run.pick=infPicks(run,sp.f);msg=`${sp.f}층 돌파! +${fmt(rw.g)}G${rw.t?` · 뽑기권 +${rw.t}장`:''} (지면 한 번에 정산)${run.pick?' · 유물을 고를 수 있어요!':''}`}else{const r=infSettle();msg=`${r.fl}층까지 올랐어요${r.nb?' (최고 기록!)':''}. 정산: ${fmt(r.g)}G · 뽑기권 ${r.t}장`}}}
  if(sp.mode==='friend'){const f=S.fr&&S.fr[sp.fi];if(f){if(win)f.w++;else if(B.draw)f.d++;else f.l++}msg=f?`${f.n}의 덱 상대 전적 ${f.w}승 ${f.l}패${f.d?` ${f.d}무`:''}`:''}
  if(win&&sp.mode==='tower'){const first=sp.f>S.tw[sp.ti];if(first){S.tw[sp.ti]=sp.f;S.gold+=3000}msg=first?'첫 클리어 보상: 3,000G':'이미 클리어한 층이에요 (추가 보상 없음)'}
  save();sfx(win?'win':'lose');
@@ -2729,18 +2746,15 @@ const ACT={
   const ids=[...S.deck];S.inf.run={seed:Math.floor(Math.random()*1e9),fl:0,deck:ids,p0:deckPower(ids,c=>1000*GM[c.g]),rel:{},acc:{g:0,t:0},pick:null,fight:false};save();render();toast('무한의 탑 도전 시작!')},
  infpick:v=>{const run=S.inf.run;if(!run||!run.pick||!run.pick.includes(v))return;run.rel[v]=(run.rel[v]||0)+1;run.pick=null;save();render();sfx('gacha');toast(`유물 획득: ${RELK[v].n}`)},
  infprev:()=>infPreview(),
+ bresume:v=>bResume(v==='inf2'?'inf2':'inf'),
  inf2start:()=>{inf2Week();const I=S.inf2;if(I.run)return;if(I.best>=INF2_MAX)return toast('이번 주 100층을 이미 클리어했어요');if(S.deck.length<5)return toast('덱 5명이 필요해요');if(S.deck.some(id=>C_[id].g!=='SS'))return toast('SS 캐릭터로만 덱을 구성할 수 있어요');if(S.gym&&S.deck.includes(S.gym.id))return toast(`${C_[S.gym.id].n}은(는) 체단실에서 훈련 중이에요`);{const b=S.deck.find(expBusy);if(b)return toast(`${C_[b].n}은(는) 원정 중이에요`)}
   const ids=[...S.deck];I.run={seed:Math.floor(Math.random()*1e9),fl:0,deck:ids,p0:deckPower(ids,c=>1000*GM[c.g]),rel:{},pick:null,fight:false};save();render();toast('양산형 탑 도전 시작!')},
  inf2pick:v=>{const run=S.inf2.run;if(!run||!run.pick||!run.pick.includes(v))return;run.rel[v]=(run.rel[v]||0)+1;run.pick=null;save();render();sfx('gacha');toast(`유물 획득: ${RELK[v].n}`)},
  inf2prev:()=>inf2Preview(),
- inf2fight:()=>{const run=S.inf2.run;if(!run||run.pick)return;const f=run.fl+1,F=infFloor(run,f);
-  startFight({mode:'inf2',f,ids:run.deck,title:`무한의 탑(양산형) ${f}층`,team:F.team,eStat:c=>({hp:Math.round(c.hp*F.m),atk:Math.round(c.atk*F.m)}),pStat:infStat(run),eCmd:F.eCmd,tiles:F.tiles,rel:infRel(run)});
-  if(B&&B.sp.mode==='inf2'){run.fight=true;save()}},
+  inf2fight:()=>{const run=S.inf2.run;if(!run||run.pick)return;run.bsave=null;startFight(infSp('inf2',run));if(B&&B.sp.mode==='inf2'){run.fight=true;save()}},
  inf2quit:()=>modal(`<h2>도전을 그만둘까요?</h2><p class="muted">이번 도전이 끝나요. 이번 주에 받은 보상과 최고 기록은 그대로예요.</p><div class="row"><button class="hot-btn" data-act="inf2quitok">그만두기</button><button data-act="close">계속 도전</button></div>`),
  inf2quitok:()=>{closeModal();S.inf2.run=null;save();render()},
- inffight:()=>{const run=S.inf.run;if(!run||run.pick)return;const f=run.fl+1,F=infFloor(run,f);
-  startFight({mode:'inf',f,ids:run.deck,title:`무한의 탑 ${f}층`,team:F.team,eStat:c=>({hp:Math.round(c.hp*F.m),atk:Math.round(c.atk*F.m)}),pStat:infStat(run),eCmd:F.eCmd,tiles:F.tiles,rel:infRel(run),noAuto:true});
-  if(B&&B.sp.mode==='inf'){run.fight=true;save()}},
+ inffight:()=>{const run=S.inf.run;if(!run||run.pick)return;run.bsave=null;startFight(infSp('inf',run));if(B&&B.sp.mode==='inf'){run.fight=true;save()}},
  infquit:()=>modal(`<h2>포기하고 정산할까요?</h2><p class="muted">${S.inf.run?S.inf.run.fl:0}층까지의 보상을 지금 받고 이번 도전을 끝내요.</p><div class="row"><button class="hot-btn" data-act="infquitok">정산하기</button><button data-act="close">계속 도전</button></div>`),
  infquitok:()=>{closeModal();const r=infSettle();render();infResult(r)},
  twsel:v=>{twSel=+v;render()},
@@ -2794,7 +2808,7 @@ const ACT={
   modal(`<h2>이 백업으로 복구할까요?</h2><div class="card" style="font-size:13px">금화 ${fmt(r.gold)} · 뽑기권 ${r.tickets} · 캐릭터 ${Object.keys(r.owned).length}종 · 보스 클리어 ${r.clr.reduce((a,c)=>a+c.length,0)}개${r.savedAt?`<br><span class="muted">백업 시점: ${new Date(r.savedAt).toLocaleString('ko-KR')}</span>`:''}</div><p class="muted">지금 이 기기의 진행 상황은 이 백업으로 바뀌어요.</p><div class="row"><button class="hot-btn" data-act="bkdo">복구</button><button data-act="backup">취소</button></div>`)},
  bkdo:()=>{if(!pendingRestore)return;const code=S.code;S=pendingRestore;pendingRestore=null;S.code=code;S.started=true;S.lastTick=Math.min(S.lastTick,Date.now());save();closeModal();tab='farm';render();offline();renderTop();toast('복구했어요!')},
  help:()=>modal(`<h2>도움말</h2>${HELP.map(([t,b],i)=>`<details class="hlp" ${i?'':'open'}><summary>${t}</summary><div>${b}</div></details>`).join('')}<button style="width:100%;margin-top:10px" data-act="close">닫기</button>`),
- deployed:()=>{if(!B||B.phase!=='deploy')return;B.units.filter(u=>u.side==='p').forEach(u=>S.form[u.c.id]=u.x+10*(BH-1-u.y));save();B.phase='battle';spawnItem();B.sel=null;B.view=null;B.log='전투 시작! 내 차례: 캐릭터를 골라 이동하고 행동하세요.';drawB();if(B.auto)setTimeout(autoTurn,400)},
+ deployed:()=>{if(!B||B.phase!=='deploy')return;B.units.filter(u=>u.side==='p').forEach(u=>S.form[u.c.id]=u.x+10*(BH-1-u.y));save();B.phase='battle';spawnItem();B.sel=null;B.view=null;B.log='전투 시작! 내 차례: 캐릭터를 골라 이동하고 행동하세요.';drawB();bSnap();if(B.auto)setTimeout(autoTurn,400)},
  undo:()=>{if(!B.moved||B.post)return;const s=B.sel,o=B.origin;s.x=o.x;s.y=o.y;s.tau=false;B.moved=false;B.mvd=0;s.lm=0;B.log='이동을 취소했어요';drawB()},
  mode:v=>{if(!B)return;B.mode=B.mode===v?'':v;drawB()},
  postskip:()=>{if(!B||!B.post)return;finishAct()},
@@ -2803,7 +2817,7 @@ const ACT={
  endturn:()=>{if(!B||B.turn!=='p'||B.busy||B.auto||!B.sel)return;B.log=`${B.sel.c.n} 턴 종료`;finishAct()},
 
  surrender:()=>modal(`<h2>항복할까요?</h2><p class="muted">이번 도전은 패배로 끝나요.</p><div class="row"><button class="hot-btn" data-act="leave">항복</button><button data-act="close">계속 싸우기</button></div>`),
- leave:()=>{let ir=null;if(B&&B.sp.mode==='inf2'&&!B.done){B.done=true;S.inf2.run=null;save()}if(B&&B.sp.mode==='inf'&&!B.done){B.done=true;if(S.inf.run)S.inf.run.fight=false;ir=infSettle()}closeModal();if(ir)setTimeout(()=>infResult(ir,'항복해서 도전이 끝났어요.'),60);B?.ro?.disconnect();B=null;playTrack('main');$('#battle').hidden=true;$('#battle').innerHTML='';tab='fight';render()},
+ leave:()=>{let ir=null;if(B&&B.sp.mode==='inf2'&&!B.done){B.done=true;S.inf2.run=null;save()}if(B&&B.sp.mode==='inf'&&!B.done&&S.inf.run)S.inf.run.bsave=null;if(B&&B.sp.mode==='inf'&&!B.done){B.done=true;if(S.inf.run)S.inf.run.fight=false;ir=infSettle()}closeModal();if(ir)setTimeout(()=>infResult(ir,'항복해서 도전이 끝났어요.'),60);B?.ro?.disconnect();B=null;playTrack('main');$('#battle').hidden=true;$('#battle').innerHTML='';tab='fight';render()},
  start:()=>{S.started=true;S.lastTick=Date.now();save();closeModal();tab='gacha';render()},
  code:()=>modal(synced?codeCloud():codeLocal()),
  copycode:()=>{navigator.clipboard?.writeText(S.code).then(()=>toast('코드를 복사했어요'),()=>toast('복사가 막혀 있어요. 코드를 직접 적어주세요'))||toast('코드를 직접 적어주세요')},
