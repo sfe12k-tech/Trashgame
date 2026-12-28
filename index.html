@@ -958,6 +958,7 @@ function openDeckPop(){const bx=$('#modal .box'),keep=dpShown?bx.scrollTop:0,D=V
 // ---------- 패치노트 (최신이 위) ----------
 // 패치할 때마다 맨 위에 한 항목을 추가하면, 다음 접속 때 패치노트 창이 자동으로 떠요
 const PATCHES=[
+ {v:'1.53',t:'2026-12-28 18:10',items:['편의성 개선: 원정 [선택] 창 맨 위에 [자동 선택] — 조건을 채우면서 가장 높은 등급으로 원정대를 골라줘요','편의성 개선: 출발한 원정을 [원정 취소]로 되돌릴 수 있어요 (보상 없음)']},
  {v:'1.52',t:'2026-12-28 16:40',items:['편의성 개선: 무한의 탑 · 양산형 탑 전투 도중에 게임이 꺼져도 마지막으로 저장된 내 차례부터 이어서 전투할 수 있어요','버그 수정: 무한의 탑 · 양산형 탑 시작 화면의 [덱 변경] 창에서 [닫기]가 눌리지 않던 문제','버그 수정: 보병의 도발 범위(노란 빗금)가 바닥의 필드 타일 그림을 가리던 문제']},
  {v:'1.51',t:'2026-12-28 16:00',items:['기능 추가: 무한의 탑(양산형) — 전투 탭 무한의 탑 아래. 무한의 탑과 같은 규칙에 자동전투 가능, 100층까지','기능 추가: 층마다 이번 주에 처음 깰 때만 1,000G + 층×100G, 기록과 보상은 매주 월요일 0시에 초기화','기능 추가: 양산형 탑도 3층마다 유물 3개 중 1개를 골라요']},
  {v:'1.50',t:'2026-12-28 15:30',items:['밸런스 패치: 무한의 탑은 SS 캐릭터로만 덱을 구성할 수 있어요','밸런스 패치: 무한의 탑 최고 기록 초기화 (SS 외 캐릭터가 포함된 진행 중 도전은 쌓인 보상을 지급하고 종료)','밸런스 패치: 무한의 탑 10층마다 나오던 강한 적 삭제 — 적 전투력은 층마다 2%씩 꾸준히 증가','밸런스 패치: 무한의 탑 유물 효과 밸런스 조정','밸런스 패치: 무한의 탑 11층부터 모든 적이 초절강화 추가 효과를 가진 지휘관과 함께 등장']},
@@ -1167,13 +1168,20 @@ function vExp(){expInit();const now=Date.now();
   let foot;
   if(e.team){const left=e.h*3600000-(now-e.t),p=Math.min(1,(now-e.t)/(e.h*3600000));
    foot=left<=0?`<button class="gold-btn dotb" style="width:100%" data-act="expget" data-v="${i}">보상 받기 · ${fmt(rw.g)}G${rw.t?` + 뽑기권 ${rw.t}장`:''}</button>`
-    :`<div class="bar"><i style="width:${p*100}%"></i></div><p class="muted" style="margin:4px 0 0">남은 시간 ${dur(left)} · 예상 보상 ${fmt(rw.g)}G${rw.t?` + 뽑기권 ${rw.t}장`:''}</p>`}
+    :`<div class="bar"><i style="width:${p*100}%"></i></div><p class="muted" style="margin:4px 0 0">남은 시간 ${dur(left)} · 예상 보상 ${fmt(rw.g)}G${rw.t?` + 뽑기권 ${rw.t}장`:''}</p><button style="width:100%;margin-top:8px" data-act="expcancel" data-v="${i}">원정 취소</button>`}
   else foot=`<p class="muted" style="margin:6px 0">${ids.length?`평균 등급 배율 ×${expMul(ids).toFixed(2)} · 예상 보상 ${fmt(rw.g)}G${rw.t?` + 뽑기권 ${rw.t}장`:''}`:'원정대를 고르면 예상 보상이 나와요'}</p>
-   <div class="row"><button data-act="exppick" data-v="${i}">원정대 고르기</button><button class="hot-btn" data-act="expgo" data-v="${i}" ${ok?'':'disabled'}>출발 (${e.h}시간)</button><button data-act="expnew" data-v="${i}">다른 원정</button></div>`;
+   <div class="row"><button data-act="exppick" data-v="${i}">선택</button><button class="hot-btn" data-act="expgo" data-v="${i}" ${ok?'':'disabled'}>출발 (${e.h}시간)</button><button data-act="expnew" data-v="${i}">다른 원정</button></div>`;
   return `<div class="card exp"><div class="row" style="justify-content:space-between"><b>원정 ${i+1} · ${e.h}시간</b>${e.team?(expDone(e)?'<span class="gw">완료!</span>':'<span class="muted">진행 중</span>'):''}</div>${conds}${mem}${foot}</div>`}).join('')}
+// 자동 선택: 조건을 모두 만족하는 3명 중 평균 등급(보상 배율)이 가장 높은 조합. 같으면 조건용 캐릭터를 덜 쓰는(조건 최소 충족) 조합
+function expAuto(i){const e=S.exp[i];if(!e||e.team)return null;const all=Object.keys(S.owned).map(id=>C_[id]).filter(c=>c&&expFree(c.id)).sort((a,b)=>EXP_GM[b.g]-EXP_GM[a.g]);
+ const rel=c=>e.cond.some(c0=>c0.t!=='diff'&&expCondOk(c0,[c.id]));
+ const pool=[...new Set([...all.slice(0,40),...all.filter(rel).slice(0,40)])];let best=null,bs=-1,bu=99;
+ for(let a=0;a<pool.length;a++)for(let b=a+1;b<pool.length;b++)for(let c=b+1;c<pool.length;c++){const ids=[pool[a].id,pool[b].id,pool[c].id];if(!e.cond.every(c0=>expCondOk(c0,ids)))continue;
+  const sc=EXP_GM[pool[a].g]+EXP_GM[pool[b].g]+EXP_GM[pool[c].g],u=[pool[a],pool[b],pool[c]].filter(rel).length;if(sc>bs+1e-9||(Math.abs(sc-bs)<1e-9&&u<bu)){best=ids;bs=sc;bu=u}}
+ return best}
 function expPick(i){expInit();const e=S.exp[i];if(e.team)return;const sel=new Set(e.pick||[]);
  const list=Object.keys(S.owned).map(id=>C_[id]).filter(c=>c&&(expFree(c.id)||sel.has(c.id))).sort((a,b)=>{const sa=e.cond.reduce((s,c0)=>s+(expCondOk(c0,[a.id])?1:0),0),sb=e.cond.reduce((s,c0)=>s+(expCondOk(c0,[b.id])?1:0),0);return sb-sa||GR.indexOf(b.g)-GR.indexOf(a.g)});
- modal(`<h2>원정 ${i+1} · 원정대 고르기</h2><p class="muted" style="margin-top:-4px">3명을 고르세요 (${sel.size}/3). 조건: ${e.cond.map(expCondTxt).join(' · ')}</p>
+ modal(`<h2>원정 ${i+1} · 원정대 선택</h2><button class="hot-btn" style="width:100%;margin:0 0 8px" data-act="expauto" data-v="${i}">자동 선택 <span style="font-size:12px;opacity:.8">(조건을 채우면서 가장 높은 등급으로)</span></button><p class="muted" style="margin-top:0">3명을 고르세요 (${sel.size}/3). 조건: ${e.cond.map(expCondTxt).join(' · ')}</p>
  <div class="grid">${list.map(c=>`<button class="expp ${sel.has(c.id)?'on':''}" data-act="exptog" data-v="${i}|${c.id}">${mcard(c)}<span class="expg">${gb(c.g)}</span>${e.cond.some(c0=>c0.t!=='diff'&&expCondOk(c0,[c.id]))?'<span class="expok">✓</span>':''}</button>`).join('')||'<p class="muted">보낼 수 있는 캐릭터가 없어요</p>'}</div>
  <div class="row" style="margin-top:10px"><button data-act="close">확인</button></div>`)}
 
@@ -1869,6 +1877,9 @@ const DACT={
  frprev:v=>{if(S.deck.length<5)return toast('주력덱 5명이 필요해요');frPrev(+v)},
  frgo:v=>frFight(+v),
  exppick:v=>expPick(+v),
+ expauto:v=>{const i=+v,e=S.exp[i];if(!e||e.team)return;const ids=expAuto(i);if(!ids)return toast('조건을 채울 수 있는 캐릭터가 부족해요');e.pick=ids;save();expPick(i);render();toast('원정대를 자동으로 골랐어요')},
+ expcancel:v=>modal(`<h2>원정을 취소할까요?</h2><p class="muted">원정대가 바로 돌아오고, 이번 원정의 보상은 받을 수 없어요. 같은 원정에 다시 보낼 수 있어요.</p><div class="row"><button class="hot-btn" data-act="expcancelok" data-v="${v}">취소하기</button><button data-act="close">계속 진행</button></div>`),
+ expcancelok:v=>{const e=S.exp[+v];closeModal();if(!e||!e.team||expDone(e))return render();e.pick=e.team;e.team=null;e.t=0;save();render();toast(`원정 ${+v+1}을 취소했어요`)},
  exptog:v=>{const [i,id]=v.split('|'),e=S.exp[+i];if(!e||e.team)return;e.pick=e.pick||[];const k=e.pick.indexOf(id);if(k>=0)e.pick.splice(k,1);else if(e.pick.length<EXP_SIZE&&expFree(id))e.pick.push(id);else if(e.pick.length>=EXP_SIZE)toast('3명까지 고를 수 있어요');save();expPick(+i);render()},
  expgo:v=>{const e=S.exp[+v];if(!e||e.team)return;const ids=(e.pick||[]).filter(expFree);if(ids.length!==EXP_SIZE||!e.cond.every(c=>expCondOk(c,ids)))return toast('조건에 맞는 3명을 골라주세요');e.team=ids;e.t=Date.now();e.pick=[];save();render();toast(`원정 ${+v+1} 출발! (${e.h}시간)`)},
  expget:v=>{const e=S.exp[+v];if(!e||!expDone(e))return;const r=expRew(e,e.team);S.gold+=r.g;S.tickets+=r.t;S.exp[+v]=genExp();save();render();sfx('fanfare');toast(`원정 보상: ${fmt(r.g)}G${r.t?` · 뽑기권 ${r.t}장`:''}`)},
