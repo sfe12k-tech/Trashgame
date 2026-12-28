@@ -2102,7 +2102,7 @@ function infStat(run){const R=relAgg(run.rel),cmd=C_[run.deck[0]],D=deckInfo(run
  const both=(1+sh(R['ae_'+c.el],D.el[c.el]))*(1+sh(R['ar_'+c.race],D.race[c.race]))*(1+(R.cmdS&&cmdElMul(cmd,c)>1?sh(R.cmdS,D.cmdN):0))*(1+(R['cf_'+c.cls]||0))*(1+sh(R['cs_'+c.cls],D.cls[c.cls]));
  return{hp:Math.round(c.hp*(1+(R.hp||0))*both),atk:Math.round(c.atk*(1+(R.atk||0))*both)}}}
 // 3개 중 1개
-function infPicks(run,f,only,P=[88,98],noGold){const r=rng(run.seed+f*104729+13),D=deckInfo(run.deck),pool=RELICS.filter(x=>x.ok(D)&&(run.rel[x.k]||0)<x.max&&!(noGold&&x.fx.gold)),out=[];
+function infPicks(run,f,only,P=[80,96],noGold){const r=rng(run.seed+f*104729+13),D=deckInfo(run.deck),pool=RELICS.filter(x=>x.ok(D)&&(run.rel[x.k]||0)<x.max&&!(noGold&&x.fx.gold)),out=[];
  const wpick=a=>{let s=a.reduce((t,x)=>t+x.w,0),v=r()*s;for(const x of a){v-=x.w;if(v<=0)return x}return a[a.length-1]};
  for(let n=0;n<3&&pool.length;n++){const v=r()*100,t=only||(v<P[0]?'c':v<P[1]?'r':'l');let cand=pool.filter(x=>x.t===t);if(!cand.length)cand=pool;
   if(t!=='l'){const g=r()<0.3?'cls':'gen',cg=cand.filter(x=>x.g===g);if(cg.length)cand=cg}
@@ -2176,7 +2176,7 @@ function vInf2(){inf2Week();const I=S.inf2;let run=I.run;
   return `${back()}<h2>무한의 탑(양산형)</h2>${rules}${wk}
   <div class="card"><b>도전할 덱</b> <span class="muted">(시작하면 끝날 때까지 바꿀 수 없어요)</span>${S.deck.length===5?`<div class="res-grid" style="margin-top:8px">${S.deck.map(id=>mcard(C_[id])).join('')}</div>`:'<p class="muted">덱 5명을 먼저 채워주세요.</p>'}</div>
   ${bad?'<p class="muted" style="color:#ff8a8a;margin:0 0 8px">SS가 아닌 캐릭터가 있어요. 덱 변경에서 SS로만 채워주세요.</p>':''}<div class="row"><button class="hot-btn" data-act="inf2start" ${S.deck.length<5||bad||I.best>=INF2_MAX?'disabled':''}>${I.best>=INF2_MAX?'이번 주 100층 클리어':'도전 시작'}</button><button data-act="dpopen" data-v="inf2|0">덱 변경</button></div>`}
- if(run.pick){run.pick=run.pick.filter(k=>RELK[k]);if(!run.pick.length)run.pick=infPicks(run,run.fl,null,[80,96],true)} // 예전 방식(등급 카드)으로 남은 선택은 새로 뽑음
+ if(run.pick){run.pick=run.pick.filter(k=>RELK[k]);if(!run.pick.length)run.pick=infPicks(run,run.fl,null,[70,92],true)} // 예전 방식(등급 카드)으로 남은 선택은 새로 뽑음
  const f=run.fl+1,tg=infTarget(run,f),own=Object.keys(run.rel).filter(x=>RELK[x]),D=deckInfo(run.deck);
  return `${back()}<h2>무한의 탑(양산형)</h2>${wk}
  <div class="card infcur"><div class="row" style="justify-content:space-between;align-items:baseline"><b style="font-size:22px">${f}층</b><span class="muted">적 전투력 ${fmt(tg)}</span></div>
@@ -2746,7 +2746,7 @@ function end(win){
  const sp=B.sp;
  if(win&&sp.mode==='boss'){const first=!S.clr[sp.li].includes(sp.i),rw=bossReward(sp.li,sp.i);if(first){S.clr[sp.li].push(sp.i);S.tickets+=rw.t;S.gold+=rw.g}msg=first?`첫 클리어 보상: ${rewardText(sp.li,sp.i)}`:'이미 클리어한 스테이지예요 (추가 보상 없음)'}
  if(sp.mode==='inf2'){B.done=true;const I=S.inf2,run=I.run;if(run){run.fight=false;run.bsave=null;if(win){run.fl=sp.f;let got=0;if(sp.f>I.best){got=inf2Reward(sp.f);S.gold+=got;I.gold=(I.gold||0)+got;I.best=sp.f}
-  if(sp.f>=INF2_MAX){I.run=null;msg=`100층 클리어! ${got?`+${fmt(got)}G`:''} 이번 주 양산형 탑을 모두 올랐어요`}else{if(sp.f%3===0)run.pick=infPicks(run,sp.f,null,[80,96],true);msg=`${sp.f}층 돌파! ${got?`+${fmt(got)}G`:'(이번 주에 이미 보상 받은 층)'}${run.pick?' · 유물을 고를 수 있어요!':''}`}}else{I.run=null;msg=`${sp.f}층에서 쓰러졌어요. 이번 주 최고 ${I.best}층 · 다시 1층부터 도전할 수 있어요 (${I.best+1}층부터 보상)`}}}
+  if(sp.f>=INF2_MAX){I.run=null;msg=`100층 클리어! ${got?`+${fmt(got)}G`:''} 이번 주 양산형 탑을 모두 올랐어요`}else{if(sp.f%3===0)run.pick=infPicks(run,sp.f,null,[70,92],true);msg=`${sp.f}층 돌파! ${got?`+${fmt(got)}G`:'(이번 주에 이미 보상 받은 층)'}${run.pick?' · 유물을 고를 수 있어요!':''}`}}else{I.run=null;msg=`${sp.f}층에서 쓰러졌어요. 이번 주 최고 ${I.best}층 · 다시 1층부터 도전할 수 있어요 (${I.best+1}층부터 보상)`}}}
  if(sp.mode==='inf'){B.done=true;const run=S.inf.run;if(run){run.fight=false;run.bsave=null;if(win){run.fl=sp.f;const rw=infReward(sp.f);run.acc.g+=rw.g;run.acc.t+=rw.t;if(sp.f%3===0)run.pick=infPicks(run,sp.f);msg=`${sp.f}층 돌파! +${fmt(rw.g)}G${rw.t?` · 뽑기권 +${rw.t}장`:''} (지면 한 번에 정산)${run.pick?' · 유물을 고를 수 있어요!':''}`}else{const r=infSettle();msg=`${r.fl}층까지 올랐어요${r.nb?' (최고 기록!)':''}. 정산: ${fmt(r.g)}G · 뽑기권 ${r.t}장`}}}
  if(sp.mode==='pz'){B.done=true;const p=sp.pz;if(win){const first=!S.pz.c[p.k];if(first){S.pz.c[p.k]=1;const rw=pzRw(sp.pi);S.gold+=rw.g;S.tickets+=rw.t;msg=`퍼즐 클리어! 첫 클리어 보상 ${fmt(rw.g)}G · 뽑기권 ${rw.t}장`}else msg='퍼즐 클리어! (보상은 처음 한 번만)'}else{S.pz.f[p.k]=(S.pz.f[p.k]||0)+1;const f=S.pz.f[p.k];msg=`실패! ${pzGoal(p)}.${f>=3?' 해답을 볼 수 있어요.':' 힌트를 참고해서 다시 도전해보세요.'}`}}
  if(sp.mode==='friend'){const f=S.fr&&S.fr[sp.fi];if(f){if(win)f.w++;else if(B.draw)f.d++;else f.l++}msg=f?`${f.n}의 덱 상대 전적 ${f.w}승 ${f.l}패${f.d?` ${f.d}무`:''}`:''}
