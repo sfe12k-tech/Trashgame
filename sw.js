@@ -1,11 +1,11 @@
 // 오프라인 실행용 서비스 워커. 게임을 업데이트할 때마다 아래 VERSION 숫자를 하나 올려주세요.
-const VERSION = 'v202';
+const VERSION = 'v203';
 const CACHE = 'dot-collect-' + VERSION;
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'galmuri.css', 'Galmuri11.woff2', 'Galmuri11-Bold.woff2',
   'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('dot-collect-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const req = e.request;
