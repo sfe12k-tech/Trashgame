@@ -138,7 +138,7 @@ h3{font-size:15px;margin:16px 0 8px;color:var(--dim)}
 .cc.v3 .cc-b i.face{width:100%;height:100%;margin:0;background-position:center}
 .cc.v3.mini{aspect-ratio:1/1.15;padding:3px}.res-grid .cc.v3.mini{animation:none}
 .tline{display:flex;align-items:center;gap:4px;line-height:1.9}.tline .ic.elchip{width:16px;height:16px}.tline .wchip{height:18px;width:11px}
-.cc.v3 .dk{bottom:3px;right:3px}
+.cc.v3 .dk{bottom:3px;right:3px}.cc .cmx{position:absolute;left:3px;bottom:3px;font-size:10px;font-weight:700;line-height:1.35;color:#1a1200;background:linear-gradient(#ffe27a,#e0a92a);padding:0 3px;border-radius:3px;box-shadow:0 0 0 1px #0007;pointer-events:none}.cc.lock .cmx{opacity:.6}
 .cc.v3 .lab{position:absolute;left:0;right:0;bottom:2px;font-size:10px;color:var(--gold);text-shadow:1px 1px 0 #000}
 .cc.lock{opacity:.35}
 .cc.lock i{filter:brightness(0)}.cc.v3.lock{opacity:.55}.cc.lock .wkc{filter:brightness(.4)}
@@ -889,7 +889,7 @@ function clean0(o){
   f.inf2={wk:typeof I.wk==='string'?I.wk:'',best:Math.min(100,ni(I.best)),gold:ni(I.gold),run:null};
   if(r&&typeof r==='object'&&Array.isArray(r.deck)&&r.deck.length===5&&r.deck.every(id=>C_[id])){const rel={};if(r.rel&&typeof r.rel==='object')for(const k in r.rel)if(/^[a-z0-9_-]{1,24}$/.test(k)&&ni(r.rel[k]))rel[k]=Math.min(99,ni(r.rel[k]));
    const pk=Array.isArray(r.pick)?r.pick.filter(k=>typeof k==='string'&&k.length>1&&/^[a-z0-9_-]{2,24}$/.test(k)).slice(0,3):[];
-   f.inf2.run={seed:ni(r.seed),fl:Math.min(99,ni(r.fl)),deck:r.deck.slice(),p0:Math.max(1,Number(r.p0)||1),rel,pick:pk.length?pk:(Array.isArray(r.pick)&&r.pick.length?['_re']:null),fight:!!r.fight,bsave:r.bsave&&typeof r.bsave==='object'&&r.bsave.u&&typeof r.bsave.u==='object'?r.bsave:null}}} // v1.50 무한의 탑 SS 전용 전환 · 최고 기록 초기화 완료
+   f.inf2.run={seed:ni(r.seed),fl:Math.min(99,ni(r.fl)),deck:r.deck.slice(),p0:Math.max(1,Number(r.p0)||1),rel,pick:pk.length?pk:(Array.isArray(r.pick)&&r.pick.length?['_re']:null),fight:!!r.fight,bsave:r.bsave&&typeof r.bsave==='object'&&r.bsave.u&&typeof r.bsave.u==='object'?r.bsave:null,cont:r.cont==null?3:Math.min(3,ni(r.cont)),lost:Math.min(100,ni(r.lost))}}} // v1.50 무한의 탑 SS 전용 전환 · 최고 기록 초기화 완료
  {const I=o.inf&&typeof o.inf==='object'?o.inf:{},ni=v=>Math.max(0,Math.floor(Number(v)||0)),r=I.run; // 무한의 탑 (유물 키는 쓸 때 다시 확인)
   f.inf={best:ni(I.best),runs:ni(I.runs),last:I.last&&typeof I.last==='object'?{fl:ni(I.last.fl),g:ni(I.last.g),t:ni(I.last.t)}:null,run:null};
   if(r&&typeof r==='object'&&Array.isArray(r.deck)&&r.deck.length===5&&r.deck.every(id=>C_[id])){const rel={};if(r.rel&&typeof r.rel==='object')for(const k in r.rel)if(/^[a-z0-9_]{1,16}$/.test(k)&&ni(r.rel[k]))rel[k]=Math.min(99,ni(r.rel[k]));
@@ -960,7 +960,7 @@ function openDeckPop(){const bx=$('#modal .box'),keep=dpShown?bx.scrollTop:0,D=V
 // ---------- 패치노트 (최신이 위) ----------
 // 패치할 때마다 맨 위에 한 항목을 추가하면, 다음 접속 때 패치노트 창이 자동으로 떠요
 const PATCHES=[
- {v:'1.54',t:'2026-12-28 22:30',items:['기능 추가: 전술 퍼즐 38개 — [전투] → [전술 퍼즐]. 정해진 캐릭터와 배치로 「이번 차례 안에 전멸」 또는 「2차례 안에 승리」를 노려요','기능 추가: 퍼즐마다 첫 클리어 보상 (뒤로 갈수록 커져요), 앞 퍼즐을 풀면 다음 퍼즐이 열려요','기능 추가: 막히면 힌트, 3번 실패하면 해답을 볼 수 있어요']},{v:'1.53',t:'2026-12-28 18:10',items:['편의성 개선: 원정 [선택] 창 맨 위에 [자동 선택] — 조건을 채우면서 가장 높은 등급으로 원정대를 골라줘요','편의성 개선: 출발한 원정을 [원정 취소]로 되돌릴 수 있어요 (보상 없음)']},
+ {v:'1.55',t:'2026-12-29 10:30',items:['기능 추가: 무한의 탑(양산형) 이어하기 — 한 번 도전할 때 3번까지, 지면 층과 유물을 그대로 두고 그 층을 다시 도전하거나 포기하고 새로 시작할 수 있어요','편의성 개선: 초절강화 특수효과가 있는 카드에 [지휘] 표시가 붙어요 — 하나씩 눌러보지 않아도 지휘관 후보를 알 수 있어요']},{v:'1.54',t:'2026-12-28 22:30',items:['기능 추가: 전술 퍼즐 38개 — [전투] → [전술 퍼즐]. 정해진 캐릭터와 배치로 「이번 차례 안에 전멸」 또는 「2차례 안에 승리」를 노려요','기능 추가: 퍼즐마다 첫 클리어 보상 (뒤로 갈수록 커져요), 앞 퍼즐을 풀면 다음 퍼즐이 열려요','기능 추가: 막히면 힌트, 3번 실패하면 해답을 볼 수 있어요']},{v:'1.53',t:'2026-12-28 18:10',items:['편의성 개선: 원정 [선택] 창 맨 위에 [자동 선택] — 조건을 채우면서 가장 높은 등급으로 원정대를 골라줘요','편의성 개선: 출발한 원정을 [원정 취소]로 되돌릴 수 있어요 (보상 없음)']},
  {v:'1.52',t:'2026-12-28 16:40',items:['편의성 개선: 무한의 탑 · 양산형 탑 전투 도중에 게임이 꺼져도 마지막으로 저장된 내 차례부터 이어서 전투할 수 있어요','버그 수정: 무한의 탑 · 양산형 탑 시작 화면의 [덱 변경] 창에서 [닫기]가 눌리지 않던 문제','버그 수정: 보병의 도발 범위(노란 빗금)가 바닥의 필드 타일 그림을 가리던 문제']},
  {v:'1.51',t:'2026-12-28 16:00',items:['기능 추가: 무한의 탑(양산형) — 전투 탭 무한의 탑 아래. 무한의 탑과 같은 규칙에 자동전투 가능, 100층까지','기능 추가: 층마다 이번 주에 처음 깰 때만 1,000G + 층×100G, 기록과 보상은 매주 월요일 0시에 초기화','기능 추가: 양산형 탑도 3층마다 유물 3개 중 1개를 골라요']},
  {v:'1.50',t:'2026-12-28 15:30',items:['밸런스 패치: 무한의 탑은 SS 캐릭터로만 덱을 구성할 수 있어요','밸런스 패치: 무한의 탑 최고 기록 초기화 (SS 외 캐릭터가 포함된 진행 중 도전은 쌓인 보상을 지급하고 종료)','밸런스 패치: 무한의 탑 10층마다 나오던 강한 적 삭제 — 적 전투력은 층마다 2%씩 꾸준히 증가','밸런스 패치: 무한의 탑 유물 효과 밸런스 조정','밸런스 패치: 무한의 탑 11층부터 모든 적이 초절강화 추가 효과를 가진 지휘관과 함께 등장']},
@@ -1209,7 +1209,7 @@ function vChars(){
 }
 function card(c,extra='',act='detail',lab=null,dis=false){
  const o=S.owned[c.id],aw=o?.aw||0,st=`<span class="st5">${[0,1,2,3,4].map(k=>`<b class="${k<aw?'on':''}">★</b>`).join('')}</span>`;
- const body=`<div class="cc-h">${gb(c.g)}${st}</div><div class="cc-b"><span class="wkc" style="background-image:url(${wicon(c.cls)})"></span><i class="px face" style="background-image:url(${sface(c)})"></i></div>`;
+ const body=`<div class="cc-h">${gb(c.g)}${st}</div><div class="cc-b"><span class="wkc" style="background-image:url(${wicon(c.cls)})"></span><i class="px face" style="background-image:url(${sface(c)})"></i></div>${cmdX(c)?'<span class="cmx" title="초절강화 특수효과">지휘</span>':''}`;
  if(!o)return `<button class="cc v3 lock" title="미보유 · ${CLS[c.cls].n}" data-act="detail" data-v="${c.id}">${body}</button>`;
  return `<button class="cc v3 ${extra}" title="${c.n} · ${CLS[c.cls].n}" data-act="${act}" data-v="${c.id}" ${dis?'disabled':''}>${body}${lab!=null?`<span class="lab">${lab}</span>`:''}${S.deck.includes(c.id)?'<span class="dk">덱</span>':''}</button>`;
 }
@@ -2102,7 +2102,7 @@ function infStat(run){const R=relAgg(run.rel),cmd=C_[run.deck[0]],D=deckInfo(run
  const both=(1+sh(R['ae_'+c.el],D.el[c.el]))*(1+sh(R['ar_'+c.race],D.race[c.race]))*(1+(R.cmdS&&cmdElMul(cmd,c)>1?sh(R.cmdS,D.cmdN):0))*(1+(R['cf_'+c.cls]||0))*(1+sh(R['cs_'+c.cls],D.cls[c.cls]));
  return{hp:Math.round(c.hp*(1+(R.hp||0))*both),atk:Math.round(c.atk*(1+(R.atk||0))*both)}}}
 // 3개 중 1개
-function infPicks(run,f,only,P=[80,96],noGold){const r=rng(run.seed+f*104729+13),D=deckInfo(run.deck),pool=RELICS.filter(x=>x.ok(D)&&(run.rel[x.k]||0)<x.max&&!(noGold&&x.fx.gold)),out=[];
+function infPicks(run,f,only,P=[70,92],noGold){const r=rng(run.seed+f*104729+13),D=deckInfo(run.deck),pool=RELICS.filter(x=>x.ok(D)&&(run.rel[x.k]||0)<x.max&&!(noGold&&x.fx.gold)),out=[];
  const wpick=a=>{let s=a.reduce((t,x)=>t+x.w,0),v=r()*s;for(const x of a){v-=x.w;if(v<=0)return x}return a[a.length-1]};
  for(let n=0;n<3&&pool.length;n++){const v=r()*100,t=only||(v<P[0]?'c':v<P[1]?'r':'l');let cand=pool.filter(x=>x.t===t);if(!cand.length)cand=pool;
   if(t!=='l'){const g=r()<0.3?'cls':'gen',cg=cand.filter(x=>x.g===g);if(cg.length)cand=cg}
@@ -2166,24 +2166,31 @@ function bResume(kind){const run=(kind==='inf'?S.inf:S.inf2).run;if(!run||!run.b
  for(const x of B.units){const o=sv.u[x.id];if(!o){x.hp=0;continue}for(const k of BSK)if(o[k]!==undefined)x[k]=o[k];x.tb=o.tbOn&&B.tiles&&x.tsk!==undefined?B.tiles[x.tsk]||null:null}
  B.sel=null;B.log='저장된 전투를 이어서 해요 · 내 차례';drawB();if(turnDone('p'))setTimeout(()=>{if(B&&B.turn==='p'&&!B.busy)endPlayer()},500)} // 내 캐릭터가 모두 행동을 마친 시점이면 바로 상대 차례로
 function resumeCard(kind){return `<div class="card" style="border:1px solid var(--gold)"><b>이어서 할 전투가 있어요</b><p class="muted" style="margin:6px 0 8px">전투 도중에 게임이 꺼졌어요. 마지막으로 저장된 내 차례부터 이어서 할 수 있어요.</p><button class="hot-btn" style="width:100%" data-act="bresume" data-v="${kind}">전투 이어하기</button></div>`}
+const INF2_CONT=3; // 양산형 탑: 한 번의 도전에서 쓸 수 있는 이어하기 횟수
+// 양산형 탑에서 졌을 때: 이어하기가 남아 있으면 층·유물을 그대로 두고 선택을 기다림, 없으면 도전 끝
+function inf2Lose(run,f){const I=S.inf2;run.fight=false;run.bsave=null;
+ if((run.cont||0)>0){run.lost=f;return `${f}층에서 쓰러졌어요. 이어하기를 쓰면 지금 층과 유물을 그대로 두고 ${f}층을 다시 도전해요. (남은 이어하기 ${run.cont}/${INF2_CONT}회)`}
+ I.run=null;return `${f}층에서 쓰러졌어요. 이어하기를 모두 써서 이번 도전이 끝났어요. 이번 주 최고 ${I.best}층 · 다시 1층부터 도전할 수 있어요 (${I.best+1}층부터 보상)`}
+const inf2LostBtns=run=>`<div class="row"><button class="hot-btn" data-act="inf2cont">이어하기 (${run.cont}회 남음)</button><button data-act="inf2give">포기하고 새로 도전</button></div>`;
 function vInf2(){inf2Week();const I=S.inf2;let run=I.run;
  if(run&&run.fight&&!B&&!run.bsave){run.fight=false;save()}
  if(run&&run.fight&&run.bsave&&!B)return `${back()}<h2>무한의 탑(양산형)</h2>${resumeCard('inf2')}`;
  const left=Math.max(0,nextMon()-Date.now()),dd=Math.floor(left/864e5),hh=Math.floor(left%864e5/36e5);
- const rules=`<div class="card"><b>무한의 탑(양산형)</b><p class="muted" style="margin:6px 0 0">무한의 탑과 같은 규칙(<b>SS 캐릭터만</b> · 기본 능력치와 지휘관 초절강화만 · 층마다 적 +2%)이지만 <b>자동전투</b>를 쓸 수 있고 <b>100층</b>까지예요.</p><p class="muted" style="margin:6px 0 0">층마다 <b>이번 주에 처음 깰 때만</b> 1,000G + 층×100G를 바로 받아요. 지면 1층부터 다시 오르고, 이미 보상 받은 층까지는 보상이 없어요. 매주 월요일 0시에 기록과 보상이 초기화돼요.</p><p class="muted" style="margin:6px 0 0">3층마다 <b>유물</b> 3개 중 1개를 골라요.</p></div>`;
+ const rules=`<div class="card"><b>무한의 탑(양산형)</b><p class="muted" style="margin:6px 0 0">무한의 탑과 같은 규칙(<b>SS 캐릭터만</b> · 기본 능력치와 지휘관 초절강화만 · 층마다 적 +2%)이지만 <b>자동전투</b>를 쓸 수 있고 <b>100층</b>까지예요.</p><p class="muted" style="margin:6px 0 0">층마다 <b>이번 주에 처음 깰 때만</b> 1,000G + 층×100G를 바로 받아요. 지면 1층부터 다시 오르고, 이미 보상 받은 층까지는 보상이 없어요. 매주 월요일 0시에 기록과 보상이 초기화돼요.</p><p class="muted" style="margin:6px 0 0">3층마다 <b>유물</b> 3개 중 1개를 골라요.</p><p class="muted" style="margin:6px 0 0">한 번 도전할 때 <b>이어하기 ${INF2_CONT}번</b>을 쓸 수 있어요. 지면 층과 유물을 그대로 두고 그 층을 다시 도전하거나, 포기하고 새로 시작할 수 있어요.</p></div>`;
  const wk=`<div class="card"><div class="row" style="justify-content:space-between"><span>이번 주 최고 <b>${I.best}</b>/${INF2_MAX}층</span><span class="muted">초기화까지 ${dd}일 ${hh}시간</span></div><p class="muted" style="margin:6px 0 0">이번 주 받은 골드 ${fmt(I.gold||0)}G${I.best>=INF2_MAX?' · <b style="color:var(--gold)">100층 클리어!</b>':` · 다음 보상 층: ${I.best+1}층 (${fmt(inf2Reward(I.best+1))}G)`}</p></div>`;
  if(!run){const bad=S.deck.length===5&&S.deck.some(id=>C_[id].g!=='SS');
   return `${back()}<h2>무한의 탑(양산형)</h2>${rules}${wk}
   <div class="card"><b>도전할 덱</b> <span class="muted">(시작하면 끝날 때까지 바꿀 수 없어요)</span>${S.deck.length===5?`<div class="res-grid" style="margin-top:8px">${S.deck.map(id=>mcard(C_[id])).join('')}</div>`:'<p class="muted">덱 5명을 먼저 채워주세요.</p>'}</div>
   ${bad?'<p class="muted" style="color:#ff8a8a;margin:0 0 8px">SS가 아닌 캐릭터가 있어요. 덱 변경에서 SS로만 채워주세요.</p>':''}<div class="row"><button class="hot-btn" data-act="inf2start" ${S.deck.length<5||bad||I.best>=INF2_MAX?'disabled':''}>${I.best>=INF2_MAX?'이번 주 100층 클리어':'도전 시작'}</button><button data-act="dpopen" data-v="inf2|0">덱 변경</button></div>`}
- if(run.pick){run.pick=run.pick.filter(k=>RELK[k]);if(!run.pick.length)run.pick=infPicks(run,run.fl,null,[70,92],true)} // 예전 방식(등급 카드)으로 남은 선택은 새로 뽑음
+ if(run.pick){run.pick=run.pick.filter(k=>RELK[k]);if(!run.pick.length)run.pick=infPicks(run,run.fl,null,[60,88],true)} // 예전 방식(등급 카드)으로 남은 선택은 새로 뽑음
  const f=run.fl+1,tg=infTarget(run,f),own=Object.keys(run.rel).filter(x=>RELK[x]),D=deckInfo(run.deck);
+ if(run.lost)return `${back()}<h2>무한의 탑(양산형)</h2>${wk}<div class="card infcur"><b style="font-size:18px">${run.lost}층에서 쓰러졌어요</b><p class="muted" style="margin:6px 0 8px">이어하기를 쓰면 지금 층과 유물을 그대로 두고 ${run.lost}층을 다시 도전해요. 포기하면 이번 도전이 끝나고 1층부터 새로 시작해요.</p><div class="infdeck">${run.deck.map(id=>`<i style="background-image:url(${bsprite(C_[id])})"></i>`).join('')}</div><p class="muted" style="margin:6px 0 8px">남은 이어하기 <b>${run.cont}</b>/${INF2_CONT}회</p>${inf2LostBtns(run)}</div>`;
  return `${back()}<h2>무한의 탑(양산형)</h2>${wk}
  <div class="card infcur"><div class="row" style="justify-content:space-between;align-items:baseline"><b style="font-size:22px">${f}층</b><span class="muted">적 전투력 ${fmt(tg)}</span></div>
  <div class="infdeck">${run.deck.map(id=>`<i style="background-image:url(${bsprite(C_[id])})"></i>`).join('')}</div>
  <p class="muted" style="margin:6px 0 0">${f>I.best?`이 층 보상: ${fmt(inf2Reward(f))}G`:`이 층은 이번 주에 이미 보상을 받았어요 (${I.best+1}층부터 보상)`}</p></div>
  ${run.pick?`<h3 style="margin:14px 0 8px">유물 선택 <span class="muted" style="font-size:13px">${run.fl}층 돌파 보상 · 하나를 골라요</span></h3><div class="relpick">${run.pick.map(k=>relCard(k,(run.rel[k]||0)+1,true,D).replace('data-act="infpick"','data-act="inf2pick"')).join('')}</div>`
-  :`<div class="row"><button class="hot-btn" data-act="inf2prev">${f}층 도전</button><button data-act="inf2quit">도전 그만두기</button></div><p class="muted" style="margin:6px 0 0">다음 유물: ${3-run.fl%3}층 더 깨면</p>`}
+  :`<div class="row"><button class="hot-btn" data-act="inf2prev">${f}층 도전</button><button data-act="inf2quit">도전 그만두기</button></div><p class="muted" style="margin:6px 0 0">다음 유물: ${3-run.fl%3}층 더 깨면 · 남은 이어하기 ${run.cont??INF2_CONT}/${INF2_CONT}회</p>`}
  <h3 style="margin:14px 0 8px">보유 유물 <span class="muted" style="font-size:13px">${own.reduce((a,x)=>a+run.rel[x],0)}개</span></h3>
  ${own.length?`<div class="relpick relown">${own.map(x=>relCard(x,run.rel[x],false,D)).join('')}</div>`:'<p class="muted">아직 없어요. 3층마다 하나씩 얻어요.</p>'}`}
 function inf2Preview(){const run=S.inf2.run;if(!run)return;const f=run.fl+1,F=infFloor(run,f),es=c=>({hp:Math.round(c.hp*F.m),atk:Math.round(c.atk*F.m)}),ps=infStat(run),cmd=C_[run.deck[0]];
@@ -2746,13 +2753,13 @@ function end(win){
  const sp=B.sp;
  if(win&&sp.mode==='boss'){const first=!S.clr[sp.li].includes(sp.i),rw=bossReward(sp.li,sp.i);if(first){S.clr[sp.li].push(sp.i);S.tickets+=rw.t;S.gold+=rw.g}msg=first?`첫 클리어 보상: ${rewardText(sp.li,sp.i)}`:'이미 클리어한 스테이지예요 (추가 보상 없음)'}
  if(sp.mode==='inf2'){B.done=true;const I=S.inf2,run=I.run;if(run){run.fight=false;run.bsave=null;if(win){run.fl=sp.f;let got=0;if(sp.f>I.best){got=inf2Reward(sp.f);S.gold+=got;I.gold=(I.gold||0)+got;I.best=sp.f}
-  if(sp.f>=INF2_MAX){I.run=null;msg=`100층 클리어! ${got?`+${fmt(got)}G`:''} 이번 주 양산형 탑을 모두 올랐어요`}else{if(sp.f%3===0)run.pick=infPicks(run,sp.f,null,[70,92],true);msg=`${sp.f}층 돌파! ${got?`+${fmt(got)}G`:'(이번 주에 이미 보상 받은 층)'}${run.pick?' · 유물을 고를 수 있어요!':''}`}}else{I.run=null;msg=`${sp.f}층에서 쓰러졌어요. 이번 주 최고 ${I.best}층 · 다시 1층부터 도전할 수 있어요 (${I.best+1}층부터 보상)`}}}
+  if(sp.f>=INF2_MAX){I.run=null;msg=`100층 클리어! ${got?`+${fmt(got)}G`:''} 이번 주 양산형 탑을 모두 올랐어요`}else{if(sp.f%3===0)run.pick=infPicks(run,sp.f,null,[60,88],true);msg=`${sp.f}층 돌파! ${got?`+${fmt(got)}G`:'(이번 주에 이미 보상 받은 층)'}${run.pick?' · 유물을 고를 수 있어요!':''}`}}else msg=inf2Lose(run,sp.f)}}
  if(sp.mode==='inf'){B.done=true;const run=S.inf.run;if(run){run.fight=false;run.bsave=null;if(win){run.fl=sp.f;const rw=infReward(sp.f);run.acc.g+=rw.g;run.acc.t+=rw.t;if(sp.f%3===0)run.pick=infPicks(run,sp.f);msg=`${sp.f}층 돌파! +${fmt(rw.g)}G${rw.t?` · 뽑기권 +${rw.t}장`:''} (지면 한 번에 정산)${run.pick?' · 유물을 고를 수 있어요!':''}`}else{const r=infSettle();msg=`${r.fl}층까지 올랐어요${r.nb?' (최고 기록!)':''}. 정산: ${fmt(r.g)}G · 뽑기권 ${r.t}장`}}}
  if(sp.mode==='pz'){B.done=true;const p=sp.pz;if(win){const first=!S.pz.c[p.k];if(first){S.pz.c[p.k]=1;const rw=pzRw(sp.pi);S.gold+=rw.g;S.tickets+=rw.t;msg=`퍼즐 클리어! 첫 클리어 보상 ${fmt(rw.g)}G · 뽑기권 ${rw.t}장`}else msg='퍼즐 클리어! (보상은 처음 한 번만)'}else{S.pz.f[p.k]=(S.pz.f[p.k]||0)+1;const f=S.pz.f[p.k];msg=`실패! ${pzGoal(p)}.${f>=3?' 해답을 볼 수 있어요.':' 힌트를 참고해서 다시 도전해보세요.'}`}}
  if(sp.mode==='friend'){const f=S.fr&&S.fr[sp.fi];if(f){if(win)f.w++;else if(B.draw)f.d++;else f.l++}msg=f?`${f.n}의 덱 상대 전적 ${f.w}승 ${f.l}패${f.d?` ${f.d}무`:''}`:''}
  if(win&&sp.mode==='tower'){const first=sp.f>S.tw[sp.ti];if(first){S.tw[sp.ti]=sp.f;S.gold+=3000}msg=first?'첫 클리어 보상: 3,000G':'이미 클리어한 층이에요 (추가 보상 없음)'}
  save();sfx(win?'win':'lose');
- setTimeout(()=>modal(`<h2 style="color:${win?'var(--gold)':'var(--hot)'}">${win?(B.judge?'판정승!':'승리!'):B.draw?'무승부':B.judge?'판정패':'패배'}</h2>${B.judge?`<p class="muted">${B.judge}</p>`:''}<p>${sp.mode==='friend'||sp.mode==='inf'||sp.mode==='inf2'||sp.mode==='pz'?msg:win?msg:B.draw?'남은 체력 비율이 같아 무승부예요 (클리어 실패).':'덱의 역할 구성이나 상성, 배치를 바꿔 다시 도전해보세요.'}</p>${sp.mode==='pz'?`<div class="row"><button class="hot-btn" data-act="pzretry">${win?'다시 풀기':'다시 도전'}</button><button class="gold-btn" data-act="leave">확인</button></div>`:'<button class="gold-btn" style="width:100%" data-act="leave">확인</button>'}`),500);
+ setTimeout(()=>modal(`<h2 style="color:${win?'var(--gold)':'var(--hot)'}">${win?(B.judge?'판정승!':'승리!'):B.draw?'무승부':B.judge?'판정패':'패배'}</h2>${B.judge?`<p class="muted">${B.judge}</p>`:''}<p>${sp.mode==='friend'||sp.mode==='inf'||sp.mode==='inf2'||sp.mode==='pz'?msg:win?msg:B.draw?'남은 체력 비율이 같아 무승부예요 (클리어 실패).':'덱의 역할 구성이나 상성, 배치를 바꿔 다시 도전해보세요.'}</p>${sp.mode==='inf2'&&!win&&S.inf2.run&&S.inf2.run.lost?inf2LostBtns(S.inf2.run):sp.mode==='pz'?`<div class="row"><button class="hot-btn" data-act="pzretry">${win?'다시 풀기':'다시 도전'}</button><button class="gold-btn" data-act="leave">확인</button></div>`:'<button class="gold-btn" style="width:100%" data-act="leave">확인</button>'}`),500);
 }
 
 // ---------- 동작 ----------
@@ -2801,12 +2808,14 @@ const ACT={
  pzretry:()=>{const i=B&&B.sp.pi;ACT.leave();if(i!=null)setTimeout(()=>pzStart(i),80)},
  bresume:v=>bResume(v==='inf2'?'inf2':'inf'),
  inf2start:()=>{inf2Week();const I=S.inf2;if(I.run)return;if(I.best>=INF2_MAX)return toast('이번 주 100층을 이미 클리어했어요');if(S.deck.length<5)return toast('덱 5명이 필요해요');if(S.deck.some(id=>C_[id].g!=='SS'))return toast('SS 캐릭터로만 덱을 구성할 수 있어요');if(S.gym&&S.deck.includes(S.gym.id))return toast(`${C_[S.gym.id].n}은(는) 체단실에서 훈련 중이에요`);{const b=S.deck.find(expBusy);if(b)return toast(`${C_[b].n}은(는) 원정 중이에요`)}
-  const ids=[...S.deck];I.run={seed:Math.floor(Math.random()*1e9),fl:0,deck:ids,p0:deckPower(ids,c=>1000*GM[c.g]),rel:{},pick:null,fight:false};save();render();toast('양산형 탑 도전 시작!')},
+  const ids=[...S.deck];I.run={seed:Math.floor(Math.random()*1e9),fl:0,deck:ids,p0:deckPower(ids,c=>1000*GM[c.g]),rel:{},pick:null,fight:false,cont:INF2_CONT,lost:0};save();render();toast('양산형 탑 도전 시작!')},
  inf2pick:v=>{const run=S.inf2.run;if(!run||!run.pick||!run.pick.includes(v))return;run.rel[v]=(run.rel[v]||0)+1;run.pick=null;save();render();sfx('gacha');toast(`유물 획득: ${RELK[v].n}`)},
  inf2prev:()=>inf2Preview(),
   inf2fight:()=>{const run=S.inf2.run;if(!run||run.pick)return;run.bsave=null;startFight(infSp('inf2',run));if(B&&B.sp.mode==='inf2'){run.fight=true;save()}},
  inf2quit:()=>modal(`<h2>도전을 그만둘까요?</h2><p class="muted">이번 도전이 끝나요. 이번 주에 받은 보상과 최고 기록은 그대로예요.</p><div class="row"><button class="hot-btn" data-act="inf2quitok">그만두기</button><button data-act="close">계속 도전</button></div>`),
  inf2quitok:()=>{closeModal();S.inf2.run=null;save();render()},
+ inf2cont:()=>{const run=S.inf2.run;if(!run||!run.lost||!(run.cont>0))return;run.cont--;run.lost=0;save();if(B)ACT.leave();else closeModal();setTimeout(()=>{if(S.inf2.run!==run)return;run.bsave=null;startFight(infSp('inf2',run));if(B&&B.sp.mode==='inf2'){run.fight=true;save()}},80)},
+ inf2give:()=>{const run=S.inf2.run;if(!run||!run.lost)return;S.inf2.run=null;save();if(B)ACT.leave();else{closeModal();render()}toast('이번 도전을 끝냈어요. 1층부터 새로 도전할 수 있어요')},
  inffight:()=>{const run=S.inf.run;if(!run||run.pick)return;run.bsave=null;startFight(infSp('inf',run));if(B&&B.sp.mode==='inf'){run.fight=true;save()}},
  infquit:()=>modal(`<h2>포기하고 정산할까요?</h2><p class="muted">${S.inf.run?S.inf.run.fl:0}층까지의 보상을 지금 받고 이번 도전을 끝내요.</p><div class="row"><button class="hot-btn" data-act="infquitok">정산하기</button><button data-act="close">계속 도전</button></div>`),
  infquitok:()=>{closeModal();const r=infSettle();render();infResult(r)},
@@ -2870,7 +2879,7 @@ const ACT={
  endturn:()=>{if(!B||B.turn!=='p'||B.busy||B.auto||!B.sel)return;B.log=`${B.sel.c.n} 턴 종료`;finishAct()},
 
  surrender:()=>modal(`<h2>항복할까요?</h2><p class="muted">이번 도전은 패배로 끝나요.</p><div class="row"><button class="hot-btn" data-act="leave">항복</button><button data-act="close">계속 싸우기</button></div>`),
- leave:()=>{let ir=null;if(B&&B.sp.mode==='inf2'&&!B.done){B.done=true;S.inf2.run=null;save()}if(B&&B.sp.mode==='inf'&&!B.done&&S.inf.run)S.inf.run.bsave=null;if(B&&B.sp.mode==='inf'&&!B.done){B.done=true;if(S.inf.run)S.inf.run.fight=false;ir=infSettle()}closeModal();if(ir)setTimeout(()=>infResult(ir,'항복해서 도전이 끝났어요.'),60);B?.ro?.disconnect();B=null;playTrack('main');$('#battle').hidden=true;$('#battle').innerHTML='';tab='fight';render()},
+ leave:()=>{let ir=null;if(B&&B.sp.mode==='inf2'&&!B.done){B.done=true;const r2=S.inf2.run;if(r2){const m=inf2Lose(r2,B.sp.f);setTimeout(()=>toast(r2.lost?'항복했어요. 이어하기를 쓸지 고를 수 있어요':m),60)}save()}if(B&&B.sp.mode==='inf'&&!B.done&&S.inf.run)S.inf.run.bsave=null;if(B&&B.sp.mode==='inf'&&!B.done){B.done=true;if(S.inf.run)S.inf.run.fight=false;ir=infSettle()}closeModal();if(ir)setTimeout(()=>infResult(ir,'항복해서 도전이 끝났어요.'),60);B?.ro?.disconnect();B=null;playTrack('main');$('#battle').hidden=true;$('#battle').innerHTML='';tab='fight';render()},
  start:()=>{S.started=true;S.lastTick=Date.now();save();closeModal();tab='gacha';render()},
  code:()=>modal(synced?codeCloud():codeLocal()),
  copycode:()=>{navigator.clipboard?.writeText(S.code).then(()=>toast('코드를 복사했어요'),()=>toast('복사가 막혀 있어요. 코드를 직접 적어주세요'))||toast('코드를 직접 적어주세요')},
