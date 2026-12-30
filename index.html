@@ -851,7 +851,7 @@ const stageOpen=(li,k)=>{if(!leagueOpen(li))return false;if(S.unlockAll)return t
 
 // ---------- 상태 ----------
 const KEY='idle-collect-v2';
-const COUPONS={WJDDJS57:{t:0,g:0},XMAS:{t:0,g:0,sel:1},QWER:{t:0,g:0,ss:4,s:12,sel:1},GGGGG:{t:0,g:200000}}; // ss · s: 해당 등급 캐릭터 무작위 뽑기 횟수 // 쿠폰 코드 → 지급 뽑기권 t · 금화 g (계정당 1회, 리세마라 시 다시 사용 가능)
+const COUPONS={WJDDJS57:{t:0,g:0},XMAS:{t:0,g:0,sel:1},QWER:{t:0,g:0,ss:4,s:12,sel:1},GGGGG:{t:0,g:200000},AAA:{t:0,g:0,sel:1}}; // ss · s: 해당 등급 캐릭터 무작위 뽑기 횟수 // 쿠폰 코드 → 지급 뽑기권 t · 금화 g (계정당 1회, 리세마라 시 다시 사용 가능)
 const MASTER='WJDDJS57'; // 마스터 코드: 모든 캐릭터 + 1,000만G + 보스전·시련의 탑 전부 개방
 const fresh=()=>({rv:2,gold:0,tickets:300,sel:1,uid:Math.random().toString(36).slice(2,10),nick:'',fr:[],inf:{best:0,runs:0,last:null,run:null},infR1:true,inf2:{wk:'',best:0,gold:0,run:null},pz:{c:{},f:{}},owned:{},deck:[],decks:[[],[],[],[],[]],main:0,stage:1,lastTick:Date.now(),clr:[[],[],[],[],[],[]],unlockAll:false,started:false,log:[],code:'',savedAt:0,pS:0,pSS:0,form:{},coupons:[],snd:{bgm:true,sfx:true},lastBackup:0,gym:null,tw:[0,0],bet:100});
 const CODECH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
